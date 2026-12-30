@@ -1141,7 +1141,16 @@ ul.ok .n{color:#C0392B;font-weight:800;margin-right:6px}
 .etapa>summary::after{content:"+";font-size:20px;line-height:1;color:#0062CC}
 .etapa[open]>summary::after{content:"−"}
 .etapa[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
-.chip input{margin:0}
+.opcao{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.opcao.sel{background:#007BFF;border-color:#007BFF;color:#fff}
+.opcao:disabled{opacity:.45;cursor:not-allowed}
+.opcao:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wiz-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.wiz-add input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:14px Inter,system-ui,sans-serif}
+.dia-bloco{border-left:3px solid var(--blue);padding:6px 0 10px 12px;margin-bottom:12px}
+.dia-bloco h4{margin:0 0 6px;font-size:14px}
+.srv-bloco{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.srv-bloco h4{margin:0 0 10px;font-size:15px}
 .stepper span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F3F6FA;color:var(--muted);font-weight:600;cursor:pointer}
 .stepper span.on{background:var(--blue);color:#fff}
 .calc{background:var(--soft);border-radius:var(--r);padding:18px}
@@ -1327,6 +1336,139 @@ var OPPS_DEFAULT = [
 ];
 
 var SERVICES = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
+var SERVICO_CAMPOS = {
+Hotelaria:["checkin","checkout","refeicoes","cotar"],
+Transfer:["dataT","origem","destino","passageiros","cotar"],
+Guia:["dataG","passeioG","idioma","cotar"],
+Locadora:["retirada","devolucao","categoria","cotar"],
+Ingressos:["usoData","atracao","quantidade","cotar"],
+Seguro:["inicioS","fimS","viajantes","cotar"],
+Passeios:["dataP","nomeP","cotar"],
+Receptivo:["chegada","saida","cotar"],
+Pacotes:["cotar","pacoteInclui","validade"]
+};
+var SELECAO = {perfil:[],faixa:[],profissoes:[],esportes:[],hobbies:[],servicos:[]};
+var PACOTE_OK = true;
+var DIA_A_DIA = [];
+var SERV_DADOS = {};
+var PERFIL_KEYS = {"Perfil do grupo":"perfil","Faixa etária":"faixa","Profissões":"profissoes","Esportes":"esportes","Hobbies":"hobbies"};
+var PERFIL_GRUPOS_DATA = [["Perfil do grupo",["Casais","Amigos","Famílias","Viajantes solo","Melhor idade","Jovens","Misto"]],["Faixa etária",["18 a 25","26 a 35","36 a 45","46 a 55","55+"]],["Profissões",["Empresários","Autônomos","Servidores","Professores","Médicos e saúde","Advogados","TI e engenharia","Aposentados","Estudantes","Variadas"]],["Esportes",["Trilha e trekking","Corrida","Ciclismo","Surf","Mergulho","Esqui","Futebol","Vôlei","Crossfit","Nenhum"]],["Hobbies",["Praia","Gastronomia","Fotografia","Cultura e museus","Vida noturna","Natureza","Compras","Música","Aventura","Leitura"]]];
+var DIAS_SEMANA = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+var WIZ_SERVICOS_BASE = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
+function opcaoBtn(label,key,group,sel,disabled){
+return '<button type="button" class="opcao'+(sel?' sel':'')+'" aria-pressed="'+(sel?'true':'false')+'" data-key="'+esc(key)+'" data-group="'+group+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+}
+function renderSelGroup(id,group,items){
+var box=document.getElementById(id); if(!box) return;
+box.innerHTML=items.map(function(s){return opcaoBtn(s,s,group,SELECAO[group].indexOf(s)>-1,false)}).join("");
+}
+function addOutro(group,inputId,boxId){
+var inp=document.getElementById(inputId); var v=((inp&&inp.value)||"").trim(); if(!v) return;
+if(SELECAO[group].indexOf(v)<0) SELECAO[group].push(v);
+inp.value="";
+var box=document.getElementById(boxId);
+if(box) box.insertAdjacentHTML("beforeend",opcaoBtn(v,v,group,true,false));
+atualizarDiaADia(); atualizarServicos();
+}
+function renderServicosChips(){
+var box=document.getElementById("wServ"); if(!box) return;
+var lista=WIZ_SERVICOS_BASE.slice();
+SELECAO.servicos.forEach(function(s){if(lista.indexOf(s)<0)lista.push(s)});
+box.innerHTML=lista.map(function(s){
+var dis=(s==="Pacotes"&&!PACOTE_OK);
+var sel=SELECAO.servicos.indexOf(s)>-1;
+return opcaoBtn(s,s,"servicos",sel,dis);
+}).join("");
+}
+function sincPacote(){
+SELECAO.servicos=SELECAO.servicos.filter(function(s){return s!=="Pacotes"||PACOTE_OK});
+if(PACOTE_OK && SELECAO.servicos.indexOf("Pacotes")<0) SELECAO.servicos.unshift("Pacotes");
+renderServicosChips();
+}
+function diasEntre(){
+var ini=(document.getElementById("wIni")||{}).value, fim=(document.getElementById("wFim")||{}).value;
+var dias=document.getElementById("wDias");
+if(!ini||!fim) return null;
+var a=new Date(ini+"T00:00:00"), b=new Date(fim+"T00:00:00");
+if(isNaN(a)||isNaN(b)||b<a) return [];
+var out=[];
+for(var d=new Date(a); d<=b; d.setDate(d.getDate()+1)) out.push(new Date(d));
+return out;
+}
+function atualizarDiaADia(){
+var box=document.getElementById("wDiaADia"); if(!box) return;
+var dias=diasEntre();
+if(dias===null){ box.innerHTML='<p class="small muted">Preencha início e fim na etapa 1 para gerar o dia a dia.</p>'; DIA_A_DIA=[]; return; }
+if(!dias.length){ box.innerHTML='<p class="small muted">A data final deve ser igual ou posterior à inicial.</p>'; DIA_A_DIA=[]; return; }
+var antigo={};
+DIA_A_DIA.forEach(function(x){antigo[x.data]=x.texto});
+DIA_A_DIA=[];
+var h="";
+dias.forEach(function(d,i){
+var iso=d.toISOString().slice(0,10);
+var dd=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+var txt=antigo[dd]||"";
+DIA_A_DIA.push({dia:i+1,data:dd,texto:txt});
+h+='<div class="dia-bloco"><h4>Dia '+(i+1)+' — '+dd+' ('+DIAS_SEMANA[d.getDay()]+')</h4><textarea data-dia="'+i+'" placeholder="Descreva o dia a dia" style="width:100%;min-height:60px"></textarea></div>';
+});
+box.innerHTML=h;
+box.querySelectorAll("textarea").forEach(function(t,i){t.value=DIA_A_DIA[i].texto});
+}
+function campoHtml(sid,k){
+var m={
+checkin:'<div class="field"><label for="s_'+sid+'_checkin">Data de check-in</label><input type="date" id="s_'+sid+'_checkin"></div>',
+checkout:'<div class="field"><label for="s_'+sid+'_checkout">Data de check-out</label><input type="date" id="s_'+sid+'_checkout"></div>',
+refeicoes:'<div class="field"><label>Refeições inclusas?</label><div class="actions"><button type="button" class="opcao" aria-pressed="false" data-ref="sim">Sim</button><button type="button" class="opcao sel" aria-pressed="true" data-ref="nao">Não</button></div><div class="actions" data-refbox="'+sid+'" hidden style="flex-wrap:wrap;margin-top:8px">'+["Café da manhã","Almoço","Jantar","Meia pensão","All inclusive"].map(function(r){return '<button type="button" class="opcao" aria-pressed="false" data-refopt="'+r+'">'+r+'</button>'}).join("")+'</div></div>',
+dataT:'<div class="field"><label for="s_'+sid+'_dataT">Data do transfer</label><input type="date" id="s_'+sid+'_dataT"></div>',
+origem:'<div class="field"><label for="s_'+sid+'_origem">Origem</label><input id="s_'+sid+'_origem" placeholder="De onde"></div>',
+destino:'<div class="field"><label for="s_'+sid+'_destino">Destino</label><input id="s_'+sid+'_destino" placeholder="Para onde"></div>',
+passageiros:'<div class="field"><label for="s_'+sid+'_pass">Nº de passageiros</label><input type="number" min="1" id="s_'+sid+'_pass"></div>',
+dataG:'<div class="field"><label for="s_'+sid+'_dataG">Data em que precisa do guia</label><input type="date" id="s_'+sid+'_dataG"></div>',
+passeioG:'<div class="field"><label for="s_'+sid+'_passeioG">Passeio / atividade acompanhada</label><input id="s_'+sid+'_passeioG"></div>',
+idioma:'<div class="field"><label for="s_'+sid+'_idioma">Idioma</label><input id="s_'+sid+'_idioma" placeholder="Português, Inglês…"></div>',
+retirada:'<div class="field"><label for="s_'+sid+'_ret">Data de retirada</label><input type="date" id="s_'+sid+'_ret"></div>',
+devolucao:'<div class="field"><label for="s_'+sid+'_dev">Data de devolução</label><input type="date" id="s_'+sid+'_dev"></div>',
+categoria:'<div class="field"><label for="s_'+sid+'_cat">Categoria do veículo</label><input id="s_'+sid+'_cat" placeholder="Compacto, SUV…"></div>',
+usoData:'<div class="field"><label for="s_'+sid+'_uso">Data de uso</label><input type="date" id="s_'+sid+'_uso"></div>',
+atracao:'<div class="field"><label for="s_'+sid+'_atr">Passeio / atração</label><input id="s_'+sid+'_atr"></div>',
+quantidade:'<div class="field"><label for="s_'+sid+'_qtd">Quantidade</label><input type="number" min="1" id="s_'+sid+'_qtd"></div>',
+inicioS:'<div class="field"><label for="s_'+sid+'_iS">Data de início</label><input type="date" id="s_'+sid+'_iS"></div>',
+fimS:'<div class="field"><label for="s_'+sid+'_fS">Data de fim</label><input type="date" id="s_'+sid+'_fS"></div>',
+viajantes:'<div class="field"><label for="s_'+sid+'_via">Nº de viajantes</label><input type="number" min="1" id="s_'+sid+'_via"></div>',
+dataP:'<div class="field"><label for="s_'+sid+'_dataP">Data do passeio</label><input type="date" id="s_'+sid+'_dataP"></div>',
+nomeP:'<div class="field"><label for="s_'+sid+'_nomeP">Nome do passeio</label><input id="s_'+sid+'_nomeP"></div>',
+chegada:'<div class="field"><label for="s_'+sid+'_ch">Data de chegada</label><input type="date" id="s_'+sid+'_ch"></div>',
+saida:'<div class="field"><label for="s_'+sid+'_sa">Data de saída</label><input type="date" id="s_'+sid+'_sa"></div>',
+pacoteInclui:'<div class="field"><label for="s_'+sid+'_inc">Pacote deve incluir</label><input id="s_'+sid+'_inc"></div>',
+validade:'<div class="field"><label for="s_'+sid+'_val">Validade da cotação</label><input type="date" id="s_'+sid+'_val"></div>',
+cotar:'<div class="field"><label for="s_'+sid+'_cot">O que você quer cotar</label><textarea id="s_'+sid+'_cot" style="min-height:60px"></textarea></div>'
+};
+return m[k]||"";
+}
+function renderServBloco(nome){
+var sid=nome.replace(/[^a-zA-Z0-9]/g,"_");
+var campos=SERVICO_CAMPOS[nome]||["cotar"];
+var extra=campos.map(function(k){return campoHtml(sid,k)}).join("");
+return '<div class="srv-bloco" data-serv="'+esc(nome)+'" data-sid="'+sid+'"><h4>'+esc(nome)+'</h4><div class="row2">'+extra+'</div></div>';
+}
+function atualizarServicos(){
+var box=document.getElementById("wServBlocos"); if(!box) return;
+var aviso=document.getElementById("wServAviso");
+if(!SELECAO.servicos.length){
+box.innerHTML=""; if(aviso) aviso.hidden=false; return;
+}
+if(aviso) aviso.hidden=true;
+box.innerHTML=SELECAO.servicos.map(renderServBloco).join("");
+}
+function coletarServicos(){
+var out=[];
+SELECAO.servicos.forEach(function(nome){
+var sid=nome.replace(/[^a-zA-Z0-9]/g,"_");
+var cot=document.getElementById("s_"+sid+"_cot");
+out.push({nome:nome,cotar:cot?cot.value:""});
+});
+return out;
+}
 
 function n(v){var x=Number(v);return isFinite(x)?x:0}
 function brl(v){return "R$ "+n(v).toLocaleString("pt-BR",{maximumFractionDigits:0})}
@@ -1644,18 +1786,19 @@ var PERFIL_GRUPOS=[["Perfil do grupo",["Casais","Amigos","Famílias","Viajantes 
 var PACOTE_SVC=["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
 function chipGroup(title,name,items){return '<div class="field"><label>'+title+'</label><div class="actions" style="flex-wrap:wrap">'+items.map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="'+name+'" value="'+s+'"> '+s+'</label>'}).join(" ")+'</div></div>'}
 function renderWizard(){
-var servChips=SERVICES.map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="wsvc" value="'+s+'"> '+s+'</label>'}).join(" ");
-var quoteSvc=SERVICES.map(function(s,i){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="radio" name="qsvc" value="'+s+'"'+(i===0?' checked':'')+'> '+s+'</label>'}).join(" ");
-var perfilHtml=PERFIL_GRUPOS.map(function(g){return chipGroup(g[0],"wperfil",g[1])}).join("");
+SELECAO={perfil:[],faixa:[],profissoes:[],esportes:[],hobbies:[],servicos:["Pacotes"]};
+PACOTE_OK=true; DIA_A_DIA=[];
+var perfilHtml=PERFIL_GRUPOS_DATA.map(function(g){
+var key=PERFIL_KEYS[g[0]], id="pg_"+key;
+return '<div class="field"><label>'+esc(g[0])+'</label><div class="actions" style="flex-wrap:wrap" id="'+id+'">'+g[1].map(function(s){return opcaoBtn(s,s,key,false,false)}).join("")+'</div><div class="wiz-add"><input id="out_'+key+'" placeholder="Outro"><button type="button" class="btn sm gh" data-add="'+key+'">Adicionar</button></div></div>';
+}).join("");
 return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Criar viagem</p><h1 class="h2">Monte seu grupo de viagem</h1><p class="muted small">Preencha as etapas e publique para receber cotações.</p></div><a class="btn gh sm" href="#/organizador">← Voltar para a área do organizador</a></div>'
 +'<form class="card" id="wizForm" onsubmit="publicarViagem(event)">'
 +'<details class="etapa" open><summary>1. Informações gerais</summary>'
 +'<div class="row2"><div class="field"><label for="wNome">Nome da viagem</label><input id="wNome" required placeholder="Ex.: Patagônia em grupo"><small>Como o grupo vai conhecer a viagem.</small></div><div class="field"><label for="wDest">Destino</label><input id="wDest" required placeholder="Ex.: El Chaltén"></div><div class="field"><label for="wPais">País</label><input id="wPais" placeholder="Argentina"></div><div class="field"><label for="wIni">Início</label><input id="wIni" type="date"><small>Data de saída do grupo.</small></div><div class="field"><label for="wFim">Fim</label><input id="wFim" type="date"></div><div class="field"><label for="wDias">Dias</label><input id="wDias" type="number" min="1" value="10"></div><div class="field"><label for="wCat">Categoria</label><select id="wCat"><option>Aventura</option><option>Cultura</option><option>Praia</option><option>Natureza</option><option>Moto</option></select></div></div>'
 +'<div class="field"><label for="wDesc">Descrição</label><textarea id="wDesc" placeholder="Conte o que torna essa viagem especial."></textarea></div>'
-+'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap">'+servChips+'</div><small>Marque o que o grupo precisa cotar.</small></div>'
-+'<div class="field"><label>Você aceita pacotes prontos?</label><label class="chip" style="display:flex;gap:6px;border-radius:12px"><input type="radio" name="wtipoCotacao" value="pacotes" checked> Sim, aceito receber pacotes prontos (pacote completo com todos os serviços inclusos e preço fechado)</label><label class="chip" style="display:flex;gap:6px;border-radius:12px"><input type="radio" name="wtipoCotacao" value="separados"> Não, quero receber apenas serviços separados</label></div>'
-+'<div id="wpacoteBox">'+chipGroup("Serviços que o pacote deve obrigatoriamente incluir","wpacoteSvc",PACOTE_SVC)+'</div>'
-+'<div class="card" style="margin-bottom:14px"><p class="sec-title">O pacote completo deve incluir</p><p class="small muted">Uma operadora pode enviar um pacote fechado já com preço final por pessoa, ou o organizador pode optar por receber serviços individuais.</p></div>'
++'<div class="field"><label>O grupo aceita pacotes prontos de operadoras?</label><div class="actions"><button type="button" class="opcao sel" aria-pressed="true" data-pacote="sim">Sim</button><button type="button" class="opcao" aria-pressed="false" data-pacote="nao">Não</button></div></div>'
++'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap" id="wServ"></div><div class="wiz-add"><input id="outServ" placeholder="Outro serviço"><button type="button" class="btn sm gh" data-add="servicos">Adicionar</button></div></div>'
 +'</details>'
 +'<details class="etapa" open><summary>2. Perfil do viajante</summary>'
 +perfilHtml
@@ -1665,8 +1808,8 @@ return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">C
 +'<details class="etapa" open><summary>3. Valores</summary>'
 +'<div class="row2"><div class="field"><label for="wMer">Valor de mercado por pessoa (R$)</label><input id="wMer" type="number" value="9000"></div><div class="field"><label for="wAtu">Valor atual por pessoa (R$)</label><input id="wAtu" type="number" value="8000"></div><div class="field"><label for="wMeta">Meta por pessoa (R$)</label><input id="wMeta" type="number" value="7200"></div></div>'
 +'</details>'
-+'<details class="etapa" open><summary>4. Dia a dia</summary><div class="field"><label for="wRoteiro">Atividades (uma por linha)</label><textarea id="wRoteiro" placeholder="Dia 1: chegada&#10;Dia 2: trilha"></textarea></div></details>'
-+'<details class="etapa" open><summary>5. Cotações</summary><p class="small muted">Serviço</p><div class="actions" style="flex-wrap:wrap;margin-bottom:12px">'+quoteSvc+'</div><small class="muted" id="pacoteMsg">Pacote completo: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</small><div class="row2" style="margin-top:10px"><div class="field"><label for="wForn">Fornecedor</label><input id="wForn" placeholder="Nome do fornecedor"></div><div class="field"><label for="wValor" id="valLbl">Valor do pacote por pessoa</label><input id="wValor" type="number" value="8000"></div><div class="field"><label for="wVal">Validade</label><input id="wVal" type="date"></div></div>'
++'<details class="etapa" open><summary>4. Dia a dia</summary><div id="wDiaADia"><p class="small muted">Preencha início e fim na etapa 1 para gerar o dia a dia.</p></div></details>'
++'<details class="etapa" open><summary>5. Cotações</summary><div id="wServAviso" class="alert" hidden>Escolha os serviços na etapa 1 para gerar as cotações.</div><div id="wServBlocos"></div>'
 +'<div class="row2"><div class="field"><label for="wPct">Percentual do total (%)</label><input id="wPct" type="number" value="10" min="0" max="100"></div><div class="field"><label for="wFixo">Valor fixo (R$)</label><input id="wFixo" type="number" value="0"></div></div>'
 +'<div class="calc" style="margin-bottom:14px"><p class="sec-title">Como o valor é composto</p><div class="calc-line"><span>Valor da viagem</span><b id="cVal">R$ 8.000</b></div><div class="calc-line"><span>Remuneração do organizador</span><b id="cRem">R$ 800</b></div><div class="calc-line"><span>Taxa da plataforma (1%)</span><b id="cTax">R$ 80</b></div><div class="calc-line"><span>Total estimado</span><b id="cTot" class="big">R$ 8.880</b></div></div>'
 +'</details>'
@@ -1679,9 +1822,12 @@ e.preventDefault();
 var nome=((document.getElementById("wNome")||{}).value||"").trim();
 var dest=((document.getElementById("wDest")||{}).value||"").trim();
 if(!nome||!dest){ toast("Preencha nome e destino."); return; }
+var diaADia=DIA_A_DIA.map(function(d){return {data:d.data,texto:d.texto}});
+var perfilViajante={perfil:SELECAO.perfil.slice(),faixa:SELECAO.faixa.slice(),profissoes:SELECAO.profissoes.slice(),esportes:SELECAO.esportes.slice(),hobbies:SELECAO.hobbies.slice()};
+var aceitaPacotes=PACOTE_OK;
+var servicosSalvos=SELECAO.servicos.slice();
 var mer=n((document.getElementById("wMer")||{}).value), atu=n((document.getElementById("wAtu")||{}).value), meta=n((document.getElementById("wMeta")||{}).value);
-var roteiroTxt=((document.getElementById("wRoteiro")||{}).value||"").trim();
-var roteiro=roteiroTxt?roteiroTxt.split("\n").filter(function(l){return l.trim()}).map(function(l){return l.trim()}):["Chegada e acolhimento","Dia livre"];
+var roteiro=DIA_A_DIA.length?DIA_A_DIA.map(function(d){return d.data+": "+(d.texto||"Dia livre")}):["Chegada e acolhimento","Dia livre"];
 var novo={
 slug:nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36),
 nome:nome,destino:dest,pais:((document.getElementById("wPais")||{}).value||"Brasil"),
@@ -1692,18 +1838,9 @@ img:"https://img.usecurling.com/p/1000/500?q=group%20travel%20adventure&color=bl
 pessoas:0,meta:n((document.getElementById("wVagas")||{}).value)||10,
 mercado:mer,atual:atu,alvo:meta,
 resumo:((document.getElementById("wDesc")||{}).value||"Viagem criada pelo organizador."),
-roteiro:roteiro,incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:["Pacotes"]
+roteiro:roteiro,incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:servicosSalvos,
+aceitaPacotes:aceitaPacotes,perfilViajante:perfilViajante,diaADia:diaADia
 };
-var perfil={perfilViajante:{}};
-var grupos=["Perfil do grupo","Faixa etária","Profissões","Esportes","Hobbies"];
-var nomes=["perfil","idade","profissoes","esportes","hobbies"];
-var mapa={"Perfil do grupo":"perfil","Faixa etária":"idade","Profissões":"profissoes","Esportes":"esportes","Hobbies":"hobbies"};
-for(var g=0;g<PERFIL_GRUPOS.length;g++){
-var arr=[];var cbs=document.querySelectorAll('input[name="wperfil"]:checked');
-for(var c=0;c<cbs.length;c++){ if(PERFIL_GRUPOS[g][1].indexOf(cbs[c].value)>-1 && arr.indexOf(cbs[c].value)<0) arr.push(cbs[c].value); }
-perfil.perfilViajante[mapa[PERFIL_GRUPOS[g][0]]]=arr;
-}
-novo.perfilViajante=perfil.perfilViajante;
 CUSTOM_TRIPS.push(novo); safeSet("yalla_viagens",CUSTOM_TRIPS);
 toast("Viagem atualizada com sucesso!");
 go("viagem/"+novo.slug);
@@ -1718,24 +1855,61 @@ document.getElementById("cRem").textContent=brl(rem);
 document.getElementById("cTax").textContent=brl(tax);
 document.getElementById("cTot").textContent=brl(tot);
 }
-document.addEventListener("input",function(e){ if(e.target&&e.target.closest&&e.target.closest("#wizForm")) atualizarCalc(); });
+document.addEventListener("input",function(e){
+if(!e.target||!e.target.closest) return;
+if(e.target.closest("#wizForm")) atualizarCalc();
+if(e.target.id==="wIni"||e.target.id==="wFim"||e.target.id==="wDias") atualizarDiaADia();
+if(e.target.closest("#wDiaADia")){
+var i=Number(e.target.getAttribute("data-dia"));
+if(DIA_A_DIA[i]) DIA_A_DIA[i].texto=e.target.value;
+}
+});
 document.addEventListener("change",function(e){
-if(e.target&&e.target.name==="wtipoCotacao"){
-var box=document.getElementById("wpacoteBox"), pac=e.target.value==="pacotes";
-if(box) box.style.display=pac?"":"none";
-var r=document.querySelector('input[name="qsvc"][value="Pacotes"]');
-if(r&&pac) r.checked=true;
+if(e.target&&(e.target.id==="wIni"||e.target.id==="wFim"||e.target.id==="wDias")) atualizarDiaADia();
+});
+document.addEventListener("click",function(e){
+var t=e.target&&e.target.closest?e.target.closest("button"):null;
+if(!t||!t.closest("#wizForm")) return;
+if(t.hasAttribute("data-pacote")){
+PACOTE_OK=t.getAttribute("data-pacote")==="sim";
+t.parentNode.querySelectorAll("button").forEach(function(b){
+var on=b===t; b.classList.toggle("sel",on); b.setAttribute("aria-pressed",on?"true":"false");
+});
+sincPacote(); return;
 }
-if(e.target&&e.target.name==="wperfil"){
-var sel=document.querySelectorAll('input[name="wperfil"]:checked');
-var vals=[];for(var k=0;k<sel.length;k++)vals.push(sel[k].value);
-var t=document.getElementById("perfilTxt"); if(t) t.textContent=vals.length?vals.join(", "):"Nenhuma opção marcada.";
+if(t.hasAttribute("data-add")){
+var key=t.getAttribute("data-add");
+if(key==="servicos"){
+var v=((document.getElementById("outServ")||{}).value||"").trim(); if(!v) return;
+if(SELECAO.servicos.indexOf(v)<0) SELECAO.servicos.push(v);
+document.getElementById("outServ").value="";
+renderServicosChips(); atualizarServicos();
+} else {
+addOutro(key,"out_"+key,"pg_"+key);
 }
-if(e.target&&e.target.name==="qsvc"){
-var lbl=document.getElementById("valLbl"), msg=document.getElementById("pacoteMsg");
-var isPac=e.target.value==="Pacotes";
-if(lbl) lbl.textContent=isPac?"Valor do pacote por pessoa":"Valor por pessoa";
-if(msg) msg.style.display=isPac?"":"none";
+return;
+}
+if(t.hasAttribute("data-ref")){
+var bloco=t.closest(".srv-bloco"); if(!bloco) return;
+var sim=t.getAttribute("data-ref")==="sim";
+t.parentNode.querySelectorAll("button").forEach(function(b){
+var on=b===t; b.classList.toggle("sel",on); b.setAttribute("aria-pressed",on?"true":"false");
+});
+var rb=bloco.querySelector('[data-refbox]'); if(rb) rb.hidden=!sim;
+return;
+}
+if(t.hasAttribute("data-refopt")){
+t.classList.toggle("sel"); t.setAttribute("aria-pressed",t.classList.contains("sel")?"true":"false");
+return;
+}
+if(t.hasAttribute("data-key")){
+var group=t.getAttribute("data-group"), val=t.getAttribute("data-key");
+if(t.disabled) return;
+var arr=SELECAO[group]; var idx=arr.indexOf(val);
+if(idx>-1) arr.splice(idx,1); else arr.push(val);
+t.classList.toggle("sel",idx<0);
+t.setAttribute("aria-pressed",idx<0?"true":"false");
+if(group==="servicos") atualizarServicos();
 }
 });
 
@@ -1767,6 +1941,10 @@ chips[i].addEventListener("click",function(){ applyFilter(this.getAttribute("dat
 }
 renderPast(); renderTripsGrid(); startCarousel();
 }catch(e){ console.error(e); }
+document.addEventListener("click",function(e){
+var t=e.target&&e.target.closest?e.target.closest("button[data-key]"):null;
+if(t&&!t.closest("#wizForm")) return;
+});
 try{
 var dlgHtml='<dialog id="dlgNegar"><div class="dlg"><h3 style="margin:0 0 6px">Negar cotação</h3><p class="small muted">Informe o motivo para o fornecedor entender a decisão.</p><div class="field"><label for="motivoNegar">Motivo</label><textarea id="motivoNegar" placeholder="Ex.: valor acima do orçamento"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn gh sm" onclick="document.getElementById(\'dlgNegar\').close()">Cancelar</button><button class="btn sm" onclick="confirmarNegar()">Confirmar negação</button></div></div></dialog>';
 document.body.insertAdjacentHTML("beforeend", dlgHtml);
