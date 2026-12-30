@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YALLA — Conectando pessoas para viajar melhor</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YALLA — Viagens em grupo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Skip artifact shell — fixed styles served beside every artifact.
@@ -1030,94 +1030,68 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 
 </script>
 <style>
-:root{
---accent:#007BFF;
---accent-text:#0062CC;
---accent-contrast:#ffffff;
---ink:#14213D;
---muted:#4A5A6E;
---line:#E3E8EF;
---blue:#007BFF;
---orange:#FF8500;
---green:#00B048;
---blue-soft:#E8F1FD;
---r:14px;
---shadow:0 4px 18px rgba(20,33,61,.08);
-}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.55}
-a{color:var(--accent-text)}
+:root{--accent:#007BFF;--accent-text:#0062CC;--blue:#007BFF;--orange:#FF8500;--green:#00B048;--ink:#14213D;--muted:#4A5A6E;--line:#E3E8EF;--soft:#E8F1FD;--r:14px;--sh:0 4px 18px rgba(20,33,61,.08)}
+html,body{margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#0062CC;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec-title{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-.h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.h2{font-size:26px;font-weight:800;margin:0 0 6px}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--blue-soft);color:var(--accent-text)}
-.pill.or{background:#FFF0DC;color:#9A4B00}
-.pill.gr{background:#E2F7EA;color:#066B32}
-.pill.rd{background:#FDE7E7;color:#9B1C1C}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;background:var(--blue);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:#0062CC}
+.pill.or{background:#FFF0DC;color:#9A4B00}.pill.gr{background:#E2F7EA;color:#066B32}.pill.rd{background:#FDE7E7;color:#9B1C1C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--blue);color:#fff;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,123,255,.25)}
-.btn.or{background:var(--orange);color:#fff}
+.btn.or{background:var(--orange);color:#14213D}
 .btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:7px 12px;font-size:13px}
-.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
 header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:800;letter-spacing:-.5px;text-decoration:none}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .logo .y{color:var(--blue)}.logo .a{color:var(--orange)}.logo .l{color:var(--green)}.logo .l2{color:var(--blue)}.logo .a2{color:var(--orange)}
 .slogan{font-size:13px;color:var(--muted);display:none}
 @media(min-width:900px){.slogan{display:block}}
 nav.menu{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
-nav.menu a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
-nav.menu a:hover,nav.menu a.on{background:var(--blue-soft);color:var(--accent-text)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#007BFF 0%,#3D6FFF 55%,#FF8500 100%);color:#fff;padding:0}
+nav.menu a{padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:600;font-size:14px}
+nav.menu a:hover,nav.menu a.on{background:var(--soft);color:#0062CC}
+.hero{position:relative;overflow:hidden;background:#2a5bd7;color:#fff}
 .slides{position:relative;height:440px}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}
-.slide.on{opacity:1}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.78),rgba(20,33,61,.25))}
-.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:1180px;margin:0 auto;padding:0 20px}
-.slide{background-color:#2a5bd7;background-image:linear-gradient(135deg,#007BFF 0%,#3D6FFF 55%,#FF8500 100%)}
-.slide.on{transition:opacity .8s,transform 6s ease;transform:scale(1.03)}
-.slide.on{transform:scale(1)}
-.slide::after{background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%)}
-.hero-body{align-items:flex-end;text-align:right;justify-content:center;max-width:1180px}
-.hero-body .pill{margin-left:auto}
-.hero-body p{margin-left:auto}
-.hero-body>div{margin-left:auto}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-.arrow.prev{left:12px}.arrow.next{right:12px}
-.arrow:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s,transform 6s ease}
+.slide.on{opacity:1;transform:scale(1.03)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 62%)}
+.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:14px;max-width:1180px;margin:0 auto;padding:0 20px}
+.hero-body>*{margin-left:0;margin-right:auto}
 .hero h1{font-size:40px;line-height:1.15;margin:0;font-weight:800;max-width:640px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .hero h1 em{font-style:normal;color:var(--orange)}
 .hero p{margin:0;max-width:520px;color:#E8EEF8;font-size:16px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.arrow.prev{left:12px}.arrow.next{right:12px}
 .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
 .dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}
 .dots button.on{background:#fff}
-@media(max-width:640px){.hero h1{font-size:28px}.slides{height:520px}.hero-body{align-items:center;text-align:center}.hero-body .pill,.hero-body p,.hero-body>div{margin-left:auto;margin-right:auto}}
+@media(max-width:640px){.hero h1{font-size:28px}.slides{height:520px}.hero-body{align-items:flex-start;text-align:left}.hero-body>*{margin-left:0;margin-right:auto}}
 section.block{padding:48px 0}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:-56px;position:relative;z-index:5}
-.opt{border-top:5px solid var(--blue)}
-.opt.or{border-top-color:var(--orange)}
-.opt.gr{border-top-color:var(--green)}
+.opt{border-top:5px solid var(--blue)}.opt.or{border-top-color:var(--orange)}.opt.gr{border-top-color:var(--green)}
 .opt h3{margin:8px 0 6px;font-size:20px}
 .opt p{margin:0 0 14px;color:var(--muted);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:#F3F6FA;color:var(--ink);border:1px solid var(--line)}
+.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:#F3F6FA;border:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
 .step{display:flex;gap:14px;align-items:flex-start}
 .step .n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--blue)}
-.step:nth-child(2) .n{background:var(--orange)}
-.step:nth-child(3) .n{background:var(--green)}
+.step:nth-child(2) .n{background:var(--orange);color:#14213D}.step:nth-child(3) .n{background:var(--green)}
 .logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:#FAFBFD}
 .logos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}
-.logo-chip{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;color:var(--ink);font-size:14px}
+.logo-chip{padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;background:#fff}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip.or.on{background:var(--orange);border-color:var(--orange)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .trip{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .trip:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,33,61,.12)}
@@ -1131,32 +1105,28 @@ section.block{padding:48px 0}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
 .vals div{font-size:11px;color:var(--muted)}
 .vals b{display:block;font-size:14px;color:var(--ink)}
-.vals .at b{color:var(--orange)}
-.vals .me b{color:var(--blue)}
+.vals .at b{color:#9A4B00}.vals .me b{color:#0062CC}
 .trip .btn{margin-top:auto}
 .panel-wrap{padding:28px 0 60px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
-.tab.on{color:var(--accent-text);border-bottom-color:var(--blue)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer;text-decoration:none}
+.tab.on{color:#0062CC;border-bottom-color:var(--blue)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
 .kpi b{display:block;font-size:24px;font-weight:800}
 .kpi span{font-size:12px;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field label{font-weight:600;font-size:14px}
 .field small{color:var(--muted);font-size:12px}
-.input,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;width:100%}
+.field input,.field select,.field textarea,.input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;width:100%}
 .field textarea{min-height:80px;resize:vertical}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.table{width:100%;border-collapse:collapse;font-size:14px}
-.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
-.table th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .list{display:grid;gap:14px}
 .item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .detail-hero{height:300px;border-radius:var(--r);background-size:cover;background-position:center;margin-bottom:18px}
 .detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:22px}
-@media(max-width:860px){.detail-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}.item{grid-template-columns:1fr}}
 .day{border-left:3px solid var(--blue);padding:4px 0 12px 14px;margin-bottom:10px}
 .day h4{margin:0 0 4px;font-size:15px}
 .day p{margin:0;color:var(--muted);font-size:14px}
@@ -1165,16 +1135,23 @@ ul.ok li{padding:6px 0;font-size:14px}
 ul.ok .y{color:var(--green);font-weight:800;margin-right:6px}
 ul.ok .n{color:#C0392B;font-weight:800;margin-right:6px}
 .stepper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.stepper span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F3F6FA;color:var(--muted);font-weight:600}
+.etapa{border:1px solid var(--line);border-radius:var(--r);padding:0 18px 18px;margin-bottom:16px;background:#fff}
+.etapa>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.etapa>summary::-webkit-details-marker{display:none}
+.etapa>summary::after{content:"+";font-size:20px;line-height:1;color:#0062CC}
+.etapa[open]>summary::after{content:"−"}
+.etapa[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+.chip input{margin:0}
+.stepper span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F3F6FA;color:var(--muted);font-weight:600;cursor:pointer}
 .stepper span.on{background:var(--blue);color:#fff}
-.calc{background:var(--blue-soft);border-radius:var(--r);padding:18px}
-.calc .big{font-size:28px;font-weight:800;color:var(--accent-text)}
+.calc{background:var(--soft);border-radius:var(--r);padding:18px}
+.calc .big{font-size:28px;font-weight:800;color:#0062CC}
 .calc-line{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed #C7D9F3}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
 .msgs{display:grid;gap:10px;max-height:340px;overflow:auto;padding:4px}
 .msg{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;background:#F3F6FA}
 .msg.me{margin-left:auto;background:var(--blue);color:#fff}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 dialog{border:0;border-radius:var(--r);padding:0;max-width:460px;width:90%;box-shadow:0 20px 50px rgba(20,33,61,.25)}
 dialog::backdrop{background:rgba(20,33,61,.5)}
@@ -1182,7 +1159,6 @@ dialog::backdrop{background:rgba(20,33,61,.5)}
 footer.foot{background:var(--ink);color:#fff;padding:32px 0;margin-top:40px}
 footer.foot .logo{color:#fff}
 footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
-@media print{header.top,.no-print,footer.foot,.hero,.toast{display:none!important}}
 </style>
 </head>
 <body>
@@ -1204,16 +1180,15 @@ footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
 <section id="home">
 <div class="hero">
 <div class="slides" id="slides">
-<div class="slide on" role="img" aria-label="Grupo de seis jovens rindo em uma praia tropical ao fim da tarde, com arquitetura colonial ao fundo" style="background-image:url('REPLACE_WITH_DATA_URI_1')"></div>
-<div class="slide" role="img" aria-label="Seis mulheres jovens tirando selfie em uma rua arborizada e ensolarada, com vitrines ao redor" style="background-image:url('REPLACE_WITH_DATA_URI_2')"></div>
-<div class="slide" role="img" aria-label="Grupo de onze pessoas posando em um terraço com vista para uma cidade costeira ao pôr do sol" style="background-image:url('REPLACE_WITH_DATA_URI_3')"></div>
+<div class="slide on" role="img" aria-label="Grupo de seis jovens rindo em uma praia tropical ao fim da tarde, com arquitetura colonial ao fundo" style="background-image:url('https://generated-images.adapta.one/galeradavila%40ipilon.org.br/01a2c6bc-6ff9-766d-b37f-c68ec46e325f/2026-12-30T11-38-16-060Z_Original_user_intent_Photorealistic_wide_travel_p.png')"></div>
+<div class="slide" role="img" aria-label="Seis mulheres jovens tirando selfie em uma rua arborizada e ensolarada, com vitrines ao redor" style="background-image:url('https://generated-images.adapta.one/galeradavila%40ipilon.org.br/01a2c6bc-6ff9-766d-b37f-c68ec46e325f/2026-12-30T11-38-56-167Z_Original_user_intent_Photorealistic_wide_travel_p.png')"></div>
+<div class="slide" role="img" aria-label="Grupo de onze pessoas posando em um terraço com vista para uma cidade costeira ao pôr do sol" style="background-image:url('https://generated-images.adapta.one/galeradavila%40ipilon.org.br/01a2c6bc-6ff9-766d-b37f-c68ec46e325f/2026-12-30T11-39-44-483Z_Original_user_intent_Photorealistic_wide_travel_p.png')"></div>
 <button type="button" class="arrow prev" id="prevSlide" aria-label="Foto anterior">‹</button>
 <button type="button" class="arrow next" id="nextSlide" aria-label="Próxima foto">›</button>
 <div class="hero-body">
-<span class="pill" style="width:max-content;background:#fff;color:var(--accent-text)">Novas viagens abertas para 2027</span>
+<span class="pill" style="background:#fff;color:#0062CC">Novas viagens abertas para 2027</span>
 <h1>Grupos de viagens feitos pra você <em>e por você</em></h1>
-<p>Monte seu grupo ou entre em um já formado. Cotações de fornecedores verificados, roteiro dia a dia e preço justo por pessoa.</p>
-<div><a href="#viagens" class="btn or">Ver viagens abertas</a></div>
+
 </div>
 <div class="dots" id="dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
 </div>
@@ -1256,17 +1231,7 @@ footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
 <button class="chip" data-cat="Natureza">Natureza</button>
 <button class="chip" data-cat="Moto">Moto</button>
 </div>
-<div class="grid" id="tripGrid">
-<article class="card trip" data-cat="Aventura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=patagonia%20mountains%20lake&color=blue')"><span class="pill">Aventura</span></div><div class="trip-b"><h3>Patagônia Argentina</h3><div class="meta">Argentina · 12 dias · 15/03/2027 a 26/03/2027</div><div class="bar"><i style="width:60%"></i></div><div class="small muted">6 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 9.800</b></div><div class="at">Atual<b>R$ 8.400</b></div><div class="me">Meta<b>R$ 7.600</b></div></div><a class="btn sm" href="#/viagem/patagonia-argentina">Saber mais</a></div></article>
-<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=kyoto%20temple%20japan&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Japão</h3><div class="meta">Japão · 14 dias · 05/04/2027 a 18/04/2027</div><div class="bar"><i style="width:40%"></i></div><div class="small muted">4 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 15.200</b></div><div class="at">Atual<b>R$ 13.900</b></div><div class="me">Meta<b>R$ 12.400</b></div></div><a class="btn sm" href="#/viagem/japao">Saber mais</a></div></article>
-<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=lisbon%20tram%20portugal&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Portugal</h3><div class="meta">Portugal · 10 dias · 10/05/2027 a 19/05/2027</div><div class="bar"><i style="width:70%"></i></div><div class="small muted">7 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 8.900</b></div><div class="at">Atual<b>R$ 7.700</b></div><div class="me">Meta<b>R$ 6.900</b></div></div><a class="btn sm" href="#/viagem/portugal">Saber mais</a></div></article>
-<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=marrakech%20morocco%20medina&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Marrocos</h3><div class="meta">Marrocos · 12 dias · 20/06/2027 a 01/07/2027</div><div class="bar"><i style="width:50%"></i></div><div class="small muted">5 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 10.400</b></div><div class="at">Atual<b>R$ 9.100</b></div><div class="me">Meta<b>R$ 8.200</b></div></div><a class="btn sm" href="#/viagem/marrocos">Saber mais</a></div></article>
-<article class="card trip" data-cat="Aventura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=machu%20picchu%20peru&color=blue')"><span class="pill">Aventura</span></div><div class="trip-b"><h3>Peru</h3><div class="meta">Peru · 11 dias · 12/07/2027 a 22/07/2027</div><div class="bar"><i style="width:80%"></i></div><div class="small muted">8 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 11.300</b></div><div class="at">Atual<b>R$ 9.800</b></div><div class="me">Meta<b>R$ 8.900</b></div></div><a class="btn sm" href="#/viagem/peru">Saber mais</a></div></article>
-<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=italy%20rome%20colosseum&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Itália</h3><div class="meta">Itália · 12 dias · 08/08/2027 a 19/08/2027</div><div class="bar"><i style="width:30%"></i></div><div class="small muted">3 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 12.600</b></div><div class="at">Atual<b>R$ 11.200</b></div><div class="me">Meta<b>R$ 10.100</b></div></div><a class="btn sm" href="#/viagem/italia">Saber mais</a></div></article>
-<article class="card trip" data-cat="Natureza"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=salta%20argentina%20colorful%20hills&color=green')"><span class="pill">Natureza</span></div><div class="trip-b"><h3>Salta e Jujuy</h3><div class="meta">Argentina · 8 dias · 14/09/2027 a 21/09/2027</div><div class="bar"><i style="width:55%"></i></div><div class="small muted">5 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 6.200</b></div><div class="at">Atual<b>R$ 5.400</b></div><div class="me">Meta<b>R$ 4.900</b></div></div><a class="btn sm" href="#/viagem/salta-e-jujuy">Saber mais</a></div></article>
-<article class="card trip" data-cat="Natureza"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=waterfall%20cerrado%20brazil&color=green')"><span class="pill">Natureza</span></div><div class="trip-b"><h3>Chapada dos Veadeiros</h3><div class="meta">Brasil · 7 dias · 10/10/2027 a 16/10/2027</div><div class="bar"><i style="width:45%"></i></div><div class="small muted">4 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 3.900</b></div><div class="at">Atual<b>R$ 3.300</b></div><div class="me">Meta<b>R$ 2.900</b></div></div><a class="btn sm" href="#/viagem/chapada-dos-veados">Saber mais</a></div></article>
-<article class="card trip" data-cat="Moto"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=motorcycle%20road%20northeast%20brazil&color=orange')"><span class="pill">Moto</span></div><div class="trip-b"><h3>Nordeste de moto</h3><div class="meta">Brasil · 10 dias · 05/11/2027 a 14/11/2027</div><div class="bar"><i style="width:65%"></i></div><div class="small muted">6 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 5.600</b></div><div class="at">Atual<b>R$ 4.800</b></div><div class="me">Meta<b>R$ 4.200</b></div></div><a class="btn sm" href="#/viagem/nordeste-de-moto">Saber mais</a></div></article>
-</div>
+<div class="grid" id="tripGrid"></div>
 </div>
 </section>
 
@@ -1275,9 +1240,9 @@ footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
 <p class="sec-title">Como funciona</p>
 <h2 class="h2">COMO FUNCIONA</h2>
 <div class="steps">
-<div class="step"><span class="n">1</span><div><b>Escolha ou crie a viagem</b><p class="muted small m-0">Grupos abertos ou sua própria viagem com roteiro.</p></div></div>
-<div class="step"><span class="n">2</span><div><b>Receba cotações</b><p class="muted small m-0">Fornecedores verificados enviam propostas.</p></div></div>
-<div class="step"><span class="n">3</span><div><b>Viaje em grupo</b><p class="muted small m-0">Feche a proposta, confirme vagas e embarque.</p></div></div>
+<div class="step"><span class="n">1</span><div><b>Escolha ou crie a viagem</b><p class="muted small" style="margin:0">Grupos abertos ou sua própria viagem com roteiro.</p></div></div>
+<div class="step"><span class="n">2</span><div><b>Receba cotações</b><p class="muted small" style="margin:0">Fornecedores verificados enviam propostas.</p></div></div>
+<div class="step"><span class="n">3</span><div><b>Viaje em grupo</b><p class="muted small" style="margin:0">Feche a proposta, confirme vagas e embarque.</p></div></div>
 </div>
 </div>
 </section>
@@ -1325,9 +1290,9 @@ footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
 
 var TRIPS = [
 {slug:"patagonia-argentina",nome:"Patagônia Argentina",destino:"El Chaltén e El Calafate",pais:"Argentina",inicio:"15/03/2027",fim:"26/03/2027",dias:12,cat:"Aventura",img:"https://img.usecurling.com/p/1000/500?q=patagonia%20mountains%20lake&color=blue",pessoas:6,meta:10,mercado:9800,atual:8400,alvo:7600,resumo:"Trekking em Fitz Roy e Torres del Paine com guias locais e refúgios de montanha.",roteiro:["Chegada a Buenos Aires e traslado a El Calafate","Lago Argentino e Glaciar Perito Moreno","Traslado a El Chaltén e primeira caminhada","Trekking Laguna de los Tres","Dia livre em El Chaltén","Travessia para Puerto Natales (Chile)","Torres del Paine: circuito leve","Torres del Paine: mirante das torres","Estância e observação de fauna","Retorno a El Calafate","Compras e jantar de despedida","Voo de volta"],incluso:["Hospedagem em pousadas","Traslados internos","Guia de trekking","Café da manhã"],naoIncluso:["Passagens aéreas internacionais","Almoços e jantares","Equipamento pessoal","Seguro viagem"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Seguro"]},
-{slug:"japao",nome:"Japão",destino:"Tóquio, Quioto e Osaka",pais:"Japão",inicio:"05/04/2027",fim:"18/04/2027",dias:14,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=kyoto%20temple%20japan&color=orange",pessoas:4,meta:10,mercado:15200,atual:13900,alvo:12400,resumo:"Templos, gastronomia e trens-bala com guia bilíngue e roteiro cultural completo.",roteiro:["Chegada a Tóquio","Shibuya e Harajuku","Asakusa e templo Senso-ji","Monte Fuji (bate-volta)","Traslado de trem-bala para Quioto","Fushimi Inari ao amanhecer","Gion e cerimônia do chá","Arashiyama e bambuzal","Nara e os cervos","Osaka: Dotonbori","Castelo de Osaka","Mercado Kuromon","Dia livre","Retorno a Tóquio e despedida"],incluso:["Hotéis 4 estrelas","JR Pass 7 dias","Guia bilíngue","Ingresso dos templos"],naoIncluso:["Passagens aéreas","Refeições não listadas","Compras pessoais"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos","Passeios"]},
+{slug:"japao",nome:"Japão",destino:"Tóquio, Quioto e Osaka",pais:"Japão",inicio:"05/04/2027",fim:"18/04/2027",dias:14,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=kyoto%20temple%20japan&color=orange",pessoas:4,meta:10,mercado:15200,atual:13900,alvo:12400,resumo:"Templos, gastronomia e trem-bala com guia bilíngue e roteiro cultural completo.",roteiro:["Chegada a Tóquio","Shibuya e Harajuku","Asakusa e templo Senso-ji","Monte Fuji (bate-volta)","Traslado de trem-bala para Quioto","Fushimi Inari ao amanhecer","Gion e cerimônia do chá","Arashiyama e bambuzal","Nara e os cervos","Osaka: Dotonbori","Castelo de Osaka","Mercado Kuromon","Dia livre","Retorno a Tóquio e despedida"],incluso:["Hotéis 4 estrelas","JR Pass 7 dias","Guia bilíngue","Ingresso dos templos"],naoIncluso:["Passagens aéreas","Refeições não listadas","Compras pessoais"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos","Passeios"]},
 {slug:"portugal",nome:"Portugal",destino:"Lisboa, Porto e Algarve",pais:"Portugal",inicio:"10/05/2027",fim:"19/05/2027",dias:10,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=lisbon%20tram%20portugal&color=orange",pessoas:7,meta:10,mercado:8900,atual:7700,alvo:6900,resumo:"Lisboa, Douro e praias do Algarve com degustação de vinhos e fado.",roteiro:["Chegada a Lisboa","Alfama e Castelo de São Jorge","Belém: torre e pastéis","Trem a Sintra","Traslado para o Porto","Ribeira e cruzeiro no Douro","Vinícola no Douro","Livraria Lello e Foz","Traslado ao Algarve","Praia da Marinha e despedida"],incluso:["Hospedagem","Traslados","Degustação de vinho","Noite de fado"],naoIncluso:["Passagens aéreas","Refeições extras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Passeios"]},
-{slug:"marrocos",nome:"Marrocos",destino:"Marrakech, Fez e Deserto",pais:"Marrocos",inicio:"20/06/2027",fim:"01/07/2027",dias:12,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=marrakech%20morocco%20medina&color=orange",pessoas:5,meta:10,mercado:10400,atual:9100,alvo:8200,resumo:"Medinas, riads e uma noite no deserto do Saara com acampamento.",roteiro:["Chegada a Marrakech","Medina e souks","Jardins Majorelle","Traslado para Ouarzazate","Kasbah de Ait Ben Haddou","Vale das Rosas","Chegada às dunas de Merzouga","Noite no acampamento do deserto","Traslado a Fez","Medina de Fez","Curtumes e artesanato","Retorno a Marrakech"],incluso:["Riads e hotéis","Traslados com motorista","Acampamento no deserto","Guia local"],naoIncluso:["Passagens aéreas","Gorjetas","Compras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Receptivo"]},
+{slug:"marrocos",nome:"Marrocos",destino:"Marrakech, Fez e Deserto",pais:"Marrocos",inicio:"20/06/2027",fim:"01/07/2027",dias:12,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=marrakech%20morocco%20medina&color=orange",pessoas:5,meta:10,mercado:10400,atual:9100,alvo:8200,resumo:"Medinas, riads e uma noite no deserto do Saara com acampamento.",roteiro:["Chegada a Marrakech","Medina e souks","Jardins Majorelle","Traslado para Ouarzazate","Kasbah de Ait Ben Haddou","Vale das Rosas","Chegada às dunas de Merzouga","Noite no acampamento do deserto","Traslado a Fez","Medina de Fez","Curtumes e artesanato","Retorno a Marrakech"],incluso:["Riaads e hotéis","Traslados com motorista","Acampamento no deserto","Guia local"],naoIncluso:["Passagens aéreas","Gorjetas","Compras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Receptivo"]},
 {slug:"peru",nome:"Peru",destino:"Cusco, Vale Sagrado e Machu Picchu",pais:"Peru",inicio:"12/07/2027",fim:"22/07/2027",dias:11,cat:"Aventura",img:"https://img.usecurling.com/p/1000/500?q=machu%20picchu%20peru&color=blue",pessoas:8,meta:10,mercado:11300,atual:9800,alvo:8900,resumo:"Trilha Inca e Machu Picchu com aclimatação em Cusco e guias credenciados.",roteiro:["Chegada a Lima e voo a Cusco","Aclimatação em Cusco","Sacsayhuamán e Qoricancha","Vale Sagrado: Pisac","Chinchero e Ollantaytambo","Trem a Aguas Calientes","Machu Picchu com guia","Trilha Inca (dia 1)","Trilha Inca (dia 2)","Retorno a Cusco","Mercado de San Pedro","Voo de volta"],incluso:["Hospedagem","Trem de ida e volta","Entrada em Machu Picchu","Guia credenciado"],naoIncluso:["Passagens aéreas","Trilha de Inca: taxa de permissão","Seguro viagem"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Seguro","Passeios"]},
 {slug:"italia",nome:"Itália",destino:"Roma, Florença e Veneza",pais:"Itália",inicio:"08/08/2027",fim:"19/08/2027",dias:12,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=italy%20rome%20colosseum&color=orange",pessoas:3,meta:10,mercado:12600,atual:11200,alvo:10100,resumo:"Arte, gastronomia e gôndolas em um roteiro clássico pelo norte e centro da Itália.",roteiro:["Chegada a Roma","Coliseu e Fórum Romano","Vaticano e Capela Sistina","Trem a Florença","Galeria Uffizi","Duomo e Ponte Vecchio","Pisa (bate-volta)","Traslado a Veneza","Gôndola e Burano","Murano e vidro","Ilhas da lagoa","Dia livre e despedida"],incluso:["Hotéis centrais","Trens de alta velocidade","Guia em museus","Entradas"],naoIncluso:["Passagens aéreas","Refeições","Compras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos"]},
 {slug:"salta-e-jujuy",nome:"Salta e Jujuy",destino:"Salta, Purmamarca e Quebrada de Humahuaca",pais:"Argentina",inicio:"14/09/2027",fim:"21/09/2027",dias:8,cat:"Natureza",img:"https://img.usecurling.com/p/1000/500?q=salta%20argentina%20colorful%20hills&color=green",pessoas:5,meta:9,mercado:6200,atual:5400,alvo:4900,resumo:"Montanhas coloridas, vinícolas e paisagens andinas em carro com motorista.",roteiro:["Chegada a Salta","Cidade de Salta e Cerro San Bernardo","Trem às nuvens (bate-volta)","Purmamarca e Cerro de las Siete Colores","Quebrada de Humahuaca","Tilcara e ruínas","Vinícola em Cafayate","Retorno a Salta e despedida"],incluso:["Hospedagem","Motorista-guia","Traslados","Café da manhã"],naoIncluso:["Passagens aéreas","Trem às nuvens","Almoços"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Passeios","Locadora"]},
@@ -1337,7 +1302,7 @@ var TRIPS = [
 
 var PAST = [
 {nome:"Chile e Atacama",destino:"San Pedro do Atacama",periodo:"Jan/2026",pessoas:9},
-{nome:"Bahia de Barco",destino:"Morro de São Paulo",periodo:"Fev/2026",pessoas:12},
+{nome:"Bahia de Barca",destino:"Morro de São Paulo",periodo:"Fev/2026",pessoas:12},
 {nome:"Cordilheira Andina",destino:"Mendoza",periodo:"Mar/2026",pessoas:8}
 ];
 
@@ -1361,347 +1326,419 @@ var OPPS_DEFAULT = [
 {viagem:"nordeste-de-moto",servico:"Locadora",pessoas:6,alvo:9,situacao:"Aberta"}
 ];
 
-var SERVICOS = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
+var SERVICES = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
 
-// ---------- safe storage ----------
-function safeGet(key, def, validator){
-try{
-var raw = window.localStorage.getItem(key);
-if(!raw || raw === "[]" || raw === "null") return def;
-var v = JSON.parse(raw);
-if(validator && !validator(v)) return def;
-return v;
-}catch(e){ return def; }
-}
-function safeSet(key, val){
-try{ window.localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
-}
-var isArr = function(v){ return Array.isArray(v) && v.length > 0; };
+function n(v){var x=Number(v);return isFinite(x)?x:0}
+function brl(v){return "R$ "+n(v).toLocaleString("pt-BR",{maximumFractionDigits:0})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pct(p,t){var tt=n(t)||1;return Math.min(100,Math.round(n(p)/tt*100))}
+function isArr(v){return Array.isArray(v)&&v.length>0}
+function safeGet(k,d,val){try{var r=localStorage.getItem(k);if(!r||r==="[]"||r==="null")return d;var v=JSON.parse(r);if(val&&!val(v))return d;return v}catch(e){return d}}
+function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
-var CUSTOM_TRIPS = safeGet("yalla_viagens", [], isArr);
-var QUOTES = safeGet("yalla_cotacoes", QUOTES_DEFAULT, isArr);
-var MSGS = safeGet("yalla_msgs", MSGS_DEFAULT, isArr);
-var ALL_TRIPS = function(){ return TRIPS.concat(CUSTOM_TRIPS); };
+var CUSTOM_TRIPS = safeGet("yalla_viagens",[],isArr);
+var QUOTES = safeGet("yalla_cotacoes",QUOTES_DEFAULT,isArr);
+var MSGS = safeGet("yalla_msgs",MSGS_DEFAULT,isArr);
+function allTrips(){return TRIPS.concat(CUSTOM_TRIPS)}
+function findTrip(slug){var a=allTrips();for(var i=0;i<a.length;i++){if(a[i].slug===slug)return a[i]}return null}
 
-// ---------- helpers ----------
-function n(v){ var x = Number(v); return isFinite(x) ? x : 0; }
-function brl(v){ return "R$ " + n(v).toLocaleString("pt-BR",{maximumFractionDigits:0}); }
-function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function pct(p,t){ var tt = n(t)||1; return Math.min(100, Math.round(n(p)/tt*100)); }
-function findTrip(slug){ var a = ALL_TRIPS(); for(var i=0;i<a.length;i++){ if(a[i].slug===slug) return a[i]; } return null; }
-function toast(msg){
-var t = document.getElementById("toast");
-if(!t) return;
-t.textContent = String(msg);
-t.classList.add("on");
-clearTimeout(t._h);
-t._h = setTimeout(function(){ t.classList.remove("on"); }, 2400);
-}
-function tripCardHtml(t){
-return '<article class="card trip" data-cat="'+esc(t.cat)+'"><div class="cover" style="background-image:url(\''+esc(t.img)+'\')"><span class="pill">'+esc(t.cat)+'</span></div><div class="trip-b"><h3>'+esc(t.nome)+'</h3><div class="meta">'+esc(t.pais)+' · '+n(t.dias)+' dias · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas</div><div class="vals"><div>Mercado<b>'+brl(t.mercado)+'</b></div><div class="at">Atual<b>'+brl(t.atual)+'</b></div><div class="me">Meta<b>'+brl(t.alvo)+'</b></div></div><a class="btn sm" href="#/viagem/'+esc(t.slug)+'">Saber mais</a></div></article>';
+window.toast = function(m){
+var t=document.getElementById("toast"); if(!t) return;
+t.textContent=String(m); t.classList.add("on");
+clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on")},2400);
+};
+
+function tripCard(t){
+return '<article class="card trip" data-cat="'+esc(t.cat)+'">'
++'<div class="cover" style="background-image:url(\''+esc(t.img)+'\')"><span class="pill">'+esc(t.cat)+'</span></div>'
++'<div class="trip-b">'
++'<h3>'+esc(t.nome)+'</h3>'
++'<div class="meta">'+esc(t.pais)+' · '+n(t.dias)+' dias · '+esc(t.inicio)+' a '+esc(t.fim)+'</div>'
++'<div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div>'
++'<div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas</div>'
++'<div class="vals"><div>Mercado<b>'+brl(t.mercado)+'</b></div><div class="at">Atual<b>'+brl(t.atual)+'</b></div><div class="me">Meta<b>'+brl(t.alvo)+'</b></div></div>'
++'<a class="btn sm" href="#/viagem/'+esc(t.slug)+'">Saber mais</a>'
++'</div></article>';
 }
 
-// ---------- rendering: home filters & past ----------
 function applyFilter(cat){
-var cards = document.querySelectorAll("#tripGrid .trip");
+var cards=document.querySelectorAll("#tripGrid .trip");
 for(var i=0;i<cards.length;i++){
-var show = cat === "Todas" || cards[i].getAttribute("data-cat") === cat;
-cards[i].style.display = show ? "" : "none";
+cards[i].style.display=(cat==="Todas"||cards[i].getAttribute("data-cat")===cat)?"":"none";
 }
-var chips = document.querySelectorAll("#filters .chip");
-for(var j=0;j<chips.length;j++){ chips[j].classList.toggle("on", chips[j].getAttribute("data-cat") === cat); }
-}
-function renderPast(){
-var g = document.getElementById("pastGrid");
-if(!g) return;
-var h = "";
-for(var i=0;i<PAST.length;i++){
-var p = PAST[i];
-h += '<div class="card"><span class="pill gr">Concluída</span><h3 style="margin:10px 0 4px">'+esc(p.nome)+'</h3><div class="meta">'+esc(p.destino)+' · '+esc(p.periodo)+'</div><p class="small muted">'+n(p.pessoas)+' viajantes participaram.</p></div>';
-}
-g.innerHTML = h;
+var chips=document.querySelectorAll("#filters .chip");
+for(var j=0;j<chips.length;j++){chips[j].classList.toggle("on",chips[j].getAttribute("data-cat")===cat)}
 }
 
 function renderTripsGrid(){
-var g = document.getElementById("tripGrid");
-if(!g) return;
-var list = ALL_TRIPS();
-var html = "";
-for(var i=0;i<list.length;i++) html += tripCardHtml(list[i]);
-if(html) g.innerHTML = html;
+var g=document.getElementById("tripGrid"); if(!g) return;
+var list=allTrips(); var html="";
+for(var i=0;i<list.length;i++) html+=tripCard(list[i]);
+if(html) g.innerHTML=html;
 }
 
-// ---------- routing ----------
+function renderPast(){
+var g=document.getElementById("pastGrid"); if(!g) return;
+var h="";
+for(var i=0;i<PAST.length;i++){var p=PAST[i];
+h+='<div class="card"><span class="pill gr">Concluída</span><h3 style="margin:10px 0 4px">'+esc(p.nome)+'</h3><div class="meta">'+esc(p.destino)+' · '+esc(p.periodo)+'</div><p class="small muted">'+n(p.pessoas)+' viajantes participaram.</p></div>';
+}
+g.innerHTML=h;
+}
+
+var CURRENT = "";
+
+function go(path){
+CURRENT = (path == null ? "" : String(path)).replace(/^#\/?/, "");
+try{
+history.replaceState(null, "", CURRENT ? "#/" + CURRENT : "#/");
+}catch(e){}
+render();
+}
+window.go = go;
+
 function route(){
-var h = (window.location.hash || "").replace(/^#/,"");
-if(h === "" || h === "/") return {name:"home"};
-if(h === "/historico") return {name:"historico"};
-var m;
-if(h === "/fornecedor") return {name:"fornecedor", tab:"oportunidades"};
-if(h === "/fornecedor/cotacoes") return {name:"fornecedor", tab:"cotacoes"};
-if(h === "/fornecedor/mensagens") return {name:"fornecedor", tab:"mensagens"};
-if(h === "/fornecedor/cadastro") return {name:"fornecedor", tab:"cadastro"};
-if(h === "/cadastro-fornecedor") return {name:"cadastro"};
-if(h === "/organizador") return {name:"organizador", tab:"viagens"};
-if(h === "/organizador/cotacoes") return {name:"organizador", tab:"cotacoes"};
-if(h === "/organizador/mensagens") return {name:"organizador", tab:"mensagens"};
-if(h === "/organizador/cadastro") return {name:"organizador", tab:"cadastro"};
-if(h === "/criar-viagem") return {name:"wizard"};
-m = h.match(/^\/viagem\/([a-z0-9\-]+)$/);
-if(m && findTrip(m[1])) return {name:"detalhe", slug:m[1]};
+var hashVal = (window.location.hash||"").replace(/^#\/?/,"");
+var h = CURRENT;
+if(h === "" && hashVal !== "" && hashVal !== "/"){
+h = hashVal;
+CURRENT = hashVal;
+}
+if(h==="" || h==="/") return {name:"home"};
+if(h==="historico") return {name:"historico"};
+if(h==="fornecedor") return {name:"fornecedor",tab:"oportunidades"};
+if(h==="fornecedor/cotacoes") return {name:"fornecedor",tab:"cotacoes"};
+if(h==="fornecedor/mensagens") return {name:"fornecedor",tab:"mensagens"};
+if(h==="fornecedor/cadastro") return {name:"fornecedor",tab:"cadastro"};
+if(h==="cadastro-fornecedor") return {name:"cadastro"};
+if(h==="organizador") return {name:"organizador",tab:"viagens"};
+if(h==="organizador/cotacoes") return {name:"organizador",tab:"cotacoes"};
+if(h==="organizador/mensagens") return {name:"organizador",tab:"mensagens"};
+if(h==="organizador/cadastro") return {name:"organizador",tab:"cadastro"};
+if(h==="criar-viagem") return {name:"wizard"};
+var m=h.match(/^viagem\/([a-z0-9\-]+)$/);
+if(m && findTrip(m[1])) return {name:"detalhe",slug:m[1]};
 return {name:"home"};
 }
 
 function setNav(){
-var links = document.querySelectorAll("nav.menu a");
-var hash = window.location.hash || "#/";
+var links=document.querySelectorAll("nav.menu a");
+var hash = CURRENT ? ("#/" + CURRENT) : (window.location.hash || "#/");
 for(var i=0;i<links.length;i++){
-var href = links[i].getAttribute("href");
-links[i].classList.toggle("on", href === hash || (href === "#/" && hash === "#/"));
+var href=links[i].getAttribute("href");
+links[i].classList.toggle("on",href===hash || (href==="#/" && (hash==="#/"||hash==="#")));
 }
 }
 
 function render(){
-var r = route();
-var homeEls = [document.getElementById("home"), document.getElementById("historico")];
-var views = document.getElementById("views");
-var isHome = r.name === "home";
-var sectionTop = document.getElementById("home");
-if(sectionTop) sectionTop.style.display = isHome ? "" : "none";
-var hist = document.getElementById("historico");
-if(hist) hist.hidden = r.name !== "historico";
-if(r.name === "historico") { hist.hidden = false; if(sectionTop) sectionTop.style.display="none"; }
+try{
+var r=route();
+var home=document.getElementById("home");
+var hist=document.getElementById("historico");
+var views=document.getElementById("views");
+var isHome=(r.name==="home");
+if(home) home.style.display=isHome?"":"none";
+var heroBlock=document.querySelector(".hero");
+if(heroBlock) heroBlock.style.display=isHome?"":"none";
+var optsBlock=document.querySelector(".opts");
+if(optsBlock) optsBlock.style.display=isHome?"":"none";
+if(hist) hist.hidden=(r.name!=="historico");
 if(views){
-if(r.name === "home" || r.name === "historico"){ views.innerHTML = ""; }
-else if(r.name === "detalhe") views.innerHTML = renderDetalhe(r.slug);
-else if(r.name === "organizador") views.innerHTML = renderOrganizador(r.tab);
-else if(r.name === "fornecedor") views.innerHTML = renderFornecedor(r.tab);
-else if(r.name === "cadastro") views.innerHTML = renderCadastro();
-else if(r.name === "wizard") views.innerHTML = renderWizard();
+if(r.name==="home"||r.name==="historico"){ views.innerHTML="" }
+else if(r.name==="detalhe") views.innerHTML=renderDetalhe(r.slug);
+else if(r.name==="organizador") views.innerHTML=renderOrganizador(r.tab);
+else if(r.name==="fornecedor") views.innerHTML=renderFornecedor(r.tab);
+else if(r.name==="cadastro") views.innerHTML=renderCadastro();
+else if(r.name==="wizard") views.innerHTML=renderWizard();
 }
 setNav();
-if(r.name === "home") renderTripsGrid();
+if(r.name==="home") renderTripsGrid();
 window.scrollTo(0,0);
+}catch(e){ console.error(e); }
 }
 
-// ---------- detail ----------
 function renderDetalhe(slug){
-var t = findTrip(slug);
-if(!t) return "";
-var roteiro = "";
+var t=findTrip(slug); if(!t) return "";
+var roteiro="";
 for(var i=0;i<t.roteiro.length;i++){
-roteiro += '<div class="day"><h4>Dia '+(i+1)+' — '+esc(t.roteiro[i])+'</h4><p>'+esc(t.roteiro[i])+': atividades livres e acompanhamento do guia local.</p></div>';
+roteiro+='<div class="day"><h4>Dia '+(i+1)+' — '+esc(t.roteiro[i])+'</h4><p>'+esc(t.roteiro[i])+': atividades livres e acompanhamento do guia local.</p></div>';
 }
-var inc = "", nInc = "";
-for(var a=0;a<t.incluso.length;a++) inc += '<li><span class="y">✓</span>'+esc(t.incluso[a])+'</li>';
-for(var b=0;b<t.naoIncluso.length;b++) nInc += '<li><span class="n">✕</span>'+esc(t.naoIncluso[b])+'</li>';
-var chips = "";
-for(var c=0;c<t.servicos.length;c++) chips += '<span class="pill">'+esc(t.servicos[c])+'</span>';
-var remun = Math.round(n(t.atual)*0.10);
-var taxa = Math.round(n(t.atual)*0.01);
-return '<div class="panel-wrap">'+
-'<div class="toolbar"><a class="btn gh sm" href="#/">← Voltar</a><span class="pill">'+esc(t.cat)+'</span></div>'+
-'<div class="detail-hero" style="background-image:url(\''+esc(t.img)+'\')"></div>'+
-'<p class="sec-title">'+esc(t.pais)+' · '+n(t.dias)+' dias</p>'+
-'<h1 class="h2">'+esc(t.nome)+'</h1>'+
-'<p class="muted">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</p>'+
-'<p>'+esc(t.resumo)+'</p>'+
-'<div class="detail-grid"><div>'+
-'<div class="kpis"><div class="card kpi"><b>'+brl(t.mercado)+'</b><span>Valor de mercado por pessoa</span></div><div class="card kpi"><b style="color:var(--orange)">'+brl(t.atual)+'</b><span>Valor atual por pessoa</span></div><div class="card kpi"><b style="color:var(--blue)">'+brl(t.alvo)+'</b><span>Meta do grupo por pessoa</span></div></div>'+
-'<div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><p class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas no grupo</p>'+
-'<h2 class="sec-title" style="margin-top:22px">Roteiro dia a dia</h2>'+roteiro+
-'<h2 class="sec-title" style="margin-top:22px">O que está incluído</h2><ul class="ok">'+inc+'</ul>'+
-'<h2 class="sec-title" style="margin-top:18px">O que não está incluído</h2><ul class="ok">'+nInc+'</ul>'+
-'</div><aside>'+
-'<div class="calc"><p class="sec-title">Remuneração do organizador</p><div class="big">'+brl(remun)+'</div><p class="note">Organizador recebe 10% do valor atual por pessoa.</p><div class="calc-line"><span>Taxa da plataforma (1%)</span><b>'+brl(taxa)+'</b></div><div class="calc-line"><span>Organizador</span><b>'+brl(remun)+'</b></div></div>'+
-'<div class="card" style="margin-top:14px"><p class="sec-title">Serviços que a viagem precisa</p><div class="actions">'+chips+'</div></div>'+
-'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="item"><div><b>Organizadora YALLA</b><p class="small muted m-0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'+
-'<button class="btn or" style="width:100%;margin-top:14px" onclick="window.skipUI&&skipUI.toast(\'Pedido de vaga enviado ao organizador!\',{type:\'success\'});toast(\'Pedido de vaga enviado ao organizador!\')">Quero entrar no grupo</button>'+
-'</aside></div></div>';
+var inc="",nInc="";
+for(var a=0;a<t.incluso.length;a++) inc+='<li><span class="y">✓</span>'+esc(t.incluso[a])+'</li>';
+for(var b=0;b<t.naoIncluso.length;b++) nInc+='<li><span class="n">✕</span>'+esc(t.naoIncluso[b])+'</li>';
+var chips="";
+for(var c=0;c<t.servicos.length;c++) chips+='<span class="pill">'+esc(t.servicos[c])+'</span>';
+var rem=Math.round(n(t.atual)*0.10), taxa=Math.round(n(t.atual)*0.01);
+return '<div class="panel-wrap">'
++'<div class="toolbar"><a class="btn gh sm" href="#/">← Voltar</a><span class="pill">'+esc(t.cat)+'</span></div>'
++'<div class="detail-hero" style="background-image:url(\''+esc(t.img)+'\')"></div>'
++'<p class="sec-title">'+esc(t.pais)+' · '+n(t.dias)+' dias</p>'
++'<h1 class="h2">'+esc(t.nome)+'</h1>'
++'<p class="muted">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</p>'
++'<p>'+esc(t.resumo)+'</p>'
++'<div class="detail-grid"><div>'
++'<div class="kpis">'
++'<div class="card kpi"><b>'+brl(t.mercado)+'</b><span>Valor de mercado por pessoa</span></div>'
++'<div class="card kpi"><b style="color:#9A4B00">'+brl(t.atual)+'</b><span>Valor atual por pessoa</span></div>'
++'<div class="card kpi"><b style="color:#0062CC">'+brl(t.alvo)+'</b><span>Meta do grupo por pessoa</span></div>'
++'</div>'
++'<div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div>'
++'<p class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas no grupo</p>'
++'<p class="sec-title" style="margin-top:22px">Roteiro dia a dia</p>'
++roteiro
++'<p class="sec-title" style="margin-top:22px">O que está incluso</p><ul class="ok">'+inc+'</ul>'
++'<p class="sec-title" style="margin-top:18px">O que não está incluso</p><ul class="ok">'+nInc+'</ul>'
++'</div>'
++'<aside>'
++'<div class="calc"><p class="sec-title">Remuneração do organizador</p><div class="big">'+brl(rem)+'</div><p class="note">Organizador recebe 10% do valor atual por pessoa.</p><div class="calc-line"><span>Taxa da plataforma (1%)</span><b>'+brl(taxa)+'</b></div><div class="calc-line"><span>Organizador</span><b>'+brl(rem)+'</b></div></div>'
++'<div class="card" style="margin-top:14px"><p class="sec-title">Serviços que a viagem precisa</p><div class="actions">'+chips+'</div></div>'
++'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="item"><div><b>Organizadora YALLA</b><p class="small muted" style="margin:0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'
++'<button class="btn or" style="width:100%;margin-top:14px" onclick="toast(\'Pedido de vaga enviado ao organizador!\')">Quero entrar no grupo</button>'
++'</aside></div></div>';
 }
 
-// ---------- organizador ----------
-function tabsHtml(base, tabs, active){
-var h = '<div class="tabs" role="tablist">';
+function tabsHtml(base,tabs,active){
+var h='<div class="tabs" role="tablist">';
 for(var i=0;i<tabs.length;i++){
-h += '<a class="tab'+(tabs[i][0]===active?' on':'')+'" href="#/'+base+(tabs[i][0]==='viagens'&&base==='organizador'?'':'/'+tabs[i][0])+'" role="tab">'+tabs[i][1]+'</a>';
+var isHomeTab=(tabs[i][0]==="viagens"&&base==="organizador");
+var href="#/"+base+(isHomeTab?"":"/"+tabs[i][0]);
+h+='<a class="tab'+(tabs[i][0]===active?' on':'')+'" href="'+href+'" role="tab">'+tabs[i][1]+'</a>';
 }
-return h+'</div>';
+return h+"</div>";
 }
+
 function renderOrganizador(tab){
-var head = '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do organizador</p><h1 class="h2">Suas viagens</h1><p class="muted small">Gerencie grupos, cotações e conversas com fornecedores.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/criar-viagem">+ Criar nova viagem</a></div></div>';
-head += tabsHtml("organizador",[["viagens","Minhas viagens"],["cotacoes","Cotações recebidas"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]], tab==="viagens"?"viagens":tab);
-if(tab==="cotacoes") return head + orgCotacoes() + '</div>';
-if(tab==="mensagens") return head + chatView() + '</div>';
-if(tab==="cadastro") return head + orgCadastro() + '</div>';
-return head + orgViagens() + '</div>';
+var head='<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do organizador</p><h1 class="h2">Suas viagens</h1><p class="muted small">Gerencie grupos, cotações e conversas com fornecedores.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/criar-viagem">+ Criar nova viagem</a></div></div>';
+head+=tabsHtml("organizador",[["viagens","Minhas viagens"],["cotacoes","Cotações recebidas"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]],tab);
+if(tab==="cotacoes") return head+orgCotacoes()+"</div>";
+if(tab==="mensagens") return head+chatView()+"</div>";
+if(tab==="cadastro") return head+orgCadastro()+"</div>";
+return head+orgViagens()+"</div>";
 }
+
 function orgViagens(){
-var list = ALL_TRIPS().slice(0,4);
-var h = '<div class="kpis"><div class="card kpi"><b>'+list.length+'</b><span>Viagens ativas</span></div><div class="card kpi"><b>'+QUOTES.length+'</b><span>Cotações recebidas</span></div><div class="card kpi"><b>'+brl(list.reduce(function(s,t){return s+n(t.atual)*n(t.pessoas);},0))+'</b><span>Volume previsto</span></div></div>';
-h += '<div class="list">';
+var list=allTrips().slice(0,4);
+var vol=list.reduce(function(s,t){return s+n(t.atual)*n(t.pessoas)},0);
+var h='<div class="kpis"><div class="card kpi"><b>'+list.length+'</b><span>Viagens ativas</span></div><div class="card kpi"><b>'+QUOTES.length+'</b><span>Cotações recebidas</span></div><div class="card kpi"><b>'+brl(vol)+'</b><span>Volume previsto</span></div></div>';
+h+='<div class="list">';
 for(var i=0;i<list.length;i++){
-var t=list[i]; var cot = QUOTES.filter(function(q){return q.viagem===t.slug;}).length;
-h += '<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill">'+esc(t.cat)+'</span><div class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas · '+brl(t.atual)+' por pessoa · '+cot+' cotações</div></div><div class="actions"><button class="btn sm gh" onclick="toast(\'Edição aberta em modo de revisão\')">Editar viagem</button><a class="btn sm gh" href="#/viagem/'+esc(t.slug)+'">Ver página da viagem</a><a class="btn sm" href="#/organizador/cotacoes">Cotações</a><button class="btn sm gh" onclick="toast(\'Viagem excluída da sua lista\')">Excluir</button></div></div>';
+var t=list[i];
+var cot=QUOTES.filter(function(q){return q.viagem===t.slug}).length;
+h+='<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill">'+esc(t.cat)+'</span><div class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas · '+brl(t.atual)+' por pessoa · '+cot+' cotações</div></div><div class="actions"><button class="btn sm gh" onclick="toast(\'Edição aberta em modo de revisão\')">Editar viagem</button><a class="btn sm gh" href="#/viagem/'+esc(t.slug)+'">Ver página da viagem</a><a class="btn sm" href="#/organizador/cotacoes">Cotações</a><button class="btn sm gh" onclick="toast(\'Viagem excluída da sua lista\')">Excluir</button></div></div>';
 }
-return h+'</div>';
+return h+"</div>";
 }
+
 function orgCotacoes(){
-var tripOpts = ALL_TRIPS().map(function(t){return '<option value="'+esc(t.slug)+'">'+esc(t.nome)+'</option>';}).join("");
-var servOpts = ['<option value="">Todos os serviços</option>'].concat(SERVICOS.map(function(s){return '<option>'+s+'</option>';})).join("");
-var h = '<div class="row2" style="margin-bottom:16px"><div class="field"><label for="fSit">Situação</label><select id="fSit" onchange="filtrarCot()"><option value="">Todas</option><option>EM ANÁLISE</option><option>ACEITA</option><option>NEGADA</option><option>EXPIRADA</option></select></div><div class="field"><label for="fViag">Viagem</label><select id="fViag" onchange="filtrarCot()"><option value="">Todas</option>'+tripOpts+'</select></div><div class="field"><label for="fServ">Serviço</label><select id="fServ" onchange="filtrarCot()">'+servOpts+'</select></div></div>';
-h += '<p class="small muted" style="margin-bottom:10px">Cotações chegam dos fornecedores e expiram na data de validade.</p><div class="list" id="cotList">'+cotCards(QUOTES)+'</div>';
+var tripOpts=allTrips().map(function(t){return '<option value="'+esc(t.slug)+'">'+esc(t.nome)+'</option>'}).join("");
+var servOpts='<option value="">Todos os serviços</option>'+SERVICES.map(function(s){return '<option>'+s+'</option>'}).join("");
+var h='<div class="row2" style="margin-bottom:16px"><div class="field"><label for="fSit">Situação</label><select id="fSit" onchange="filtrarCot()"><option value="">Todas</option><option>EM ANÁLISE</option><option>ACEITA</option><option>NEGADA</option><option>EXPIRADA</option></select></div><div class="field"><label for="fViag">Viagem</label><select id="fViag" onchange="filtrarCot()"><option value="">Todas</option>'+tripOpts+'</select></div><div class="field"><label for="fServ">Serviço</label><select id="fServ" onchange="filtrarCot()">'+servOpts+'</select></div></div>';
+h+='<p class="small muted" style="margin-bottom:10px">Cotações chegam dos fornecedores e expiram na data de validade.</p><div class="list" id="cotList">'+cotCards(QUOTES)+'</div>';
 return h;
 }
+
 function cotCards(list){
+if(!list.length) return '<p class="muted">Nenhuma cotação com esses filtros.</p>';
 var h="";
 for(var i=0;i<list.length;i++){
 var q=list[i]; var t=findTrip(q.viagem)||{nome:q.viagem};
-var cls = q.situacao==="ACEITA"?"gr":q.situacao==="NEGADA"?"rd":q.situacao==="EXPIRADA"?"or":"";
-h += '<div class="card item"><div><b>'+esc(q.fornecedor)+'</b> <span class="pill">'+esc(q.servico)+'</span> <span class="pill '+cls+'">'+esc(q.situacao)+'</span><div class="meta">'+esc(t.nome)+' · '+brl(q.valor)+' · recebida em '+esc(q.data)+' · validade '+esc(q.validade)+'</div>'+(q.motivo?'<div class="small muted">Motivo: '+esc(q.motivo)+'</div>':'')+'</div><div class="actions">'+
-(q.situacao==="EM ANÁLISE"?'<button class="btn sm" onclick="aceitarCot(\''+esc(q.id)+'\')">Aceitar proposta</button><button class="btn sm gh" onclick="negarCot(\''+esc(q.id)+'\')">Negar cotação</button>':'')+
-'<a class="btn sm gh" href="#/organizador/mensagens">Conversar com o fornecedor</a><button class="btn sm gh" onclick="toast(\'Detalhes da cotação exibidos\')">Ver detalhes</button></div></div>';
+var cls=q.situacao==="ACEITA"?"gr":q.situacao==="NEGADA"?"rd":q.situacao==="EXPIRADA"?"or":"";
+h+='<div class="card item"><div><b>'+esc(q.fornecedor)+'</b> <span class="pill">'+esc(q.servico)+'</span> <span class="pill '+cls+'">'+esc(q.situacao)+'</span><div class="meta">'+esc(t.nome)+' · '+brl(q.valor)+' · recebida em '+esc(q.data)+' · validade '+esc(q.validade)+'</div>'+(q.motivo?'<div class="small muted">Motivo: '+esc(q.motivo)+'</div>':'')+'</div><div class="actions">'+(q.situacao==="EM ANÁLISE"?'<button class="btn sm" onclick="aceitarCot(\''+esc(q.id)+'\')">Aceitar proposta</button><button class="btn sm gh" onclick="negarCot(\''+esc(q.id)+'\')">Negar cotação</button>':'')+'<a class="btn sm gh" href="#/organizador/mensagens">Conversar com o fornecedor</a><button class="btn sm gh" onclick="toast(\'Detalhes da cotação exibidos\')">Ver detalhes</button></div></div>';
 }
-return h || '<p class="muted">Nenhuma cotação com esses filtros.</p>';
-}
-window.filtrarCot = function(){
-var s=document.getElementById("fSit").value, v=document.getElementById("fViag").value, sv=document.getElementById("fServ").value;
-var out = QUOTES.filter(function(q){ return (!s||q.situacao===s)&&(!v||q.viagem===v)&&(!sv||q.servico===sv); });
-document.getElementById("cotList").innerHTML = cotCards(out);
-};
-window.aceitarCot = function(id){
-QUOTES = QUOTES.map(function(q){ return q.id===id?Object.assign({},q,{situacao:"ACEITA"}):q; });
-safeSet("yalla_cotacoes", QUOTES);
-toast("Proposta aceita com sucesso!"); filtrarCot();
-};
-window.negarCot = function(id){
-var dlg = document.getElementById("dlgNegar");
-dlg.setAttribute("data-id", id);
-dlg.showModal();
-};
-window.confirmarNegar = function(){
-var dlg = document.getElementById("dlgNegar");
-var id = dlg.getAttribute("data-id");
-var motivo = (document.getElementById("motivoNegar").value||"").trim() || "Sem motivo informado";
-QUOTES = QUOTES.map(function(q){ return q.id===id?Object.assign({},q,{situacao:"NEGADA",motivo:motivo}):q; });
-safeSet("yalla_cotacoes", QUOTES);
-dlg.close(); toast("Cotação negada."); filtrarCot();
-};
-function chatView(){
-var h = '<div class="card"><p class="sec-title">Conversa com fornecedores</p><div class="msgs" id="msgBox">';
-for(var i=0;i<MSGS.length;i++) h += '<div class="msg'+(MSGS[i].me?' me':'')+'"><small style="opacity:.8">'+esc(MSGS[i].de)+'</small><div>'+esc(MSGS[i].txt)+'</div></div>';
-h += '</div><form class="row2" style="margin-top:12px;grid-template-columns:1fr auto" onsubmit="enviarMsg(event)"><div class="field" style="margin:0"><label for="msgIn">Mensagem</label><input id="msgIn" placeholder="Escreva para o fornecedor…" required></div><button class="btn" type="submit" style="align-self:end">Enviar</button></form></div>';
 return h;
 }
-window.enviarMsg = function(e){
+
+window.filtrarCot=function(){
+var s=(document.getElementById("fSit")||{}).value||"",v=(document.getElementById("fViag")||{}).value||"",sv=(document.getElementById("fServ")||{}).value||"";
+var out=QUOTES.filter(function(q){return (!s||q.situacao===s)&&(!v||q.viagem===v)&&(!sv||q.servico===sv)});
+document.getElementById("cotList").innerHTML=cotCards(out);
+};
+
+window.aceitarCot=function(id){
+QUOTES=QUOTES.map(function(q){return q.id===id?Object.assign({},q,{situacao:"ACEITA"}):q});
+safeSet("yalla_cotacoes",QUOTES); toast("Proposta aceita com sucesso!"); filtrarCot();
+};
+
+window.negarCot=function(id){
+var dlg=document.getElementById("dlgNegar"); if(!dlg) return;
+dlg.setAttribute("data-id",id); dlg.showModal();
+};
+
+window.confirmarNegar=function(){
+var dlg=document.getElementById("dlgNegar"); var id=dlg.getAttribute("data-id");
+var motivo=((document.getElementById("motivoNegar")||{}).value||"").trim()||"Sem motivo informado";
+QUOTES=QUOTES.map(function(q){return q.id===id?Object.assign({},q,{situacao:"NEGADA",motivo:motivo}):q});
+safeSet("yalla_cotacoes",QUOTES); dlg.close(); toast("Cotação negada."); filtrarCot();
+};
+
+function chatView(){
+var h='<div class="card"><p class="sec-title">Conversa com fornecedores</p><div class="msgs" id="msgBox">';
+for(var i=0;i<MSGS.length;i++) h+='<div class="msg'+(MSGS[i].me?' me':'')+'"><small style="opacity:.8">'+esc(MSGS[i].de)+'</small><div>'+esc(MSGS[i].txt)+'</div></div>';
+h+='</div><form class="row2" style="margin-top:12px;grid-template-columns:1fr auto" onsubmit="enviarMsg(event)"><div class="field" style="margin:0"><label for="msgIn">Mensagem</label><input id="msgIn" placeholder="Escreva para o fornecedor…" required></div><button class="btn" type="submit" style="align-self:end">Enviar</button></form></div>';
+return h;
+}
+
+window.enviarMsg=function(e){
 e.preventDefault();
 var i=document.getElementById("msgIn"); var v=(i.value||"").trim(); if(!v) return;
 MSGS.push({de:"Você",txt:v,me:true}); safeSet("yalla_msgs",MSGS);
 document.getElementById("msgBox").insertAdjacentHTML("beforeend",'<div class="msg me"><small style="opacity:.8">Você</small><div>'+esc(v)+'</div></div>');
 i.value=""; toast("Mensagem enviada!");
 };
+
 function orgCadastro(){
 return '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Dados do organizador exibidos nas páginas das viagens.</p><div class="row2"><div class="field"><label for="oNome">Nome</label><input id="oNome" value="Organizadora YALLA" autocomplete="name"></div><div class="field"><label for="oEmail">E-mail</label><input id="oEmail" type="email" value="contato@yalla.com.br" autocomplete="email"></div><div class="field"><label for="oTel">Telefone</label><input id="oTel" type="tel" value="(11) 98888-7777" autocomplete="tel"></div></div><button class="btn" onclick="toast(\'Cadastro salvo com sucesso!\')">Salvar cadastro</button></div>';
 }
 
-// ---------- fornecedor ----------
 function renderFornecedor(tab){
-var head = '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do fornecedor</p><h1 class="h2">Oportunidades de cotação</h1><p class="muted small">Viagens e serviços em formação aguardando propostas.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/cadastro-fornecedor">Cadastro de fornecedor</a></div></div>';
-head += tabsHtml("fornecedor",[["oportunidades","Oportunidades"],["cotacoes","Minhas cotações"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]], tab==="oportunidades"?"oportunidades":tab);
-if(tab==="cotacoes") return head + fornCotacoes() + '</div>';
-if(tab==="mensagens") return head + chatView() + '</div>';
-if(tab==="cadastro") return head + '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Complete seu cadastro para receber oportunidades.</p><a class="btn" href="#/cadastro-fornecedor">Abrir cadastro completo</a></div></div>';
-return head + fornOpps() + '</div>';
+var head='<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do fornecedor</p><h1 class="h2">Oportunidades de cotação</h1><p class="muted small">Viagens e serviços em formação aguardando propostas.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/cadastro-fornecedor">Cadastro de fornecedor</a></div></div>';
+head+=tabsHtml("fornecedor",[["oportunidades","Oportunidades"],["cotacoes","Minhas cotações"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]],tab);
+if(tab==="cotacoes") return head+fornCotacoes()+"</div>";
+if(tab==="mensagens") return head+chatView()+"</div>";
+if(tab==="cadastro") return head+'<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Complete seu cadastro para receber oportunidades.</p><a class="btn" href="#/cadastro-fornecedor">Abrir cadastro completo</a></div></div>';
+return head+fornOpps()+"</div>";
 }
+
 function fornOpps(){
 var h='<div class="list">';
 for(var i=0;i<OPPS_DEFAULT.length;i++){
 var o=OPPS_DEFAULT[i]; var t=findTrip(o.viagem)||{nome:o.viagem,destino:""};
-h += '<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill or">'+esc(o.servico)+'</span> <span class="pill gr">'+esc(o.situacao)+'</span><div class="meta">'+esc(t.destino||"")+' · '+n(o.pessoas)+' de '+n(o.alvo)+' pessoas</div></div><div class="actions"><button class="btn sm" onclick="toast(\'Formulário de cotação aberto\')">Enviar cotação</button><a class="btn sm gh" href="#/fornecedor/mensagens">Conversar com o organizador</a><a class="btn sm gh" href="#/viagem/'+esc(o.viagem)+'">Ver detalhes</a></div></div>';
+h+='<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill or">'+esc(o.servico)+'</span> <span class="pill gr">'+esc(o.situacao)+'</span><div class="meta">'+esc(t.destino||"")+' · '+n(o.pessoas)+' de '+n(o.alvo)+' pessoas</div></div><div class="actions"><button class="btn sm" onclick="toast(\'Formulário de cotação aberto\')">Enviar cotação</button><a class="btn sm gh" href="#/fornecedor/mensagens">Conversar com o organizador</a><a class="btn sm gh" href="#/viagem/'+esc(o.viagem)+'">Ver detalhes</a></div></div>';
 }
-return h+'</div>';
+return h+"</div>";
 }
+
 function fornCotacoes(){
 var h='<div class="list">';
 for(var i=0;i<QUOTES.length;i++){
 var q=QUOTES[i]; var t=findTrip(q.viagem)||{nome:q.viagem,pessoas:0};
-h += '<div class="card item"><div><a href="#/viagem/'+esc(q.viagem)+'"><b>'+esc(t.nome)+'</b></a> <span class="pill">'+esc(q.servico)+'</span><div class="meta">'+n(t.pessoas)+' pessoas · '+esc(q.situacao)+' · '+brl(q.valor)+'</div></div><a class="btn sm gh" href="#/viagem/'+esc(q.viagem)+'">Ver a viagem</a></div>';
+h+='<div class="card item"><div><a href="#/viagem/'+esc(q.viagem)+'"><b>'+esc(t.nome)+'</b></a> <span class="pill">'+esc(q.servico)+'</span><div class="meta">'+n(t.pessoas)+' pessoas · '+esc(q.situacao)+' · '+brl(q.valor)+'</div></div><a class="btn sm gh" href="#/viagem/'+esc(q.viagem)+'">Ver a viagem</a></div>';
 }
-return h+'</div>';
+return h+"</div>";
 }
 
-// ---------- cadastro fornecedor ----------
 function renderCadastro(){
-var servs = SERVICOS.concat(["Operadora","Agência"]).map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="svc" value="'+s+'"> '+s+'</label>';}).join(" ");
-return '<div class="panel-wrap"><p class="sec-title">Cadastro de fornecedor</p><h1 class="h2">Seja um parceiro YALLA</h1><p class="muted small">Três passos rápidos para começar a receber oportunidades.</p>'+
-'<div class="stepper"><span class="on" id="st1" onclick="stepF(1)">1. Dados da empresa</span><span id="st2" onclick="stepF(2)">2. Responsável</span><span id="st3" onclick="stepF(3)">3. Serviços</span></div>'+
-'<form class="card" id="fornForm" onsubmit="concluirFornecedor(event)">'+
-'<div data-step="1"><div class="row2"><div class="field"><label for="rs">Razão social</label><input id="rs" required placeholder="Ex.: Andes Expedições Ltda"><small>Nome jurídico da empresa.</small></div><div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" inputmode="numeric" placeholder="00.000.000/0001-00" required><small>Somente números ou formato padrão.</small></div><div class="field"><label for="cidade">Cidade / UF</label><input id="cidade" placeholder="São Paulo / SP" required></div><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="contato@empresa.com.br" required></div><div class="field"><label for="tel">Telefone</label><input id="tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div></div></div>'+
-'<div data-step="2" hidden><div class="row2"><div class="field"><label for="resp">Nome do responsável</label><input id="resp" autocomplete="name" placeholder="Maria Souza"></div><div class="field"><label for="cargo">Cargo</label><input id="cargo" placeholder="Diretora comercial"></div><div class="field"><label for="emailR">E-mail do responsável</label><input id="emailR" type="email" autocomplete="email" placeholder="maria@empresa.com.br"></div></div></div>'+
-'<div data-step="3" hidden><p class="small muted">Marque os serviços que você oferece.</p><div class="actions" style="flex-wrap:wrap">'+servs+'</div></div>'+
-'<div class="actions" style="margin-top:18px;justify-content:space-between"><button type="button" class="btn gh" onclick="stepNext(-1)">Anterior</button><div class="actions"><button type="button" class="btn gh" onclick="stepNext(1)">Próximo</button><button class="btn or" type="submit">Concluir cadastro</button></div></div></form></div>';
+var servs=SERVICES.concat(["Operadora","Agência"]).map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="svc" value="'+s+'"> '+s+'</label>'}).join(" ");
+return '<div class="panel-wrap"><p class="sec-title">Cadastro de fornecedores</p><h1 class="h2">Seja um parceiro YALLA</h1><p class="muted small">Três passos rápidos para começar a receber oportunidades.</p>'
++'<div class="stepper"><span class="on" id="st1" onclick="stepF(1)">1. Dados da empresa</span><span id="st2" onclick="stepF(2)">2. Responsável</span><span id="st3" onclick="stepF(3)">3. Serviços</span></div>'
++'<form class="card" id="fornForm" onsubmit="concluirFornecedor(event)">'
++'<div data-step="1"><div class="row2"><div class="field"><label for="rs">Razão social</label><input id="rs" required placeholder="Ex.: Andes Expedições Ltda"><small>Nome jurídico da empresa.</small></div><div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" inputmode="numeric" placeholder="00.000.000/0001-00" required><small>Somente números ou formato padrão.</small></div><div class="field"><label for="cidade">Cidade / UF</label><input id="cidade" placeholder="São Paulo / SP" required></div><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="contato@empresa.com.br" required></div><div class="field"><label for="tel">Telefone</label><input id="tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div></div></div>'
++'<div data-step="2" hidden><div class="row2"><div class="field"><label for="resp">Nome do responsável</label><input id="resp" autocomplete="name" placeholder="Maria Souza"></div><div class="field"><label for="cargo">Cargo</label><input id="cargo" placeholder="Diretora comercial"></div><div class="field"><label for="emailR">E-mail do responsável</label><input id="emailR" type="email" autocomplete="email" placeholder="maria@empresa.com.br"></div></div></div>'
++'<div data-step="3" hidden><p class="small muted">Marque os serviços que você oferece.</p><div class="actions" style="flex-wrap:wrap">'+servs+'</div></div>'
++'<div class="actions" style="margin-top:18px;justify-content:space-between"><button type="button" class="btn gh" onclick="stepNext(-1)">Anterior</button><div class="actions"><button type="button" class="btn gh" onclick="stepNext(1)">Próximo</button><button class="btn or" type="submit">Concluir cadastro</button></div></div></form></div>';
 }
-var stepAtual = 1;
-window.stepF = function(k){ stepAtual=k; mostrarStep(); };
-window.stepNext = function(d){ stepAtual=Math.min(3,Math.max(1,stepAtual+d)); mostrarStep(); };
+
+var stepAtual=1;
+window.stepF=function(k){ stepAtual=k; mostrarStep(); };
+window.stepNext=function(d){ stepAtual=Math.min(3,Math.max(1,stepAtual+d)); mostrarStep(); };
 function mostrarStep(){
 var secs=document.querySelectorAll("#fornForm [data-step]");
-for(var i=0;i<secs.length;i++) secs[i].hidden = Number(secs[i].getAttribute("data-step"))!==stepAtual;
+for(var i=0;i<secs.length;i++) secs[i].hidden=Number(secs[i].getAttribute("data-step"))!==stepAtual;
 for(var k=1;k<=3;k++){ var s=document.getElementById("st"+k); if(s) s.classList.toggle("on",k===stepAtual); }
 }
-window.concluirFornecedor = function(e){
+window.concluirFornecedor=function(e){
 e.preventDefault(); toast("Cadastro concluído! Você já pode receber oportunidades.");
 };
 
-// ---------- wizard ----------
+var PERFIL_GRUPOS=[["Perfil do grupo",["Casais","Amigos","Famílias","Viajantes solo","Melhor idade","Jovens","Misto"]],["Faixa etária",["18 a 25","26 a 35","36 a 45","46 a 55","55+"]],["Profissões",["Empresários","Autônomos","Servidores","Professores","Médicos e saúde","Advogados","TI e engenharia","Aposentados","Estudantes","Variadas"]],["Esportes",["Trilha e trekking","Corrida","Ciclismo","Surf","Mergulho","Esqui","Futebol","Vôlei","Crossfit","Nenhum"]],["Hobbies",["Praia","Gastronomia","Fotografia","Cultura e museus","Vida noturna","Natureza","Compras","Música","Aventura","Leitura"]]];
+var PACOTE_SVC=["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
+function chipGroup(title,name,items){return '<div class="field"><label>'+title+'</label><div class="actions" style="flex-wrap:wrap">'+items.map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="'+name+'" value="'+s+'"> '+s+'</label>'}).join(" ")+'</div></div>'}
 function renderWizard(){
-var steps=["Informações gerais","Pessoas","Valores","Dia a dia","Cotações","Revisão"];
-var st='<div class="stepper">'; for(var i=0;i<steps.length;i++) st+='<span'+(i===0?' class="on"':'')+'>'+(i+1)+'. '+steps[i]+'</span>'; st+='</div>';
-var servChips = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"].map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="wsvc" value="'+s+'"> '+s+'</label>';}).join(" ");
-var quoteSvc = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"].map(function(s,i){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="radio" name="qsvc" value="'+s+'"'+(i===0?' checked':'')+'> '+s+'</label>';}).join(" ");
-return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Criar viagem</p><h1 class="h2">Monte seu grupo de viagem</h1><p class="muted small">Preencha as etapas e publique para receber cotações.</p></div><a class="btn gh sm" href="#/organizador">← Voltar para a área do organizador</a></div>'+st+
-'<form class="card" id="wizForm" onsubmit="publicarViagem(event)">'+
-'<div class="sec-title">Informações gerais</div><div class="row2"><div class="field"><label for="wNome">Nome da viagem</label><input id="wNome" required placeholder="Ex.: Patagônia em grupo"><small>Como o grupo vai conhecer a viagem.</small></div><div class="field"><label for="wDest">Destino</label><input id="wDest" required placeholder="Ex.: El Chaltén"></div><div class="field"><label for="wPais">País</label><input id="wPais" placeholder="Argentina"></div><div class="field"><label for="wIni">Início</label><input id="wIni" type="date"><small>Data de saída do grupo.</small></div><div class="field"><label for="wFim">Fim</label><input id="wFim" type="date"></div><div class="field"><label for="wDias">Dias</label><input id="wDias" type="number" min="1" value="10"></div><div class="field"><label for="wCat">Categoria</label><select id="wCat"><option>Aventura</option><option>Cultura</option><option>Praia</option><option>Natureza</option><option>Moto</option></select></div></div>'+
-'<div class="field"><label for="wDesc">Descrição</label><textarea id="wDesc" placeholder="Conte o que torna essa viagem especial."></textarea></div>'+
-'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap">'+servChips+'</div><small>Marque o que o grupo precisa cotar.</small></div>'+
-'<div class="card" style="margin-bottom:14px"><p class="sec-title">O pacote completo deve incluir</p><p class="small muted">Pacotes: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</p></div>'+
-'<div class="sec-title">Pessoas</div><div class="row2"><div class="field"><label for="wPerfil">Perfil</label><input id="wPerfil" placeholder="Casais, amigos, 30 a 45 anos"></div><div class="field"><label for="wIdade">Faixa etária</label><input id="wIdade" placeholder="25 a 55 anos"></div><div class="field"><label for="wProf">Profissões</label><input id="wProf" placeholder="Variadas"></div><div class="field"><label for="wEsp">Esportes</label><input id="wEsp" placeholder="Trilhas, surf"></div><div class="field"><label for="wVagas">Vagas / meta</label><input id="wVagas" type="number" min="1" value="10"></div></div>'+
-'<div class="sec-title">Valores</div><div class="row2"><div class="field"><label for="wMer">Valor de mercado por pessoa (R$)</label><input id="wMer" type="number" value="9000"></div><div class="field"><label for="wAtu">Valor atual por pessoa (R$)</label><input id="wAtu" type="number" value="8000"></div><div class="field"><label for="wMeta">Meta por pessoa (R$)</label><input id="wMeta" type="number" value="7200"></div></div>'+
-'<div class="sec-title">Dia a dia</div><div class="field"><label for="wRoteiro">Atividades (uma por linha)</label><textarea id="wRoteiro" placeholder="Dia 1: chegada&#10;Dia 2: trilha"></textarea></div>'+
-'<div class="sec-title">Cotações</div><p class="small muted">Serviço</p><div class="actions" style="flex-wrap:wrap;margin-bottom:12px">'+quoteSvc+'</div><small class="muted" id="pacoteMsg">Pacote completo: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</small><div class="row2" style="margin-top:10px"><div class="field"><label for="wForn">Fornecedor</label><input id="wForn" placeholder="Nome do fornecedor"></div><div class="field"><label for="wValor" id="valLbl">Valor do pacote por pessoa</label><input id="wValor" type="number" value="8000"></div><div class="field"><label for="wVal">Validade</label><input id="wVal" type="date"></div></div>'+
-'<div class="row2"><div class="field"><label for="wPct">Porcentagem do total (%)</label><input id="wPct" type="number" value="10" min="0" max="100"></div><div class="field"><label for="wFixo">Valor fixo (R$)</label><input id="wFixo" type="number" value="0"></div></div>'+
-'<div class="calc" style="margin-bottom:14px"><p class="sec-title">Como o valor é composto</p><div class="calc-line"><span>Valor da viagem</span><b id="cVal">R$ 8.000</b></div><div class="calc-line"><span>Remuneração do organizador</span><b id="cRem">R$ 800</b></div><div class="calc-line"><span>Taxa da plataforma (1%)</span><b id="cTax">R$ 80</b></div><div class="calc-line"><span>Total estimado</span><b id="cTot" class="big">R$ 8.880</b></div></div>'+
-'<div class="sec-title">Revisão</div><p class="muted small">Confira os dados antes de publicar a viagem.</p>'+
-'<div class="actions" style="justify-content:space-between;margin-top:14px"><button type="button" class="btn gh" onclick="toast(\'Rascunho salvo\')">Salvar rascunho</button><div class="actions"><button type="button" class="btn gh" onclick="location.hash=\'#/organizador\'">Cancelar edição</button><button class="btn or" type="submit">Publicar viagem</button></div></div></form></div>';
+var servChips=SERVICES.map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="wsvc" value="'+s+'"> '+s+'</label>'}).join(" ");
+var quoteSvc=SERVICES.map(function(s,i){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="radio" name="qsvc" value="'+s+'"'+(i===0?' checked':'')+'> '+s+'</label>'}).join(" ");
+var perfilHtml=PERFIL_GRUPOS.map(function(g){return chipGroup(g[0],"wperfil",g[1])}).join("");
+return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Criar viagem</p><h1 class="h2">Monte seu grupo de viagem</h1><p class="muted small">Preencha as etapas e publique para receber cotações.</p></div><a class="btn gh sm" href="#/organizador">← Voltar para a área do organizador</a></div>'
++'<form class="card" id="wizForm" onsubmit="publicarViagem(event)">'
++'<details class="etapa" open><summary>1. Informações gerais</summary>'
++'<div class="row2"><div class="field"><label for="wNome">Nome da viagem</label><input id="wNome" required placeholder="Ex.: Patagônia em grupo"><small>Como o grupo vai conhecer a viagem.</small></div><div class="field"><label for="wDest">Destino</label><input id="wDest" required placeholder="Ex.: El Chaltén"></div><div class="field"><label for="wPais">País</label><input id="wPais" placeholder="Argentina"></div><div class="field"><label for="wIni">Início</label><input id="wIni" type="date"><small>Data de saída do grupo.</small></div><div class="field"><label for="wFim">Fim</label><input id="wFim" type="date"></div><div class="field"><label for="wDias">Dias</label><input id="wDias" type="number" min="1" value="10"></div><div class="field"><label for="wCat">Categoria</label><select id="wCat"><option>Aventura</option><option>Cultura</option><option>Praia</option><option>Natureza</option><option>Moto</option></select></div></div>'
++'<div class="field"><label for="wDesc">Descrição</label><textarea id="wDesc" placeholder="Conte o que torna essa viagem especial."></textarea></div>'
++'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap">'+servChips+'</div><small>Marque o que o grupo precisa cotar.</small></div>'
++'<div class="field"><label>Você aceita pacotes prontos?</label><label class="chip" style="display:flex;gap:6px;border-radius:12px"><input type="radio" name="wtipoCotacao" value="pacotes" checked> Sim, aceito receber pacotes prontos (pacote completo com todos os serviços inclusos e preço fechado)</label><label class="chip" style="display:flex;gap:6px;border-radius:12px"><input type="radio" name="wtipoCotacao" value="separados"> Não, quero receber apenas serviços separados</label></div>'
++'<div id="wpacoteBox">'+chipGroup("Serviços que o pacote deve obrigatoriamente incluir","wpacoteSvc",PACOTE_SVC)+'</div>'
++'<div class="card" style="margin-bottom:14px"><p class="sec-title">O pacote completo deve incluir</p><p class="small muted">Uma operadora pode enviar um pacote fechado já com preço final por pessoa, ou o organizador pode optar por receber serviços individuais.</p></div>'
++'</details>'
++'<details class="etapa" open><summary>2. Perfil do viajante</summary>'
++perfilHtml
++'<div class="row2"><div class="field"><label for="wVagas">Vagas / meta</label><input id="wVagas" type="number" min="1" value="10"></div></div>'
++'<div class="calc" id="perfilResumo" style="margin-bottom:14px"><p class="sec-title">Resumo do perfil</p><p class="small muted" id="perfilTxt">Nenhuma opção marcada.</p></div>'
++'</details>'
++'<details class="etapa" open><summary>3. Valores</summary>'
++'<div class="row2"><div class="field"><label for="wMer">Valor de mercado por pessoa (R$)</label><input id="wMer" type="number" value="9000"></div><div class="field"><label for="wAtu">Valor atual por pessoa (R$)</label><input id="wAtu" type="number" value="8000"></div><div class="field"><label for="wMeta">Meta por pessoa (R$)</label><input id="wMeta" type="number" value="7200"></div></div>'
++'</details>'
++'<details class="etapa" open><summary>4. Dia a dia</summary><div class="field"><label for="wRoteiro">Atividades (uma por linha)</label><textarea id="wRoteiro" placeholder="Dia 1: chegada&#10;Dia 2: trilha"></textarea></div></details>'
++'<details class="etapa" open><summary>5. Cotações</summary><p class="small muted">Serviço</p><div class="actions" style="flex-wrap:wrap;margin-bottom:12px">'+quoteSvc+'</div><small class="muted" id="pacoteMsg">Pacote completo: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</small><div class="row2" style="margin-top:10px"><div class="field"><label for="wForn">Fornecedor</label><input id="wForn" placeholder="Nome do fornecedor"></div><div class="field"><label for="wValor" id="valLbl">Valor do pacote por pessoa</label><input id="wValor" type="number" value="8000"></div><div class="field"><label for="wVal">Validade</label><input id="wVal" type="date"></div></div>'
++'<div class="row2"><div class="field"><label for="wPct">Percentual do total (%)</label><input id="wPct" type="number" value="10" min="0" max="100"></div><div class="field"><label for="wFixo">Valor fixo (R$)</label><input id="wFixo" type="number" value="0"></div></div>'
++'<div class="calc" style="margin-bottom:14px"><p class="sec-title">Como o valor é composto</p><div class="calc-line"><span>Valor da viagem</span><b id="cVal">R$ 8.000</b></div><div class="calc-line"><span>Remuneração do organizador</span><b id="cRem">R$ 800</b></div><div class="calc-line"><span>Taxa da plataforma (1%)</span><b id="cTax">R$ 80</b></div><div class="calc-line"><span>Total estimado</span><b id="cTot" class="big">R$ 8.880</b></div></div>'
++'</details>'
++'<details class="etapa" open><summary>6. Revisão</summary><p class="muted small">Confira os dados antes de publicar a viagem.</p></details>'
++'<div class="actions" style="justify-content:space-between;margin-top:14px"><button type="button" class="btn gh" onclick="toast(\'Rascunho salvo\')">Salvar rascunho</button><div class="actions"><button type="button" class="btn gh" onclick="go(\'organizador\')">Cancelar edição</button><button class="btn or" type="submit">Publicar viagem</button></div></div></form></div>';
 }
-window.publicarViagem = function(e){
+
+window.publicarViagem=function(e){
 e.preventDefault();
-var nome=(document.getElementById("wNome").value||"").trim();
-var dest=(document.getElementById("wDest").value||"").trim();
+var nome=((document.getElementById("wNome")||{}).value||"").trim();
+var dest=((document.getElementById("wDest")||{}).value||"").trim();
 if(!nome||!dest){ toast("Preencha nome e destino."); return; }
-var mer=n(document.getElementById("wMer").value), atu=n(document.getElementById("wAtu").value), meta=n(document.getElementById("wMeta").value);
-var novo={slug:nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36),nome:nome,destino:dest,pais:(document.getElementById("wPais").value||"Brasil"),inicio:"a definir",fim:"a definir",dias:n(document.getElementById("wDias").value)||1,cat:document.getElementById("wCat").value,img:"https://img.usecurling.com/p/1000/500?q=group%20travel%20adventure&color=blue",pessoas:0,meta:n(document.getElementById("wVagas").value)||10,mercado:mer,atual:atu,alvo:meta,resumo:(document.getElementById("wDesc").value||"Viagem criada pelo organizador."),roteiro:["Chegada e acolhimento","Dia livre"],incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:["Pacotes"]};
+var mer=n((document.getElementById("wMer")||{}).value), atu=n((document.getElementById("wAtu")||{}).value), meta=n((document.getElementById("wMeta")||{}).value);
+var roteiroTxt=((document.getElementById("wRoteiro")||{}).value||"").trim();
+var roteiro=roteiroTxt?roteiroTxt.split("\n").filter(function(l){return l.trim()}).map(function(l){return l.trim()}):["Chegada e acolhimento","Dia livre"];
+var novo={
+slug:nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36),
+nome:nome,destino:dest,pais:((document.getElementById("wPais")||{}).value||"Brasil"),
+inicio:"a definir",fim:"a definir",
+dias:n((document.getElementById("wDias")||{}).value)||1,
+cat:(document.getElementById("wCat")||{}).value||"Aventura",
+img:"https://img.usecurling.com/p/1000/500?q=group%20travel%20adventure&color=blue",
+pessoas:0,meta:n((document.getElementById("wVagas")||{}).value)||10,
+mercado:mer,atual:atu,alvo:meta,
+resumo:((document.getElementById("wDesc")||{}).value||"Viagem criada pelo organizador."),
+roteiro:roteiro,incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:["Pacotes"]
+};
+var perfil={perfilViajante:{}};
+var grupos=["Perfil do grupo","Faixa etária","Profissões","Esportes","Hobbies"];
+var nomes=["perfil","idade","profissoes","esportes","hobbies"];
+var mapa={"Perfil do grupo":"perfil","Faixa etária":"idade","Profissões":"profissoes","Esportes":"esportes","Hobbies":"hobbies"};
+for(var g=0;g<PERFIL_GRUPOS.length;g++){
+var arr=[];var cbs=document.querySelectorAll('input[name="wperfil"]:checked');
+for(var c=0;c<cbs.length;c++){ if(PERFIL_GRUPOS[g][1].indexOf(cbs[c].value)>-1 && arr.indexOf(cbs[c].value)<0) arr.push(cbs[c].value); }
+perfil.perfilViajante[mapa[PERFIL_GRUPOS[g][0]]]=arr;
+}
+novo.perfilViajante=perfil.perfilViajante;
 CUSTOM_TRIPS.push(novo); safeSet("yalla_viagens",CUSTOM_TRIPS);
 toast("Viagem atualizada com sucesso!");
-location.hash = "#/viagem/" + novo.slug;
+go("viagem/"+novo.slug);
 };
-function atualizaCalc(){
-var v=n((document.getElementById("wAtu")||{}).value), p=n((document.getElementById("wPct")||{}).value), f=n((document.getElementById("wFixo")||{}).value);
-var rem = f>0?f:Math.round(v*p/100), tax=Math.round(v*0.01), tot=v+rem+tax;
+
+function atualizarCalc(){
+var v=n(((document.getElementById("wAtu")||{}).value)), p=n(((document.getElementById("wPct")||{}).value)), f=n(((document.getElementById("wFixo")||{}).value));
+var rem=f>0?f:Math.round(v*p/100), tax=Math.round(v*0.01), tot=v+rem+tax;
 var a=document.getElementById("cVal"); if(!a) return;
-a.textContent=brl(v); document.getElementById("cRem").textContent=brl(rem); document.getElementById("cTax").textContent=brl(tax); document.getElementById("cTot").textContent=brl(tot);
+a.textContent=brl(v);
+document.getElementById("cRem").textContent=brl(rem);
+document.getElementById("cTax").textContent=brl(tax);
+document.getElementById("cTot").textContent=brl(tot);
 }
-document.addEventListener("input",function(e){ if(e.target && e.target.closest && e.target.closest("#wizForm")) atualizaCalc(); });
+document.addEventListener("input",function(e){ if(e.target&&e.target.closest&&e.target.closest("#wizForm")) atualizarCalc(); });
 document.addEventListener("change",function(e){
-if(e.target && e.target.name==="qsvc"){
+if(e.target&&e.target.name==="wtipoCotacao"){
+var box=document.getElementById("wpacoteBox"), pac=e.target.value==="pacotes";
+if(box) box.style.display=pac?"":"none";
+var r=document.querySelector('input[name="qsvc"][value="Pacotes"]');
+if(r&&pac) r.checked=true;
+}
+if(e.target&&e.target.name==="wperfil"){
+var sel=document.querySelectorAll('input[name="wperfil"]:checked');
+var vals=[];for(var k=0;k<sel.length;k++)vals.push(sel[k].value);
+var t=document.getElementById("perfilTxt"); if(t) t.textContent=vals.length?vals.join(", "):"Nenhuma opção marcada.";
+}
+if(e.target&&e.target.name==="qsvc"){
 var lbl=document.getElementById("valLbl"), msg=document.getElementById("pacoteMsg");
-var isPac = e.target.value==="Pacotes";
-if(lbl) lbl.textContent = isPac ? "Valor do pacote por pessoa" : "Valor por pessoa";
-if(msg) msg.style.display = isPac ? "" : "none";
+var isPac=e.target.value==="Pacotes";
+if(lbl) lbl.textContent=isPac?"Valor do pacote por pessoa":"Valor por pessoa";
+if(msg) msg.style.display=isPac?"":"none";
 }
 });
 
-// ---------- home carousel ----------
 var slideIdx=0, slideTimer=null;
 function showSlide(i){
 var s=document.querySelectorAll("#slides .slide"), d=document.querySelectorAll("#dots button");
@@ -1710,39 +1747,52 @@ slideIdx=(i+s.length)%s.length;
 for(var k=0;k<s.length;k++){ s[k].classList.toggle("on",k===slideIdx); if(d[k]) d[k].classList.toggle("on",k===slideIdx); }
 }
 function startCarousel(){
-var d=document.querySelectorAll("#dots button");
-var box=document.getElementById("slides");
-for(var i=0;i<d.length;i++){ (function(idx){ d[idx].addEventListener("click",function(){ showSlide(idx); }); })(i); }
+var d=document.querySelectorAll("#dots button"); var box=document.getElementById("slides");
+for(var i=0;i<d.length;i++){ (function(idx){ d[idx].addEventListener("click",function(){ showSlide(idx) }) })(i) }
 var pv=document.getElementById("prevSlide"), nx=document.getElementById("nextSlide");
-if(pv) pv.addEventListener("click",function(){ showSlide(slideIdx-1); });
-if(nx) nx.addEventListener("click",function(){ showSlide(slideIdx+1); });
+if(pv) pv.addEventListener("click",function(){ showSlide(slideIdx-1) });
+if(nx) nx.addEventListener("click",function(){ showSlide(slideIdx+1) });
 clearInterval(slideTimer);
-function go(){ slideTimer=setInterval(function(){ showSlide(slideIdx+1); },5000); }
-function stop(){ clearInterval(slideTimer); }
-if(box){ box.addEventListener("mouseenter",stop); box.addEventListener("mouseleave",go); }
+function go(){ slideTimer=setInterval(function(){ showSlide(slideIdx+1) },5000) }
+function stop(){ clearInterval(slideTimer) }
+if(box){ box.addEventListener("mouseenter",stop); box.addEventListener("mouseleave",go) }
 go();
 }
 
-// ---------- init ----------
 function init(){
 try{
 var chips=document.querySelectorAll("#filters .chip");
 for(var i=0;i<chips.length;i++){
-chips[i].addEventListener("click",function(){ applyFilter(this.getAttribute("data-cat")); });
+chips[i].addEventListener("click",function(){ applyFilter(this.getAttribute("data-cat")) });
 }
-renderPast();
-renderTripsGrid();
-startCarousel();
-}catch(e){}
+renderPast(); renderTripsGrid(); startCarousel();
+}catch(e){ console.error(e); }
 try{
-var dlgHtml = '<dialog id="dlgNegar"><div class="dlg"><h3 style="margin:0 0 6px">Negar cotação</h3><p class="small muted">Informe o motivo para o fornecedor entender a decisão.</p><div class="field"><label for="motivoNegar">Motivo</label><textarea id="motivoNegar" placeholder="Ex.: valor acima do orçamento"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn gh sm" onclick="document.getElementById(\'dlgNegar\').close()">Cancelar</button><button class="btn sm" onclick="confirmarNegar()">Confirmar negação</button></div></div></dialog>';
+var dlgHtml='<dialog id="dlgNegar"><div class="dlg"><h3 style="margin:0 0 6px">Negar cotação</h3><p class="small muted">Informe o motivo para o fornecedor entender a decisão.</p><div class="field"><label for="motivoNegar">Motivo</label><textarea id="motivoNegar" placeholder="Ex.: valor acima do orçamento"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn gh sm" onclick="document.getElementById(\'dlgNegar\').close()">Cancelar</button><button class="btn sm" onclick="confirmarNegar()">Confirmar negação</button></div></div></dialog>';
 document.body.insertAdjacentHTML("beforeend", dlgHtml);
-}catch(e){}
-window.addEventListener("hashchange",function(){ try{ render(); }catch(e){} });
-try{ render(); }catch(e){}
+}catch(e){ console.error(e); }
+document.addEventListener("click", function(e){
+var a = e.target && e.target.closest ? e.target.closest("a") : null;
+if(!a) return;
+var href = a.getAttribute("href");
+if(!href || href.charAt(0) !== "#") return;
+if(href === "#viagens"){
+e.preventDefault();
+if(CURRENT !== "") go("");
+var el = document.getElementById("viagens");
+if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+return;
+}
+if(href.indexOf("#/") === 0){
+e.preventDefault();
+go(href.replace(/^#\/?/, ""));
+}
+});
+window.addEventListener("hashchange",function(){ try{ go((location.hash||"").replace(/^#\/?/,"")) }catch(e){ console.error(e); } });
+try{ render() }catch(e){ console.error(e); }
 }
 
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
 else init();
 })();
 </script>
