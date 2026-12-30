@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YALLA — Conectando pessoas para viajar melhor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root{
+--accent:#007BFF;
+--accent-text:#0062CC;
+--accent-contrast:#ffffff;
+--ink:#14213D;
+--muted:#4A5A6E;
+--line:#E3E8EF;
+--blue:#007BFF;
+--orange:#FF8500;
+--green:#00B048;
+--blue-soft:#E8F1FD;
+--r:14px;
+--shadow:0 4px 18px rgba(20,33,61,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.55}
+a{color:var(--accent-text)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec-title{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--blue-soft);color:var(--accent-text)}
+.pill.or{background:#FFF0DC;color:#9A4B00}
+.pill.gr{background:#E2F7EA;color:#066B32}
+.pill.rd{background:#FDE7E7;color:#9B1C1C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;background:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,123,255,.25)}
+.btn.or{background:var(--orange);color:#fff}
+.btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.5px;text-decoration:none}
+.logo .y{color:var(--blue)}.logo .a{color:var(--orange)}.logo .l{color:var(--green)}.logo .l2{color:var(--blue)}.logo .a2{color:var(--orange)}
+.slogan{font-size:13px;color:var(--muted);display:none}
+@media(min-width:900px){.slogan{display:block}}
+nav.menu{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav.menu a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav.menu a:hover,nav.menu a.on{background:var(--blue-soft);color:var(--accent-text)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#007BFF 0%,#3D6FFF 55%,#FF8500 100%);color:#fff;padding:0}
+.slides{position:relative;height:440px}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}
+.slide.on{opacity:1}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.78),rgba(20,33,61,.25))}
+.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:1180px;margin:0 auto;padding:0 20px}
+.slide{background-color:#2a5bd7;background-image:linear-gradient(135deg,#007BFF 0%,#3D6FFF 55%,#FF8500 100%)}
+.slide.on{transition:opacity .8s,transform 6s ease;transform:scale(1.03)}
+.slide.on{transform:scale(1)}
+.slide::after{background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%)}
+.hero-body{align-items:flex-end;text-align:right;justify-content:center;max-width:1180px}
+.hero-body .pill{margin-left:auto}
+.hero-body p{margin-left:auto}
+.hero-body>div{margin-left:auto}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.arrow.prev{left:12px}.arrow.next{right:12px}
+.arrow:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero h1{font-size:40px;line-height:1.15;margin:0;font-weight:800;max-width:640px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0;max-width:520px;color:#E8EEF8;font-size:16px}
+.dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}
+.dots button.on{background:#fff}
+@media(max-width:640px){.hero h1{font-size:28px}.slides{height:520px}.hero-body{align-items:center;text-align:center}.hero-body .pill,.hero-body p,.hero-body>div{margin-left:auto;margin-right:auto}}
+section.block{padding:48px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:-56px;position:relative;z-index:5}
+.opt{border-top:5px solid var(--blue)}
+.opt.or{border-top-color:var(--orange)}
+.opt.gr{border-top-color:var(--green)}
+.opt h3{margin:8px 0 6px;font-size:20px}
+.opt p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:#F3F6FA;color:var(--ink);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--blue)}
+.step:nth-child(2) .n{background:var(--orange)}
+.step:nth-child(3) .n{background:var(--green)}
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:#FAFBFD}
+.logos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}
+.logo-chip{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;color:var(--ink);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.or.on{background:var(--orange);border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.trip{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.trip:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,33,61,.12)}
+.cover{height:170px;background-size:cover;background-position:center;position:relative}
+.cover .pill{position:absolute;top:12px;left:12px;background:#fff}
+.trip-b{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.trip h3{margin:0;font-size:18px}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:8px;background:#EDF1F6;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.vals div{font-size:11px;color:var(--muted)}
+.vals b{display:block;font-size:14px;color:var(--ink)}
+.vals .at b{color:var(--orange)}
+.vals .me b{color:var(--blue)}
+.trip .btn{margin-top:auto}
+.panel-wrap{padding:28px 0 60px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.tab.on{color:var(--accent-text);border-bottom-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.kpi b{display:block;font-size:24px;font-weight:800}
+.kpi span{font-size:12px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14px}
+.field small{color:var(--muted);font-size:12px}
+.input,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;width:100%}
+.field textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.table th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.list{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.detail-hero{height:300px;border-radius:var(--r);background-size:cover;background-position:center;margin-bottom:18px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:22px}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}}
+.day{border-left:3px solid var(--blue);padding:4px 0 12px 14px;margin-bottom:10px}
+.day h4{margin:0 0 4px;font-size:15px}
+.day p{margin:0;color:var(--muted);font-size:14px}
+ul.ok{list-style:none;padding:0;margin:0}
+ul.ok li{padding:6px 0;font-size:14px}
+ul.ok .y{color:var(--green);font-weight:800;margin-right:6px}
+ul.ok .n{color:#C0392B;font-weight:800;margin-right:6px}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.stepper span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F3F6FA;color:var(--muted);font-weight:600}
+.stepper span.on{background:var(--blue);color:#fff}
+.calc{background:var(--blue-soft);border-radius:var(--r);padding:18px}
+.calc .big{font-size:28px;font-weight:800;color:var(--accent-text)}
+.calc-line{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed #C7D9F3}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.msgs{display:grid;gap:10px;max-height:340px;overflow:auto;padding:4px}
+.msg{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;background:#F3F6FA}
+.msg.me{margin-left:auto;background:var(--blue);color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:460px;width:90%;box-shadow:0 20px 50px rgba(20,33,61,.25)}
+dialog::backdrop{background:rgba(20,33,61,.5)}
+.dlg{padding:22px}
+footer.foot{background:var(--ink);color:#fff;padding:32px 0;margin-top:40px}
+footer.foot .logo{color:#fff}
+footer.foot p{margin:4px 0;color:#C9D3E3;font-size:14px}
+@media print{header.top,.no-print,footer.foot,.hero,.toast{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-in">
+<a href="#/" class="logo" aria-label="YALLA início"><span class="y">Y</span><span class="a">A</span><span class="l">L</span><span class="l2">L</span><span class="a2">A</span></a>
+<span class="slogan">Conectando pessoas para viajar melhor</span>
+<nav class="menu" aria-label="Menu principal">
+<a href="#/" class="on">Viagens</a>
+<a href="#/historico">Viagens passadas</a>
+<a href="#/criar-viagem">Criar viagem</a>
+<a href="#/organizador" class="btn sm gh">Área do organizador</a>
+<a href="#/fornecedor" class="btn sm or">Área do fornecedor</a>
+</nav>
+</div>
+</header>
+
+<main id="app">
+<section id="home">
+<div class="hero">
+<div class="slides" id="slides">
+<div class="slide on" role="img" aria-label="Grupo de seis jovens rindo em uma praia tropical ao fim da tarde, com arquitetura colonial ao fundo" style="background-image:url('REPLACE_WITH_DATA_URI_1')"></div>
+<div class="slide" role="img" aria-label="Seis mulheres jovens tirando selfie em uma rua arborizada e ensolarada, com vitrines ao redor" style="background-image:url('REPLACE_WITH_DATA_URI_2')"></div>
+<div class="slide" role="img" aria-label="Grupo de onze pessoas posando em um terraço com vista para uma cidade costeira ao pôr do sol" style="background-image:url('REPLACE_WITH_DATA_URI_3')"></div>
+<button type="button" class="arrow prev" id="prevSlide" aria-label="Foto anterior">‹</button>
+<button type="button" class="arrow next" id="nextSlide" aria-label="Próxima foto">›</button>
+<div class="hero-body">
+<span class="pill" style="width:max-content;background:#fff;color:var(--accent-text)">Novas viagens abertas para 2027</span>
+<h1>Grupos de viagens feitos pra você <em>e por você</em></h1>
+<p>Monte seu grupo ou entre em um já formado. Cotações de fornecedores verificados, roteiro dia a dia e preço justo por pessoa.</p>
+<div><a href="#viagens" class="btn or">Ver viagens abertas</a></div>
+</div>
+<div class="dots" id="dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="opts">
+<div class="card opt">
+<p class="sec-title">Quero viajar</p>
+<h3>Entrar em um grupo aberto</h3>
+<p>Escolha uma viagem, veja o roteiro e garanta sua vaga junto com outros viajantes.</p>
+<a href="#viagens" class="btn">Ver grupos abertos</a>
+</div>
+<div class="card opt or">
+<p class="sec-title">Quero organizar</p>
+<h3>Montar meu grupo</h3>
+<p>Crie a viagem, reúna as pessoas e receba cotações de fornecedores em um só lugar.</p>
+<a href="#/criar-viagem" class="btn or">Criar viagem</a>
+</div>
+<div class="card opt gr">
+<p class="sec-title">Quero fornecer os meus serviços</p>
+<h3>Ofereça serviços para grupos</h3>
+<p>Cadastre sua empresa e receba oportunidades de cotação das viagens em andamento.</p>
+<div class="tags"><span>Pacotes</span><span>Hotelaria</span><span>Transfer</span><span>Locadora</span><span>Guia</span><span>Receptivo</span><span>Ingressos</span><span>Seguro</span><span>Passeios</span><span>Operadora</span><span>Agência</span></div>
+<a href="#/cadastro-fornecedor" class="btn gh">Cadastro de fornecedor</a>
+</div>
+</div>
+</div>
+
+<section class="block">
+<div class="wrap">
+<p class="sec-title">Viagens abertas</p>
+<h2 class="h2" id="viagens">Viagens em formação</h2>
+<p class="muted">Cada grupo tem meta de vagas e preço que cai conforme o grupo cresce.</p>
+<div class="filters" id="filters">
+<button class="chip on" data-cat="Todas">Todas</button>
+<button class="chip" data-cat="Aventura">Aventura</button>
+<button class="chip" data-cat="Cultura">Cultura</button>
+<button class="chip" data-cat="Praia">Praia</button>
+<button class="chip" data-cat="Natureza">Natureza</button>
+<button class="chip" data-cat="Moto">Moto</button>
+</div>
+<div class="grid" id="tripGrid">
+<article class="card trip" data-cat="Aventura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=patagonia%20mountains%20lake&color=blue')"><span class="pill">Aventura</span></div><div class="trip-b"><h3>Patagônia Argentina</h3><div class="meta">Argentina · 12 dias · 15/03/2027 a 26/03/2027</div><div class="bar"><i style="width:60%"></i></div><div class="small muted">6 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 9.800</b></div><div class="at">Atual<b>R$ 8.400</b></div><div class="me">Meta<b>R$ 7.600</b></div></div><a class="btn sm" href="#/viagem/patagonia-argentina">Saber mais</a></div></article>
+<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=kyoto%20temple%20japan&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Japão</h3><div class="meta">Japão · 14 dias · 05/04/2027 a 18/04/2027</div><div class="bar"><i style="width:40%"></i></div><div class="small muted">4 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 15.200</b></div><div class="at">Atual<b>R$ 13.900</b></div><div class="me">Meta<b>R$ 12.400</b></div></div><a class="btn sm" href="#/viagem/japao">Saber mais</a></div></article>
+<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=lisbon%20tram%20portugal&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Portugal</h3><div class="meta">Portugal · 10 dias · 10/05/2027 a 19/05/2027</div><div class="bar"><i style="width:70%"></i></div><div class="small muted">7 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 8.900</b></div><div class="at">Atual<b>R$ 7.700</b></div><div class="me">Meta<b>R$ 6.900</b></div></div><a class="btn sm" href="#/viagem/portugal">Saber mais</a></div></article>
+<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=marrakech%20morocco%20medina&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Marrocos</h3><div class="meta">Marrocos · 12 dias · 20/06/2027 a 01/07/2027</div><div class="bar"><i style="width:50%"></i></div><div class="small muted">5 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 10.400</b></div><div class="at">Atual<b>R$ 9.100</b></div><div class="me">Meta<b>R$ 8.200</b></div></div><a class="btn sm" href="#/viagem/marrocos">Saber mais</a></div></article>
+<article class="card trip" data-cat="Aventura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=machu%20picchu%20peru&color=blue')"><span class="pill">Aventura</span></div><div class="trip-b"><h3>Peru</h3><div class="meta">Peru · 11 dias · 12/07/2027 a 22/07/2027</div><div class="bar"><i style="width:80%"></i></div><div class="small muted">8 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 11.300</b></div><div class="at">Atual<b>R$ 9.800</b></div><div class="me">Meta<b>R$ 8.900</b></div></div><a class="btn sm" href="#/viagem/peru">Saber mais</a></div></article>
+<article class="card trip" data-cat="Cultura"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=italy%20rome%20colosseum&color=orange')"><span class="pill">Cultura</span></div><div class="trip-b"><h3>Itália</h3><div class="meta">Itália · 12 dias · 08/08/2027 a 19/08/2027</div><div class="bar"><i style="width:30%"></i></div><div class="small muted">3 de 10 pessoas</div><div class="vals"><div>Mercado<b>R$ 12.600</b></div><div class="at">Atual<b>R$ 11.200</b></div><div class="me">Meta<b>R$ 10.100</b></div></div><a class="btn sm" href="#/viagem/italia">Saber mais</a></div></article>
+<article class="card trip" data-cat="Natureza"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=salta%20argentina%20colorful%20hills&color=green')"><span class="pill">Natureza</span></div><div class="trip-b"><h3>Salta e Jujuy</h3><div class="meta">Argentina · 8 dias · 14/09/2027 a 21/09/2027</div><div class="bar"><i style="width:55%"></i></div><div class="small muted">5 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 6.200</b></div><div class="at">Atual<b>R$ 5.400</b></div><div class="me">Meta<b>R$ 4.900</b></div></div><a class="btn sm" href="#/viagem/salta-e-jujuy">Saber mais</a></div></article>
+<article class="card trip" data-cat="Natureza"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=waterfall%20cerrado%20brazil&color=green')"><span class="pill">Natureza</span></div><div class="trip-b"><h3>Chapada dos Veadeiros</h3><div class="meta">Brasil · 7 dias · 10/10/2027 a 16/10/2027</div><div class="bar"><i style="width:45%"></i></div><div class="small muted">4 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 3.900</b></div><div class="at">Atual<b>R$ 3.300</b></div><div class="me">Meta<b>R$ 2.900</b></div></div><a class="btn sm" href="#/viagem/chapada-dos-veados">Saber mais</a></div></article>
+<article class="card trip" data-cat="Moto"><div class="cover" style="background-image:url('https://img.usecurling.com/p/600/340?q=motorcycle%20road%20northeast%20brazil&color=orange')"><span class="pill">Moto</span></div><div class="trip-b"><h3>Nordeste de moto</h3><div class="meta">Brasil · 10 dias · 05/11/2027 a 14/11/2027</div><div class="bar"><i style="width:65%"></i></div><div class="small muted">6 de 9 pessoas</div><div class="vals"><div>Mercado<b>R$ 5.600</b></div><div class="at">Atual<b>R$ 4.800</b></div><div class="me">Meta<b>R$ 4.200</b></div></div><a class="btn sm" href="#/viagem/nordeste-de-moto">Saber mais</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="block" style="padding-top:0">
+<div class="wrap">
+<p class="sec-title">Como funciona</p>
+<h2 class="h2">COMO FUNCIONA</h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><div><b>Escolha ou crie a viagem</b><p class="muted small m-0">Grupos abertos ou sua própria viagem com roteiro.</p></div></div>
+<div class="step"><span class="n">2</span><div><b>Receba cotações</b><p class="muted small m-0">Fornecedores verificados enviam propostas.</p></div></div>
+<div class="step"><span class="n">3</span><div><b>Viaje em grupo</b><p class="muted small m-0">Feche a proposta, confirme vagas e embarque.</p></div></div>
+</div>
+</div>
+</section>
+
+<div class="logos">
+<div class="wrap">
+<p class="sec-title">Fornecedores parceiros</p>
+<div class="logos-grid">
+<div class="logo-chip">Andes Expedições</div>
+<div class="logo-chip">Sol Hotelaria</div>
+<div class="logo-chip">Transfer Rápido</div>
+<div class="logo-chip">Locadora Rota Sul</div>
+<div class="logo-chip">Guia Pampa</div>
+<div class="logo-chip">Receptivo Brasil</div>
+<div class="logo-chip">Seguro Viajante</div>
+<div class="logo-chip">Ingressos Já</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="historico" class="panel-wrap wrap" hidden>
+<p class="sec-title">Viagens passadas</p>
+<h2 class="h2">Histórico de grupos</h2>
+<p class="muted">Viagens concluídas pela comunidade YALLA.</p>
+<div class="grid" id="pastGrid"></div>
+</section>
+</main>
+
+<div class="wrap" id="views"></div>
+
+<footer class="foot">
+<div class="wrap">
+<a href="#/" class="logo"><span class="y">Y</span><span class="a">A</span><span class="l">L</span><span class="l2">L</span><span class="a2">A</span></a>
+<p>Conectando pessoas para viajar melhor</p>
+<p>Versão 1.0.0 · Build 2026.01 · © YALLA</p>
+</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var TRIPS = [
+{slug:"patagonia-argentina",nome:"Patagônia Argentina",destino:"El Chaltén e El Calafate",pais:"Argentina",inicio:"15/03/2027",fim:"26/03/2027",dias:12,cat:"Aventura",img:"https://img.usecurling.com/p/1000/500?q=patagonia%20mountains%20lake&color=blue",pessoas:6,meta:10,mercado:9800,atual:8400,alvo:7600,resumo:"Trekking em Fitz Roy e Torres del Paine com guias locais e refúgios de montanha.",roteiro:["Chegada a Buenos Aires e traslado a El Calafate","Lago Argentino e Glaciar Perito Moreno","Traslado a El Chaltén e primeira caminhada","Trekking Laguna de los Tres","Dia livre em El Chaltén","Travessia para Puerto Natales (Chile)","Torres del Paine: circuito leve","Torres del Paine: mirante das torres","Estância e observação de fauna","Retorno a El Calafate","Compras e jantar de despedida","Voo de volta"],incluso:["Hospedagem em pousadas","Traslados internos","Guia de trekking","Café da manhã"],naoIncluso:["Passagens aéreas internacionais","Almoços e jantares","Equipamento pessoal","Seguro viagem"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Seguro"]},
+{slug:"japao",nome:"Japão",destino:"Tóquio, Quioto e Osaka",pais:"Japão",inicio:"05/04/2027",fim:"18/04/2027",dias:14,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=kyoto%20temple%20japan&color=orange",pessoas:4,meta:10,mercado:15200,atual:13900,alvo:12400,resumo:"Templos, gastronomia e trens-bala com guia bilíngue e roteiro cultural completo.",roteiro:["Chegada a Tóquio","Shibuya e Harajuku","Asakusa e templo Senso-ji","Monte Fuji (bate-volta)","Traslado de trem-bala para Quioto","Fushimi Inari ao amanhecer","Gion e cerimônia do chá","Arashiyama e bambuzal","Nara e os cervos","Osaka: Dotonbori","Castelo de Osaka","Mercado Kuromon","Dia livre","Retorno a Tóquio e despedida"],incluso:["Hotéis 4 estrelas","JR Pass 7 dias","Guia bilíngue","Ingresso dos templos"],naoIncluso:["Passagens aéreas","Refeições não listadas","Compras pessoais"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos","Passeios"]},
+{slug:"portugal",nome:"Portugal",destino:"Lisboa, Porto e Algarve",pais:"Portugal",inicio:"10/05/2027",fim:"19/05/2027",dias:10,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=lisbon%20tram%20portugal&color=orange",pessoas:7,meta:10,mercado:8900,atual:7700,alvo:6900,resumo:"Lisboa, Douro e praias do Algarve com degustação de vinhos e fado.",roteiro:["Chegada a Lisboa","Alfama e Castelo de São Jorge","Belém: torre e pastéis","Trem a Sintra","Traslado para o Porto","Ribeira e cruzeiro no Douro","Vinícola no Douro","Livraria Lello e Foz","Traslado ao Algarve","Praia da Marinha e despedida"],incluso:["Hospedagem","Traslados","Degustação de vinho","Noite de fado"],naoIncluso:["Passagens aéreas","Refeições extras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Passeios"]},
+{slug:"marrocos",nome:"Marrocos",destino:"Marrakech, Fez e Deserto",pais:"Marrocos",inicio:"20/06/2027",fim:"01/07/2027",dias:12,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=marrakech%20morocco%20medina&color=orange",pessoas:5,meta:10,mercado:10400,atual:9100,alvo:8200,resumo:"Medinas, riads e uma noite no deserto do Saara com acampamento.",roteiro:["Chegada a Marrakech","Medina e souks","Jardins Majorelle","Traslado para Ouarzazate","Kasbah de Ait Ben Haddou","Vale das Rosas","Chegada às dunas de Merzouga","Noite no acampamento do deserto","Traslado a Fez","Medina de Fez","Curtumes e artesanato","Retorno a Marrakech"],incluso:["Riads e hotéis","Traslados com motorista","Acampamento no deserto","Guia local"],naoIncluso:["Passagens aéreas","Gorjetas","Compras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Receptivo"]},
+{slug:"peru",nome:"Peru",destino:"Cusco, Vale Sagrado e Machu Picchu",pais:"Peru",inicio:"12/07/2027",fim:"22/07/2027",dias:11,cat:"Aventura",img:"https://img.usecurling.com/p/1000/500?q=machu%20picchu%20peru&color=blue",pessoas:8,meta:10,mercado:11300,atual:9800,alvo:8900,resumo:"Trilha Inca e Machu Picchu com aclimatação em Cusco e guias credenciados.",roteiro:["Chegada a Lima e voo a Cusco","Aclimatação em Cusco","Sacsayhuamán e Qoricancha","Vale Sagrado: Pisac","Chinchero e Ollantaytambo","Trem a Aguas Calientes","Machu Picchu com guia","Trilha Inca (dia 1)","Trilha Inca (dia 2)","Retorno a Cusco","Mercado de San Pedro","Voo de volta"],incluso:["Hospedagem","Trem de ida e volta","Entrada em Machu Picchu","Guia credenciado"],naoIncluso:["Passagens aéreas","Trilha de Inca: taxa de permissão","Seguro viagem"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Seguro","Passeios"]},
+{slug:"italia",nome:"Itália",destino:"Roma, Florença e Veneza",pais:"Itália",inicio:"08/08/2027",fim:"19/08/2027",dias:12,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=italy%20rome%20colosseum&color=orange",pessoas:3,meta:10,mercado:12600,atual:11200,alvo:10100,resumo:"Arte, gastronomia e gôndolas em um roteiro clássico pelo norte e centro da Itália.",roteiro:["Chegada a Roma","Coliseu e Fórum Romano","Vaticano e Capela Sistina","Trem a Florença","Galeria Uffizi","Duomo e Ponte Vecchio","Pisa (bate-volta)","Traslado a Veneza","Gôndola e Burano","Murano e vidro","Ilhas da lagoa","Dia livre e despedida"],incluso:["Hotéis centrais","Trens de alta velocidade","Guia em museus","Entradas"],naoIncluso:["Passagens aéreas","Refeições","Compras"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos"]},
+{slug:"salta-e-jujuy",nome:"Salta e Jujuy",destino:"Salta, Purmamarca e Quebrada de Humahuaca",pais:"Argentina",inicio:"14/09/2027",fim:"21/09/2027",dias:8,cat:"Natureza",img:"https://img.usecurling.com/p/1000/500?q=salta%20argentina%20colorful%20hills&color=green",pessoas:5,meta:9,mercado:6200,atual:5400,alvo:4900,resumo:"Montanhas coloridas, vinícolas e paisagens andinas em carro com motorista.",roteiro:["Chegada a Salta","Cidade de Salta e Cerro San Bernardo","Trem às nuvens (bate-volta)","Purmamarca e Cerro de las Siete Colores","Quebrada de Humahuaca","Tilcara e ruínas","Vinícola em Cafayate","Retorno a Salta e despedida"],incluso:["Hospedagem","Motorista-guia","Traslados","Café da manhã"],naoIncluso:["Passagens aéreas","Trem às nuvens","Almoços"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Passeios","Locadora"]},
+{slug:"chapada-dos-veados",nome:"Chapada dos Veadeiros",destino:"Alto Paraíso de Goiás",pais:"Brasil",inicio:"10/10/2027",fim:"16/10/2027",dias:7,cat:"Natureza",img:"https://img.usecurling.com/p/1000/500?q=waterfall%20cerrado%20brazil&color=green",pessoas:4,meta:9,mercado:3900,atual:3300,alvo:2900,resumo:"Cachoeiras, cerrado e céu estrelado com guias de trilha e banho em rios cristalinos.",roteiro:["Chegada a Alto Paraíso","Cachoeira Almécegas","Vale da Lua","Cachoeira Santa Bárbara","Cânion do Rio Preto","Observação de estrelas","Retorno e despedida"],incluso:["Pousada","Guia de trilha","Entradas dos parques","Café da manhã"],naoIncluso:["Transporte até Alto Paraíso","Almoços","Equipamento"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Passeios","Seguro"]},
+{slug:"nordeste-de-moto",nome:"Nordeste de moto",destino:"Jericoacoara, Lençóis e Maceió",pais:"Brasil",inicio:"05/11/2027",fim:"14/11/2027",dias:10,cat:"Moto",img:"https://img.usecurling.com/p/1000/500?q=motorcycle%20road%20northeast%20brazil&color=orange",pessoas:6,meta:9,mercado:5600,atual:4800,alvo:4200,resumo:"Estradas de areia, dunas e praias do Nordeste em grupo de motociclistas com apoio.",roteiro:["Saída de Fortaleza","Trecho litorâneo até Jijoca","Jericoacoara e dunas","Traslado a Barreirinhas","Lençóis Maranhenses","Lagoas e passeio de bugue","Traslado para Natal","Praia de Pipa","Maceió e praias","Retorno e despedida"],incluso:["Hospedagem","Apoio de veículo de suporte","Guia de rota","Seguro da moto"],naoIncluso:["Combustível","Alimentação","Equipamento de proteção"],servicos:["Pacotes","Hotelaria","Locadora","Transfer","Guia","Seguro"]}
+];
+
+var PAST = [
+{nome:"Chile e Atacama",destino:"San Pedro do Atacama",periodo:"Jan/2026",pessoas:9},
+{nome:"Bahia de Barco",destino:"Morro de São Paulo",periodo:"Fev/2026",pessoas:12},
+{nome:"Cordilheira Andina",destino:"Mendoza",periodo:"Mar/2026",pessoas:8}
+];
+
+var QUOTES_DEFAULT = [
+{id:"c1",viagem:"patagonia-argentina",fornecedor:"Andes Expedições",servico:"Pacotes",valor:8200,data:"12/12/2026",validade:"20/01/2027",situacao:"EM ANÁLISE",motivo:""},
+{id:"c2",viagem:"japao",fornecedor:"Sol Hotelaria",servico:"Hotelaria",valor:6400,data:"14/12/2026",validade:"25/01/2027",situacao:"ACEITA",motivo:""},
+{id:"c3",viagem:"peru",fornecedor:"Transfer Rápido",servico:"Transfer",valor:1900,data:"02/12/2026",validade:"10/12/2026",situacao:"EXPIRADA",motivo:""},
+{id:"c4",viagem:"italia",fornecedor:"Seguro Viajante",servico:"Seguro",valor:420,data:"20/12/2026",validade:"30/01/2027",situacao:"NEGADA",motivo:"Valor acima do orçamento do grupo"}
+];
+
+var MSGS_DEFAULT = [
+{de:"Andes Expedições",txt:"Olá! Enviamos a cotação do pacote para Patagônia.",me:false},
+{de:"Você",txt:"Obrigado! Podem incluir o traslado de El Calafate?",me:true},
+{de:"Andes Expedições",txt:"Claro, já ajustamos e reenviamos.",me:false}
+];
+
+var OPPS_DEFAULT = [
+{viagem:"patagonia-argentina",servico:"Pacotes",pessoas:6,alvo:10,situacao:"Aberta"},
+{viagem:"peru",servico:"Guia",pessoas:8,alvo:10,situacao:"Aberta"},
+{viagem:"marrocos",servico:"Receptivo",pessoas:5,alvo:10,situacao:"Aberta"},
+{viagem:"nordeste-de-moto",servico:"Locadora",pessoas:6,alvo:9,situacao:"Aberta"}
+];
+
+var SERVICOS = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
+
+// ---------- safe storage ----------
+function safeGet(key, def, validator){
+try{
+var raw = window.localStorage.getItem(key);
+if(!raw || raw === "[]" || raw === "null") return def;
+var v = JSON.parse(raw);
+if(validator && !validator(v)) return def;
+return v;
+}catch(e){ return def; }
+}
+function safeSet(key, val){
+try{ window.localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+var isArr = function(v){ return Array.isArray(v) && v.length > 0; };
+
+var CUSTOM_TRIPS = safeGet("yalla_viagens", [], isArr);
+var QUOTES = safeGet("yalla_cotacoes", QUOTES_DEFAULT, isArr);
+var MSGS = safeGet("yalla_msgs", MSGS_DEFAULT, isArr);
+var ALL_TRIPS = function(){ return TRIPS.concat(CUSTOM_TRIPS); };
+
+// ---------- helpers ----------
+function n(v){ var x = Number(v); return isFinite(x) ? x : 0; }
+function brl(v){ return "R$ " + n(v).toLocaleString("pt-BR",{maximumFractionDigits:0}); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function pct(p,t){ var tt = n(t)||1; return Math.min(100, Math.round(n(p)/tt*100)); }
+function findTrip(slug){ var a = ALL_TRIPS(); for(var i=0;i<a.length;i++){ if(a[i].slug===slug) return a[i]; } return null; }
+function toast(msg){
+var t = document.getElementById("toast");
+if(!t) return;
+t.textContent = String(msg);
+t.classList.add("on");
+clearTimeout(t._h);
+t._h = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+}
+function tripCardHtml(t){
+return '<article class="card trip" data-cat="'+esc(t.cat)+'"><div class="cover" style="background-image:url(\''+esc(t.img)+'\')"><span class="pill">'+esc(t.cat)+'</span></div><div class="trip-b"><h3>'+esc(t.nome)+'</h3><div class="meta">'+esc(t.pais)+' · '+n(t.dias)+' dias · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas</div><div class="vals"><div>Mercado<b>'+brl(t.mercado)+'</b></div><div class="at">Atual<b>'+brl(t.atual)+'</b></div><div class="me">Meta<b>'+brl(t.alvo)+'</b></div></div><a class="btn sm" href="#/viagem/'+esc(t.slug)+'">Saber mais</a></div></article>';
+}
+
+// ---------- rendering: home filters & past ----------
+function applyFilter(cat){
+var cards = document.querySelectorAll("#tripGrid .trip");
+for(var i=0;i<cards.length;i++){
+var show = cat === "Todas" || cards[i].getAttribute("data-cat") === cat;
+cards[i].style.display = show ? "" : "none";
+}
+var chips = document.querySelectorAll("#filters .chip");
+for(var j=0;j<chips.length;j++){ chips[j].classList.toggle("on", chips[j].getAttribute("data-cat") === cat); }
+}
+function renderPast(){
+var g = document.getElementById("pastGrid");
+if(!g) return;
+var h = "";
+for(var i=0;i<PAST.length;i++){
+var p = PAST[i];
+h += '<div class="card"><span class="pill gr">Concluída</span><h3 style="margin:10px 0 4px">'+esc(p.nome)+'</h3><div class="meta">'+esc(p.destino)+' · '+esc(p.periodo)+'</div><p class="small muted">'+n(p.pessoas)+' viajantes participaram.</p></div>';
+}
+g.innerHTML = h;
+}
+
+function renderTripsGrid(){
+var g = document.getElementById("tripGrid");
+if(!g) return;
+var list = ALL_TRIPS();
+var html = "";
+for(var i=0;i<list.length;i++) html += tripCardHtml(list[i]);
+if(html) g.innerHTML = html;
+}
+
+// ---------- routing ----------
+function route(){
+var h = (window.location.hash || "").replace(/^#/,"");
+if(h === "" || h === "/") return {name:"home"};
+if(h === "/historico") return {name:"historico"};
+var m;
+if(h === "/fornecedor") return {name:"fornecedor", tab:"oportunidades"};
+if(h === "/fornecedor/cotacoes") return {name:"fornecedor", tab:"cotacoes"};
+if(h === "/fornecedor/mensagens") return {name:"fornecedor", tab:"mensagens"};
+if(h === "/fornecedor/cadastro") return {name:"fornecedor", tab:"cadastro"};
+if(h === "/cadastro-fornecedor") return {name:"cadastro"};
+if(h === "/organizador") return {name:"organizador", tab:"viagens"};
+if(h === "/organizador/cotacoes") return {name:"organizador", tab:"cotacoes"};
+if(h === "/organizador/mensagens") return {name:"organizador", tab:"mensagens"};
+if(h === "/organizador/cadastro") return {name:"organizador", tab:"cadastro"};
+if(h === "/criar-viagem") return {name:"wizard"};
+m = h.match(/^\/viagem\/([a-z0-9\-]+)$/);
+if(m && findTrip(m[1])) return {name:"detalhe", slug:m[1]};
+return {name:"home"};
+}
+
+function setNav(){
+var links = document.querySelectorAll("nav.menu a");
+var hash = window.location.hash || "#/";
+for(var i=0;i<links.length;i++){
+var href = links[i].getAttribute("href");
+links[i].classList.toggle("on", href === hash || (href === "#/" && hash === "#/"));
+}
+}
+
+function render(){
+var r = route();
+var homeEls = [document.getElementById("home"), document.getElementById("historico")];
+var views = document.getElementById("views");
+var isHome = r.name === "home";
+var sectionTop = document.getElementById("home");
+if(sectionTop) sectionTop.style.display = isHome ? "" : "none";
+var hist = document.getElementById("historico");
+if(hist) hist.hidden = r.name !== "historico";
+if(r.name === "historico") { hist.hidden = false; if(sectionTop) sectionTop.style.display="none"; }
+if(views){
+if(r.name === "home" || r.name === "historico"){ views.innerHTML = ""; }
+else if(r.name === "detalhe") views.innerHTML = renderDetalhe(r.slug);
+else if(r.name === "organizador") views.innerHTML = renderOrganizador(r.tab);
+else if(r.name === "fornecedor") views.innerHTML = renderFornecedor(r.tab);
+else if(r.name === "cadastro") views.innerHTML = renderCadastro();
+else if(r.name === "wizard") views.innerHTML = renderWizard();
+}
+setNav();
+if(r.name === "home") renderTripsGrid();
+window.scrollTo(0,0);
+}
+
+// ---------- detail ----------
+function renderDetalhe(slug){
+var t = findTrip(slug);
+if(!t) return "";
+var roteiro = "";
+for(var i=0;i<t.roteiro.length;i++){
+roteiro += '<div class="day"><h4>Dia '+(i+1)+' — '+esc(t.roteiro[i])+'</h4><p>'+esc(t.roteiro[i])+': atividades livres e acompanhamento do guia local.</p></div>';
+}
+var inc = "", nInc = "";
+for(var a=0;a<t.incluso.length;a++) inc += '<li><span class="y">✓</span>'+esc(t.incluso[a])+'</li>';
+for(var b=0;b<t.naoIncluso.length;b++) nInc += '<li><span class="n">✕</span>'+esc(t.naoIncluso[b])+'</li>';
+var chips = "";
+for(var c=0;c<t.servicos.length;c++) chips += '<span class="pill">'+esc(t.servicos[c])+'</span>';
+var remun = Math.round(n(t.atual)*0.10);
+var taxa = Math.round(n(t.atual)*0.01);
+return '<div class="panel-wrap">'+
+'<div class="toolbar"><a class="btn gh sm" href="#/">← Voltar</a><span class="pill">'+esc(t.cat)+'</span></div>'+
+'<div class="detail-hero" style="background-image:url(\''+esc(t.img)+'\')"></div>'+
+'<p class="sec-title">'+esc(t.pais)+' · '+n(t.dias)+' dias</p>'+
+'<h1 class="h2">'+esc(t.nome)+'</h1>'+
+'<p class="muted">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</p>'+
+'<p>'+esc(t.resumo)+'</p>'+
+'<div class="detail-grid"><div>'+
+'<div class="kpis"><div class="card kpi"><b>'+brl(t.mercado)+'</b><span>Valor de mercado por pessoa</span></div><div class="card kpi"><b style="color:var(--orange)">'+brl(t.atual)+'</b><span>Valor atual por pessoa</span></div><div class="card kpi"><b style="color:var(--blue)">'+brl(t.alvo)+'</b><span>Meta do grupo por pessoa</span></div></div>'+
+'<div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><p class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas no grupo</p>'+
+'<h2 class="sec-title" style="margin-top:22px">Roteiro dia a dia</h2>'+roteiro+
+'<h2 class="sec-title" style="margin-top:22px">O que está incluído</h2><ul class="ok">'+inc+'</ul>'+
+'<h2 class="sec-title" style="margin-top:18px">O que não está incluído</h2><ul class="ok">'+nInc+'</ul>'+
+'</div><aside>'+
+'<div class="calc"><p class="sec-title">Remuneração do organizador</p><div class="big">'+brl(remun)+'</div><p class="note">Organizador recebe 10% do valor atual por pessoa.</p><div class="calc-line"><span>Taxa da plataforma (1%)</span><b>'+brl(taxa)+'</b></div><div class="calc-line"><span>Organizador</span><b>'+brl(remun)+'</b></div></div>'+
+'<div class="card" style="margin-top:14px"><p class="sec-title">Serviços que a viagem precisa</p><div class="actions">'+chips+'</div></div>'+
+'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="item"><div><b>Organizadora YALLA</b><p class="small muted m-0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'+
+'<button class="btn or" style="width:100%;margin-top:14px" onclick="window.skipUI&&skipUI.toast(\'Pedido de vaga enviado ao organizador!\',{type:\'success\'});toast(\'Pedido de vaga enviado ao organizador!\')">Quero entrar no grupo</button>'+
+'</aside></div></div>';
+}
+
+// ---------- organizador ----------
+function tabsHtml(base, tabs, active){
+var h = '<div class="tabs" role="tablist">';
+for(var i=0;i<tabs.length;i++){
+h += '<a class="tab'+(tabs[i][0]===active?' on':'')+'" href="#/'+base+(tabs[i][0]==='viagens'&&base==='organizador'?'':'/'+tabs[i][0])+'" role="tab">'+tabs[i][1]+'</a>';
+}
+return h+'</div>';
+}
+function renderOrganizador(tab){
+var head = '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do organizador</p><h1 class="h2">Suas viagens</h1><p class="muted small">Gerencie grupos, cotações e conversas com fornecedores.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/criar-viagem">+ Criar nova viagem</a></div></div>';
+head += tabsHtml("organizador",[["viagens","Minhas viagens"],["cotacoes","Cotações recebidas"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]], tab==="viagens"?"viagens":tab);
+if(tab==="cotacoes") return head + orgCotacoes() + '</div>';
+if(tab==="mensagens") return head + chatView() + '</div>';
+if(tab==="cadastro") return head + orgCadastro() + '</div>';
+return head + orgViagens() + '</div>';
+}
+function orgViagens(){
+var list = ALL_TRIPS().slice(0,4);
+var h = '<div class="kpis"><div class="card kpi"><b>'+list.length+'</b><span>Viagens ativas</span></div><div class="card kpi"><b>'+QUOTES.length+'</b><span>Cotações recebidas</span></div><div class="card kpi"><b>'+brl(list.reduce(function(s,t){return s+n(t.atual)*n(t.pessoas);},0))+'</b><span>Volume previsto</span></div></div>';
+h += '<div class="list">';
+for(var i=0;i<list.length;i++){
+var t=list[i]; var cot = QUOTES.filter(function(q){return q.viagem===t.slug;}).length;
+h += '<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill">'+esc(t.cat)+'</span><div class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas · '+brl(t.atual)+' por pessoa · '+cot+' cotações</div></div><div class="actions"><button class="btn sm gh" onclick="toast(\'Edição aberta em modo de revisão\')">Editar viagem</button><a class="btn sm gh" href="#/viagem/'+esc(t.slug)+'">Ver página da viagem</a><a class="btn sm" href="#/organizador/cotacoes">Cotações</a><button class="btn sm gh" onclick="toast(\'Viagem excluída da sua lista\')">Excluir</button></div></div>';
+}
+return h+'</div>';
+}
+function orgCotacoes(){
+var tripOpts = ALL_TRIPS().map(function(t){return '<option value="'+esc(t.slug)+'">'+esc(t.nome)+'</option>';}).join("");
+var servOpts = ['<option value="">Todos os serviços</option>'].concat(SERVICOS.map(function(s){return '<option>'+s+'</option>';})).join("");
+var h = '<div class="row2" style="margin-bottom:16px"><div class="field"><label for="fSit">Situação</label><select id="fSit" onchange="filtrarCot()"><option value="">Todas</option><option>EM ANÁLISE</option><option>ACEITA</option><option>NEGADA</option><option>EXPIRADA</option></select></div><div class="field"><label for="fViag">Viagem</label><select id="fViag" onchange="filtrarCot()"><option value="">Todas</option>'+tripOpts+'</select></div><div class="field"><label for="fServ">Serviço</label><select id="fServ" onchange="filtrarCot()">'+servOpts+'</select></div></div>';
+h += '<p class="small muted" style="margin-bottom:10px">Cotações chegam dos fornecedores e expiram na data de validade.</p><div class="list" id="cotList">'+cotCards(QUOTES)+'</div>';
+return h;
+}
+function cotCards(list){
+var h="";
+for(var i=0;i<list.length;i++){
+var q=list[i]; var t=findTrip(q.viagem)||{nome:q.viagem};
+var cls = q.situacao==="ACEITA"?"gr":q.situacao==="NEGADA"?"rd":q.situacao==="EXPIRADA"?"or":"";
+h += '<div class="card item"><div><b>'+esc(q.fornecedor)+'</b> <span class="pill">'+esc(q.servico)+'</span> <span class="pill '+cls+'">'+esc(q.situacao)+'</span><div class="meta">'+esc(t.nome)+' · '+brl(q.valor)+' · recebida em '+esc(q.data)+' · validade '+esc(q.validade)+'</div>'+(q.motivo?'<div class="small muted">Motivo: '+esc(q.motivo)+'</div>':'')+'</div><div class="actions">'+
+(q.situacao==="EM ANÁLISE"?'<button class="btn sm" onclick="aceitarCot(\''+esc(q.id)+'\')">Aceitar proposta</button><button class="btn sm gh" onclick="negarCot(\''+esc(q.id)+'\')">Negar cotação</button>':'')+
+'<a class="btn sm gh" href="#/organizador/mensagens">Conversar com o fornecedor</a><button class="btn sm gh" onclick="toast(\'Detalhes da cotação exibidos\')">Ver detalhes</button></div></div>';
+}
+return h || '<p class="muted">Nenhuma cotação com esses filtros.</p>';
+}
+window.filtrarCot = function(){
+var s=document.getElementById("fSit").value, v=document.getElementById("fViag").value, sv=document.getElementById("fServ").value;
+var out = QUOTES.filter(function(q){ return (!s||q.situacao===s)&&(!v||q.viagem===v)&&(!sv||q.servico===sv); });
+document.getElementById("cotList").innerHTML = cotCards(out);
+};
+window.aceitarCot = function(id){
+QUOTES = QUOTES.map(function(q){ return q.id===id?Object.assign({},q,{situacao:"ACEITA"}):q; });
+safeSet("yalla_cotacoes", QUOTES);
+toast("Proposta aceita com sucesso!"); filtrarCot();
+};
+window.negarCot = function(id){
+var dlg = document.getElementById("dlgNegar");
+dlg.setAttribute("data-id", id);
+dlg.showModal();
+};
+window.confirmarNegar = function(){
+var dlg = document.getElementById("dlgNegar");
+var id = dlg.getAttribute("data-id");
+var motivo = (document.getElementById("motivoNegar").value||"").trim() || "Sem motivo informado";
+QUOTES = QUOTES.map(function(q){ return q.id===id?Object.assign({},q,{situacao:"NEGADA",motivo:motivo}):q; });
+safeSet("yalla_cotacoes", QUOTES);
+dlg.close(); toast("Cotação negada."); filtrarCot();
+};
+function chatView(){
+var h = '<div class="card"><p class="sec-title">Conversa com fornecedores</p><div class="msgs" id="msgBox">';
+for(var i=0;i<MSGS.length;i++) h += '<div class="msg'+(MSGS[i].me?' me':'')+'"><small style="opacity:.8">'+esc(MSGS[i].de)+'</small><div>'+esc(MSGS[i].txt)+'</div></div>';
+h += '</div><form class="row2" style="margin-top:12px;grid-template-columns:1fr auto" onsubmit="enviarMsg(event)"><div class="field" style="margin:0"><label for="msgIn">Mensagem</label><input id="msgIn" placeholder="Escreva para o fornecedor…" required></div><button class="btn" type="submit" style="align-self:end">Enviar</button></form></div>';
+return h;
+}
+window.enviarMsg = function(e){
+e.preventDefault();
+var i=document.getElementById("msgIn"); var v=(i.value||"").trim(); if(!v) return;
+MSGS.push({de:"Você",txt:v,me:true}); safeSet("yalla_msgs",MSGS);
+document.getElementById("msgBox").insertAdjacentHTML("beforeend",'<div class="msg me"><small style="opacity:.8">Você</small><div>'+esc(v)+'</div></div>');
+i.value=""; toast("Mensagem enviada!");
+};
+function orgCadastro(){
+return '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Dados do organizador exibidos nas páginas das viagens.</p><div class="row2"><div class="field"><label for="oNome">Nome</label><input id="oNome" value="Organizadora YALLA" autocomplete="name"></div><div class="field"><label for="oEmail">E-mail</label><input id="oEmail" type="email" value="contato@yalla.com.br" autocomplete="email"></div><div class="field"><label for="oTel">Telefone</label><input id="oTel" type="tel" value="(11) 98888-7777" autocomplete="tel"></div></div><button class="btn" onclick="toast(\'Cadastro salvo com sucesso!\')">Salvar cadastro</button></div>';
+}
+
+// ---------- fornecedor ----------
+function renderFornecedor(tab){
+var head = '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do fornecedor</p><h1 class="h2">Oportunidades de cotação</h1><p class="muted small">Viagens e serviços em formação aguardando propostas.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/cadastro-fornecedor">Cadastro de fornecedor</a></div></div>';
+head += tabsHtml("fornecedor",[["oportunidades","Oportunidades"],["cotacoes","Minhas cotações"],["mensagens","Mensagens"],["cadastro","Meu cadastro"]], tab==="oportunidades"?"oportunidades":tab);
+if(tab==="cotacoes") return head + fornCotacoes() + '</div>';
+if(tab==="mensagens") return head + chatView() + '</div>';
+if(tab==="cadastro") return head + '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Complete seu cadastro para receber oportunidades.</p><a class="btn" href="#/cadastro-fornecedor">Abrir cadastro completo</a></div></div>';
+return head + fornOpps() + '</div>';
+}
+function fornOpps(){
+var h='<div class="list">';
+for(var i=0;i<OPPS_DEFAULT.length;i++){
+var o=OPPS_DEFAULT[i]; var t=findTrip(o.viagem)||{nome:o.viagem,destino:""};
+h += '<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill or">'+esc(o.servico)+'</span> <span class="pill gr">'+esc(o.situacao)+'</span><div class="meta">'+esc(t.destino||"")+' · '+n(o.pessoas)+' de '+n(o.alvo)+' pessoas</div></div><div class="actions"><button class="btn sm" onclick="toast(\'Formulário de cotação aberto\')">Enviar cotação</button><a class="btn sm gh" href="#/fornecedor/mensagens">Conversar com o organizador</a><a class="btn sm gh" href="#/viagem/'+esc(o.viagem)+'">Ver detalhes</a></div></div>';
+}
+return h+'</div>';
+}
+function fornCotacoes(){
+var h='<div class="list">';
+for(var i=0;i<QUOTES.length;i++){
+var q=QUOTES[i]; var t=findTrip(q.viagem)||{nome:q.viagem,pessoas:0};
+h += '<div class="card item"><div><a href="#/viagem/'+esc(q.viagem)+'"><b>'+esc(t.nome)+'</b></a> <span class="pill">'+esc(q.servico)+'</span><div class="meta">'+n(t.pessoas)+' pessoas · '+esc(q.situacao)+' · '+brl(q.valor)+'</div></div><a class="btn sm gh" href="#/viagem/'+esc(q.viagem)+'">Ver a viagem</a></div>';
+}
+return h+'</div>';
+}
+
+// ---------- cadastro fornecedor ----------
+function renderCadastro(){
+var servs = SERVICOS.concat(["Operadora","Agência"]).map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="svc" value="'+s+'"> '+s+'</label>';}).join(" ");
+return '<div class="panel-wrap"><p class="sec-title">Cadastro de fornecedor</p><h1 class="h2">Seja um parceiro YALLA</h1><p class="muted small">Três passos rápidos para começar a receber oportunidades.</p>'+
+'<div class="stepper"><span class="on" id="st1" onclick="stepF(1)">1. Dados da empresa</span><span id="st2" onclick="stepF(2)">2. Responsável</span><span id="st3" onclick="stepF(3)">3. Serviços</span></div>'+
+'<form class="card" id="fornForm" onsubmit="concluirFornecedor(event)">'+
+'<div data-step="1"><div class="row2"><div class="field"><label for="rs">Razão social</label><input id="rs" required placeholder="Ex.: Andes Expedições Ltda"><small>Nome jurídico da empresa.</small></div><div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" inputmode="numeric" placeholder="00.000.000/0001-00" required><small>Somente números ou formato padrão.</small></div><div class="field"><label for="cidade">Cidade / UF</label><input id="cidade" placeholder="São Paulo / SP" required></div><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="contato@empresa.com.br" required></div><div class="field"><label for="tel">Telefone</label><input id="tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div></div></div>'+
+'<div data-step="2" hidden><div class="row2"><div class="field"><label for="resp">Nome do responsável</label><input id="resp" autocomplete="name" placeholder="Maria Souza"></div><div class="field"><label for="cargo">Cargo</label><input id="cargo" placeholder="Diretora comercial"></div><div class="field"><label for="emailR">E-mail do responsável</label><input id="emailR" type="email" autocomplete="email" placeholder="maria@empresa.com.br"></div></div></div>'+
+'<div data-step="3" hidden><p class="small muted">Marque os serviços que você oferece.</p><div class="actions" style="flex-wrap:wrap">'+servs+'</div></div>'+
+'<div class="actions" style="margin-top:18px;justify-content:space-between"><button type="button" class="btn gh" onclick="stepNext(-1)">Anterior</button><div class="actions"><button type="button" class="btn gh" onclick="stepNext(1)">Próximo</button><button class="btn or" type="submit">Concluir cadastro</button></div></div></form></div>';
+}
+var stepAtual = 1;
+window.stepF = function(k){ stepAtual=k; mostrarStep(); };
+window.stepNext = function(d){ stepAtual=Math.min(3,Math.max(1,stepAtual+d)); mostrarStep(); };
+function mostrarStep(){
+var secs=document.querySelectorAll("#fornForm [data-step]");
+for(var i=0;i<secs.length;i++) secs[i].hidden = Number(secs[i].getAttribute("data-step"))!==stepAtual;
+for(var k=1;k<=3;k++){ var s=document.getElementById("st"+k); if(s) s.classList.toggle("on",k===stepAtual); }
+}
+window.concluirFornecedor = function(e){
+e.preventDefault(); toast("Cadastro concluído! Você já pode receber oportunidades.");
+};
+
+// ---------- wizard ----------
+function renderWizard(){
+var steps=["Informações gerais","Pessoas","Valores","Dia a dia","Cotações","Revisão"];
+var st='<div class="stepper">'; for(var i=0;i<steps.length;i++) st+='<span'+(i===0?' class="on"':'')+'>'+(i+1)+'. '+steps[i]+'</span>'; st+='</div>';
+var servChips = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"].map(function(s){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="checkbox" name="wsvc" value="'+s+'"> '+s+'</label>';}).join(" ");
+var quoteSvc = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"].map(function(s,i){return '<label class="chip" style="display:inline-flex;gap:6px"><input type="radio" name="qsvc" value="'+s+'"'+(i===0?' checked':'')+'> '+s+'</label>';}).join(" ");
+return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Criar viagem</p><h1 class="h2">Monte seu grupo de viagem</h1><p class="muted small">Preencha as etapas e publique para receber cotações.</p></div><a class="btn gh sm" href="#/organizador">← Voltar para a área do organizador</a></div>'+st+
+'<form class="card" id="wizForm" onsubmit="publicarViagem(event)">'+
+'<div class="sec-title">Informações gerais</div><div class="row2"><div class="field"><label for="wNome">Nome da viagem</label><input id="wNome" required placeholder="Ex.: Patagônia em grupo"><small>Como o grupo vai conhecer a viagem.</small></div><div class="field"><label for="wDest">Destino</label><input id="wDest" required placeholder="Ex.: El Chaltén"></div><div class="field"><label for="wPais">País</label><input id="wPais" placeholder="Argentina"></div><div class="field"><label for="wIni">Início</label><input id="wIni" type="date"><small>Data de saída do grupo.</small></div><div class="field"><label for="wFim">Fim</label><input id="wFim" type="date"></div><div class="field"><label for="wDias">Dias</label><input id="wDias" type="number" min="1" value="10"></div><div class="field"><label for="wCat">Categoria</label><select id="wCat"><option>Aventura</option><option>Cultura</option><option>Praia</option><option>Natureza</option><option>Moto</option></select></div></div>'+
+'<div class="field"><label for="wDesc">Descrição</label><textarea id="wDesc" placeholder="Conte o que torna essa viagem especial."></textarea></div>'+
+'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap">'+servChips+'</div><small>Marque o que o grupo precisa cotar.</small></div>'+
+'<div class="card" style="margin-bottom:14px"><p class="sec-title">O pacote completo deve incluir</p><p class="small muted">Pacotes: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</p></div>'+
+'<div class="sec-title">Pessoas</div><div class="row2"><div class="field"><label for="wPerfil">Perfil</label><input id="wPerfil" placeholder="Casais, amigos, 30 a 45 anos"></div><div class="field"><label for="wIdade">Faixa etária</label><input id="wIdade" placeholder="25 a 55 anos"></div><div class="field"><label for="wProf">Profissões</label><input id="wProf" placeholder="Variadas"></div><div class="field"><label for="wEsp">Esportes</label><input id="wEsp" placeholder="Trilhas, surf"></div><div class="field"><label for="wVagas">Vagas / meta</label><input id="wVagas" type="number" min="1" value="10"></div></div>'+
+'<div class="sec-title">Valores</div><div class="row2"><div class="field"><label for="wMer">Valor de mercado por pessoa (R$)</label><input id="wMer" type="number" value="9000"></div><div class="field"><label for="wAtu">Valor atual por pessoa (R$)</label><input id="wAtu" type="number" value="8000"></div><div class="field"><label for="wMeta">Meta por pessoa (R$)</label><input id="wMeta" type="number" value="7200"></div></div>'+
+'<div class="sec-title">Dia a dia</div><div class="field"><label for="wRoteiro">Atividades (uma por linha)</label><textarea id="wRoteiro" placeholder="Dia 1: chegada&#10;Dia 2: trilha"></textarea></div>'+
+'<div class="sec-title">Cotações</div><p class="small muted">Serviço</p><div class="actions" style="flex-wrap:wrap;margin-bottom:12px">'+quoteSvc+'</div><small class="muted" id="pacoteMsg">Pacote completo: inclui hospedagem, transfer e passeios do roteiro em um único valor por pessoa.</small><div class="row2" style="margin-top:10px"><div class="field"><label for="wForn">Fornecedor</label><input id="wForn" placeholder="Nome do fornecedor"></div><div class="field"><label for="wValor" id="valLbl">Valor do pacote por pessoa</label><input id="wValor" type="number" value="8000"></div><div class="field"><label for="wVal">Validade</label><input id="wVal" type="date"></div></div>'+
+'<div class="row2"><div class="field"><label for="wPct">Porcentagem do total (%)</label><input id="wPct" type="number" value="10" min="0" max="100"></div><div class="field"><label for="wFixo">Valor fixo (R$)</label><input id="wFixo" type="number" value="0"></div></div>'+
+'<div class="calc" style="margin-bottom:14px"><p class="sec-title">Como o valor é composto</p><div class="calc-line"><span>Valor da viagem</span><b id="cVal">R$ 8.000</b></div><div class="calc-line"><span>Remuneração do organizador</span><b id="cRem">R$ 800</b></div><div class="calc-line"><span>Taxa da plataforma (1%)</span><b id="cTax">R$ 80</b></div><div class="calc-line"><span>Total estimado</span><b id="cTot" class="big">R$ 8.880</b></div></div>'+
+'<div class="sec-title">Revisão</div><p class="muted small">Confira os dados antes de publicar a viagem.</p>'+
+'<div class="actions" style="justify-content:space-between;margin-top:14px"><button type="button" class="btn gh" onclick="toast(\'Rascunho salvo\')">Salvar rascunho</button><div class="actions"><button type="button" class="btn gh" onclick="location.hash=\'#/organizador\'">Cancelar edição</button><button class="btn or" type="submit">Publicar viagem</button></div></div></form></div>';
+}
+window.publicarViagem = function(e){
+e.preventDefault();
+var nome=(document.getElementById("wNome").value||"").trim();
+var dest=(document.getElementById("wDest").value||"").trim();
+if(!nome||!dest){ toast("Preencha nome e destino."); return; }
+var mer=n(document.getElementById("wMer").value), atu=n(document.getElementById("wAtu").value), meta=n(document.getElementById("wMeta").value);
+var novo={slug:nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36),nome:nome,destino:dest,pais:(document.getElementById("wPais").value||"Brasil"),inicio:"a definir",fim:"a definir",dias:n(document.getElementById("wDias").value)||1,cat:document.getElementById("wCat").value,img:"https://img.usecurling.com/p/1000/500?q=group%20travel%20adventure&color=blue",pessoas:0,meta:n(document.getElementById("wVagas").value)||10,mercado:mer,atual:atu,alvo:meta,resumo:(document.getElementById("wDesc").value||"Viagem criada pelo organizador."),roteiro:["Chegada e acolhimento","Dia livre"],incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:["Pacotes"]};
+CUSTOM_TRIPS.push(novo); safeSet("yalla_viagens",CUSTOM_TRIPS);
+toast("Viagem atualizada com sucesso!");
+location.hash = "#/viagem/" + novo.slug;
+};
+function atualizaCalc(){
+var v=n((document.getElementById("wAtu")||{}).value), p=n((document.getElementById("wPct")||{}).value), f=n((document.getElementById("wFixo")||{}).value);
+var rem = f>0?f:Math.round(v*p/100), tax=Math.round(v*0.01), tot=v+rem+tax;
+var a=document.getElementById("cVal"); if(!a) return;
+a.textContent=brl(v); document.getElementById("cRem").textContent=brl(rem); document.getElementById("cTax").textContent=brl(tax); document.getElementById("cTot").textContent=brl(tot);
+}
+document.addEventListener("input",function(e){ if(e.target && e.target.closest && e.target.closest("#wizForm")) atualizaCalc(); });
+document.addEventListener("change",function(e){
+if(e.target && e.target.name==="qsvc"){
+var lbl=document.getElementById("valLbl"), msg=document.getElementById("pacoteMsg");
+var isPac = e.target.value==="Pacotes";
+if(lbl) lbl.textContent = isPac ? "Valor do pacote por pessoa" : "Valor por pessoa";
+if(msg) msg.style.display = isPac ? "" : "none";
+}
+});
+
+// ---------- home carousel ----------
+var slideIdx=0, slideTimer=null;
+function showSlide(i){
+var s=document.querySelectorAll("#slides .slide"), d=document.querySelectorAll("#dots button");
+if(!s.length) return;
+slideIdx=(i+s.length)%s.length;
+for(var k=0;k<s.length;k++){ s[k].classList.toggle("on",k===slideIdx); if(d[k]) d[k].classList.toggle("on",k===slideIdx); }
+}
+function startCarousel(){
+var d=document.querySelectorAll("#dots button");
+var box=document.getElementById("slides");
+for(var i=0;i<d.length;i++){ (function(idx){ d[idx].addEventListener("click",function(){ showSlide(idx); }); })(i); }
+var pv=document.getElementById("prevSlide"), nx=document.getElementById("nextSlide");
+if(pv) pv.addEventListener("click",function(){ showSlide(slideIdx-1); });
+if(nx) nx.addEventListener("click",function(){ showSlide(slideIdx+1); });
+clearInterval(slideTimer);
+function go(){ slideTimer=setInterval(function(){ showSlide(slideIdx+1); },5000); }
+function stop(){ clearInterval(slideTimer); }
+if(box){ box.addEventListener("mouseenter",stop); box.addEventListener("mouseleave",go); }
+go();
+}
+
+// ---------- init ----------
+function init(){
+try{
+var chips=document.querySelectorAll("#filters .chip");
+for(var i=0;i<chips.length;i++){
+chips[i].addEventListener("click",function(){ applyFilter(this.getAttribute("data-cat")); });
+}
+renderPast();
+renderTripsGrid();
+startCarousel();
+}catch(e){}
+try{
+var dlgHtml = '<dialog id="dlgNegar"><div class="dlg"><h3 style="margin:0 0 6px">Negar cotação</h3><p class="small muted">Informe o motivo para o fornecedor entender a decisão.</p><div class="field"><label for="motivoNegar">Motivo</label><textarea id="motivoNegar" placeholder="Ex.: valor acima do orçamento"></textarea></div><div class="actions" style="justify-content:flex-end"><button class="btn gh sm" onclick="document.getElementById(\'dlgNegar\').close()">Cancelar</button><button class="btn sm" onclick="confirmarNegar()">Confirmar negação</button></div></div></dialog>';
+document.body.insertAdjacentHTML("beforeend", dlgHtml);
+}catch(e){}
+window.addEventListener("hashchange",function(){ try{ render(); }catch(e){} });
+try{ render(); }catch(e){}
+}
+
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+else init();
+})();
+</script>
+</body>
+</html>
