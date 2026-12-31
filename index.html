@@ -1163,8 +1163,13 @@ section.block{padding:48px 0}
 .item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .detail-hero{height:300px;border-radius:var(--r);background-size:cover;background-position:center;margin-bottom:18px}
-.detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:22px}
-@media(max-width:860px){.detail-grid{grid-template-columns:1fr}.item{grid-template-columns:1fr}}
+.detail-grid{display:block}
+.detalhe-topo{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+.detalhe-topo aside{position:sticky;top:16px}
+.detalhe-baixo{margin-top:26px}
+.depoimentos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.depoimentos-grid .depoimento{margin-bottom:0}
+@media(max-width:860px){.detalhe-topo{grid-template-columns:1fr}.detalhe-topo aside{position:static}.item{grid-template-columns:1fr}}
 .day{border-left:3px solid var(--blue);padding:4px 0 12px 14px;margin-bottom:10px}
 .day h4{margin:0 0 4px;font-size:15px}
 .day p{margin:0;color:var(--muted);font-size:14px}
@@ -1826,7 +1831,7 @@ return '<div class="panel-wrap">'
 +'<div class="toolbar"><a class="btn gh sm" href="#/">← Voltar</a><span class="pill">'+esc(t.cat)+'</span></div>'
 +'<div class="galeria-topo">'+renderGaleria(t,slug)+renderGaleriaInfo(t)+'</div>'
 +'<p>'+esc(t.resumo)+'</p>'
-+'<div class="detail-grid"><div>'
++'<div class="detail-grid"><div class="detalhe-topo"><div>'
 +'<div class="kpis" style="margin-top:20px">'
 +'<div class="card kpi"><b>'+brl(t.mercado)+'</b><span>Valor de mercado por pessoa</span></div>'
 +'<div class="card kpi"><b style="color:#9A4B00">'+brl(t.atual)+'</b><span>Valor atual por pessoa</span></div>'
@@ -1838,26 +1843,33 @@ return '<div class="panel-wrap">'
 +roteiro
 +'<p class="sec-title" style="margin-top:22px">O que está incluso</p><ul class="ok">'+inc+'</ul>'
 +'<p class="sec-title" style="margin-top:18px">O que não está incluso</p><ul class="ok">'+nInc+'</ul>'
-+'<p class="sec-title" style="margin-top:22px">Quem vai nessa viagem</p>'
-+'<div class="pessoas-grid">'+pessoasHtml+'</div>'
-+'<p class="sec-title" style="margin-top:22px">O que dizem os viajantes</p>'
-+depoHtml
 +'</div>'
 +'<aside>'
 +'<div class="calc"><p class="sec-title">Remuneração do organizador</p><div class="big">'+brl(rem)+'</div><p class="note">Organizador recebe 10% do valor atual por pessoa.</p><div class="calc-line"><span>Taxa da plataforma (1%)</span><b>'+brl(taxa)+'</b></div><div class="calc-line"><span>Organizador</span><b>'+brl(rem)+'</b></div></div>'
 +'<div class="card" style="margin-top:14px"><p class="sec-title">Serviços que a viagem precisa</p><div class="actions">'+chips+'</div></div>'
 +'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="organizador" style="gap:12px"><img class="avatar" src="'+esc((t.organizador||getOrganizador()).foto)+'" alt="'+esc(rotuloOrg(t.organizador||getOrganizador()))+'" style="width:44px;height:44px;flex:0 0 44px"><div style="flex:1"><b style="font-size:15px">'+esc(rotuloOrg(t.organizador||getOrganizador()))+'</b><span class="insta" style="font-size:13px">'+esc((t.organizador||getOrganizador()).instagram)+'</span><p class="small muted" style="margin:4px 0 0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'
 +'<button class="btn or" style="width:100%;margin-top:14px" onclick="toast(\'Pedido de vaga enviado ao organizador!\')">Quero entrar no grupo</button>'
-+'<div class="field" style="margin-top:14px"><label for="msgGrupo">Deixe sua mensagem para o grupo</label><textarea id="msgGrupo" style="min-height:60px" maxlength="300"></textarea></div>'
++'<div class="field" style="margin-top:14px"><label for="msgNome">Seu nome</label><input id="msgNome" placeholder="Como você quer aparecer"></div>'
++'<div class="field"><label for="msgCidade">Sua cidade</label><input id="msgCidade" placeholder="Cidade / UF"></div>'
++'<div class="field"><label for="msgTexto">Deixe sua mensagem para o grupo</label><textarea id="msgTexto" rows="3" placeholder="Conte por que você recomenda essa viagem"></textarea></div>'
 +'<button class="btn gh" style="width:100%" onclick="enviarMsgGrupo(\''+esc(t.slug)+'\')">Enviar mensagem para o grupo</button>'
-+'</aside></div></div>';
++'</aside></div>'
++'<div class="detalhe-baixo">'
++'<p class="sec-title">Quem vai nessa viagem</p>'
++'<div class="pessoas-grid">'+pessoasHtml+'</div>'
++'<p class="sec-title" style="margin-top:22px">O que dizem os viajantes</p>'
++'<div class="depoimentos-grid">'+depoHtml+'</div>'
++'</div></div></div>';
 }
 
 window.enviarMsgGrupo=function(slug){
-var ta=document.getElementById("msgGrupo"); var v=((ta&&ta.value)||"").trim(); if(!v) return;
+var nome=((document.getElementById("msgNome")||{}).value||"").trim();
+var cidade=((document.getElementById("msgCidade")||{}).value||"").trim();
+var v=((document.getElementById("msgTexto")||{}).value||"").trim();
+if(!nome||!v){ toast("Informe seu nome e sua mensagem"); return; }
 var todos=safeGet("yalla_depoimentos",{},function(x){return x&&typeof x==="object"});
 var lista=todos[slug]||[];
-lista.push({nome:"Você",cidade:"Viajante",txt:v,data:new Date().toLocaleDateString("pt-BR")});
+lista.push({nome:nome,cidade:cidade,txt:v,data:new Date().toLocaleDateString("pt-BR")});
 todos[slug]=lista; DEPO_USUARIO=todos; safeSet("yalla_depoimentos",todos);
 toast("Mensagem enviada para o grupo!");
 render();
