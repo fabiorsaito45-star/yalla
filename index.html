@@ -1039,6 +1039,7 @@ img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec-title{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .h2{font-size:26px;font-weight:800;margin:0 0 6px}
+.trip h3,.h2,.pessoa b,.trip b{font-weight:800}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:#0062CC}
@@ -1061,20 +1062,21 @@ nav.menu a{padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:600;f
 nav.menu a:hover,nav.menu a.on{background:var(--soft);color:#111}
 .hero{position:relative;overflow:hidden;background:#fff;color:#111}
 .slides{position:relative;height:440px}
+@media(min-width:641px){.slides{height:440px}}
 .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s,transform 6s ease}
 .slide.on{opacity:1;transform:scale(1.03)}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 40%,rgba(255,255,255,.88) 52%,rgba(255,255,255,0) 74%)}
-.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:14px;max-width:1180px;margin:0 auto;padding:0 20px}
+.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:14px;max-width:1180px;margin:0 auto;padding:64px 20px 0}
 .hero-body>*{margin-left:0;margin-right:auto}
 .hero h1{font-size:40px;line-height:1.15;margin:0;font-weight:800;max-width:640px;color:#111;text-shadow:none}
 .hero h1 em{font-style:normal;color:var(--orange)}
 .hero p{margin:0;max-width:520px;color:#5A5A5A;font-size:16px}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:1px solid #E6E6E6;background:#fff;color:#111;font-size:22px;line-height:1;cursor:pointer}
-.arrow.prev{left:12px}.arrow.next{right:12px}
-.dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.arrow.prev{left:16px}.arrow.next{right:16px}
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
 .dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(17,17,17,.25);cursor:pointer}
 .dots button.on{background:#111}
-@media(max-width:640px){.hero h1{font-size:28px}.slides{height:520px}.hero-body{align-items:flex-start;text-align:left}.hero-body>*{margin-left:0;margin-right:auto}}
+@media(max-width:640px){.hero h1{font-size:26px}.slides{height:520px}.hero-body{align-items:flex-start;text-align:left;padding:40px 20px 0}.hero-body>*{margin-left:0;margin-right:auto}}
 section.block{padding:48px 0}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:-28px;position:relative;z-index:5}
 .opt{border-top:5px solid var(--blue);padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -1096,10 +1098,45 @@ section.block{padding:48px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .trip{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .trip:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,33,61,.12)}
-.cover{height:170px;background-size:cover;background-position:center;position:relative}
-.cover .pill{position:absolute;top:12px;left:12px;background:#fff}
+.cover{position:relative;height:170px;overflow:hidden}
+.cover .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.cover .foto.on{opacity:1}
+.cover .dots-card{position:absolute;right:10px;bottom:10px;display:flex;gap:5px;z-index:2}
+.cover .dots-card i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.cover .dots-card i.on{background:#fff}
+.galeria{display:grid;grid-template-columns:2fr 1fr;gap:8px;height:340px;margin-bottom:18px;position:relative;overflow:hidden;border-radius:12px}
+.galeria::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 55%);z-index:2;pointer-events:none;border-radius:0 0 12px 12px}
+.galeria-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;color:#fff;pointer-events:none}
+.galeria-info .h2{color:#fff;margin:6px 0 4px;font-weight:800}
+.galeria-info .meta{color:#E9E9E9;font-size:13px}
+.galeria-info .meta{display:block}
+.galeria-topo{position:relative;height:340px;margin-bottom:18px}
+.galeria-topo .galeria{margin-bottom:0}
+.galeria .principal{position:relative;border-radius:12px;overflow:hidden;background:#F2F2F2;cursor:pointer}
+.galeria .principal .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.galeria .principal .foto.on{opacity:1}
+.galeria .principal .dots-card{position:absolute;right:10px;bottom:10px;display:flex;gap:5px;z-index:2}
+.galeria .principal .dots-card i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.galeria .principal .dots-card i.on{background:#fff}
+.galeria .coluna{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+.galeria .mini{position:relative;border-radius:12px;overflow:hidden;background:#F2F2F2;cursor:pointer}
+.galeria .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria .mini::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.06)}
+@media(max-width:640px){.galeria{grid-template-columns:1fr;height:auto;position:relative}.galeria .principal{height:220px}.galeria .coluna{grid-template-columns:1fr 1fr;grid-template-rows:1fr;height:90px}.galeria::after{display:none}.galeria-topo{height:auto}.galeria-info{position:static;color:#111;margin-top:12px;padding:0}.galeria-info .h2{color:#111}.galeria-info .meta{color:#5A5A5A}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:center;justify-content:center}
+.lightbox.on{display:flex}
+.lightbox img{max-width:88vw;max-height:80vh;border-radius:8px;object-fit:contain}
+.lightbox .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;font-size:22px;cursor:pointer}
+.lightbox .lb-prev{left:20px}.lightbox .lb-next{right:20px}
+.lightbox .lb-close{position:absolute;top:18px;right:20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;font-size:18px;cursor:pointer}
+.lightbox .lb-contador{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px}
+.organizador{display:flex;align-items:center;gap:8px}
+.organizador .avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 28px;border:1px solid var(--line)}
+.organizador b{display:block;font-size:12.5px;font-weight:600;color:#111;line-height:1.25}
+.organizador .insta{display:block;font-size:11.5px;color:#5A5A5A;line-height:1.2}
 .trip-b{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.trip h3{margin:0;font-size:18px}
+.trip h3{margin:0;font-size:18px;font-weight:800}
+.trip .trip-b h3{margin:0}
 .meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
 .bar{height:8px;background:#EDF1F6;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
@@ -1166,6 +1203,19 @@ ul.ok .n{color:#C0392B;font-weight:800;margin-right:6px}
 dialog{border:0;border-radius:var(--r);padding:0;max-width:460px;width:90%;box-shadow:0 20px 50px rgba(20,33,61,.25)}
 dialog::backdrop{background:rgba(20,33,61,.5)}
 .dlg{padding:22px}
+.pessoas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
+.pessoa{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.pessoa .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 44px;background:#F0F0F0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#555;border:1px solid var(--line)}
+.pessoa b{display:block;font-size:13.5px;line-height:1.25}
+.pessoa span{display:block;font-size:12px;color:#5A5A5A;line-height:1.3}
+.pessoa.vaga{border-style:dashed;background:#FAFAFA;cursor:pointer}
+.pessoa.vaga .avatar{background:#fff;border-style:dashed;color:#999;font-size:20px}
+.pessoa.vaga small{display:block;font-size:11px;color:#888}
+.depoimento{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.depoimento .topo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.depoimento .topo .avatar{width:34px;height:34px;border-radius:50%;background:#F0F0F0;display:grid;place-items:center;font-weight:700;font-size:12px;color:#555;flex:0 0 34px}
+.depoimento p{margin:0;font-size:14px;color:#222}
+.depoimento .data{font-size:11.5px;color:#888;margin-top:6px}
 footer.foot{background:#fff;color:#111;border-top:1px solid var(--line);padding:32px 0;margin-top:40px}
 footer.foot p{margin:4px 0;color:#5A5A5A;font-size:14px}
 </style>
@@ -1221,15 +1271,21 @@ footer.foot p{margin:4px 0;color:#5A5A5A;font-size:14px}
 <section class="block">
 <div class="wrap">
 <p class="sec-title">Viagens abertas</p>
-<h2 class="h2" id="viagens">Viagens em formação</h2>
+<h2 class="h2" id="viagens">Grupos de viagens em formação</h2>
 <p class="muted">Cada grupo tem meta de vagas e preço que cai conforme o grupo cresce.</p>
 <div class="filters" id="filters">
 <button class="chip on" data-cat="Todas">Todas</button>
 <button class="chip" data-cat="Aventura">Aventura</button>
 <button class="chip" data-cat="Cultura">Cultura</button>
-<button class="chip" data-cat="Praia">Praia</button>
 <button class="chip" data-cat="Natureza">Natureza</button>
 <button class="chip" data-cat="Moto">Moto</button>
+<button class="chip" data-pais="Argentina">Argentina</button>
+<button class="chip" data-pais="Brasil">Brasil</button>
+<button class="chip" data-pais="Japão">Japão</button>
+<button class="chip" data-pais="Portugal">Portugal</button>
+<button class="chip" data-pais="Marrocos">Marrocos</button>
+<button class="chip" data-pais="Peru">Peru</button>
+<button class="chip" data-pais="Itália">Itália</button>
 </div>
 <div class="grid" id="tripGrid"></div>
 </div>
@@ -1288,6 +1344,15 @@ footer.foot p{margin:4px 0;color:#5A5A5A;font-size:14px}
 (function(){
 "use strict";
 
+var ORGANIZADOR_PADRAO = {nome:"", instagram:"", foto:"https://generated-images.adapta.one/galeradavila%40ipilon.org.br/01a2c6bc-6ff9-766d-b37f-c68ec46e325f/2026-12-31T11-51-17-435Z_Original_user_intent_Square_1_1_profile_photo_hea.png"};
+function getOrganizador(){
+var p=safeGet("yalla_organizador",null,function(v){return v&&typeof v==="object"});
+var base={nome:"",instagram:"",foto:ORGANIZADOR_PADRAO.foto};
+if(!p) return base;
+return {nome:String(p.nome||""),instagram:String(p.instagram||""),foto:String(p.foto||ORGANIZADOR_PADRAO.foto)};
+}
+function rotuloOrg(o){return (o&&o.nome)?o.nome:"Organizador"}
+
 var TRIPS = [
 {slug:"patagonia-argentina",nome:"Patagônia Argentina",destino:"El Chaltén e El Calafate",pais:"Argentina",inicio:"15/03/2027",fim:"26/03/2027",dias:12,cat:"Aventura",img:"https://img.usecurling.com/p/1000/500?q=patagonia%20mountains%20lake&color=blue",pessoas:6,meta:10,mercado:9800,atual:8400,alvo:7600,resumo:"Trekking em Fitz Roy e Torres del Paine com guias locais e refúgios de montanha.",roteiro:["Chegada a Buenos Aires e traslado a El Calafate","Lago Argentino e Glaciar Perito Moreno","Traslado a El Chaltén e primeira caminhada","Trekking Laguna de los Tres","Dia livre em El Chaltén","Travessia para Puerto Natales (Chile)","Torres del Paine: circuito leve","Torres del Paine: mirante das torres","Estância e observação de fauna","Retorno a El Calafate","Compras e jantar de despedida","Voo de volta"],incluso:["Hospedagem em pousadas","Traslados internos","Guia de trekking","Café da manhã"],naoIncluso:["Passagens aéreas internacionais","Almoços e jantares","Equipamento pessoal","Seguro viagem"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Seguro"]},
 {slug:"japao",nome:"Japão",destino:"Tóquio, Quioto e Osaka",pais:"Japão",inicio:"05/04/2027",fim:"18/04/2027",dias:14,cat:"Cultura",img:"https://img.usecurling.com/p/1000/500?q=kyoto%20temple%20japan&color=orange",pessoas:4,meta:10,mercado:15200,atual:13900,alvo:12400,resumo:"Templos, gastronomia e trem-bala com guia bilíngue e roteiro cultural completo.",roteiro:["Chegada a Tóquio","Shibuya e Harajuku","Asakusa e templo Senso-ji","Monte Fuji (bate-volta)","Traslado de trem-bala para Quioto","Fushimi Inari ao amanhecer","Gion e cerimônia do chá","Arashiyama e bambuzal","Nara e os cervos","Osaka: Dotonbori","Castelo de Osaka","Mercado Kuromon","Dia livre","Retorno a Tóquio e despedida"],incluso:["Hotéis 4 estrelas","JR Pass 7 dias","Guia bilíngue","Ingresso dos templos"],naoIncluso:["Passagens aéreas","Refeições não listadas","Compras pessoais"],servicos:["Pacotes","Hotelaria","Transfer","Guia","Ingressos","Passeios"]},
@@ -1326,6 +1391,23 @@ var OPPS_DEFAULT = [
 {viagem:"nordeste-de-moto",servico:"Locadora",pessoas:6,alvo:9,situacao:"Aberta"}
 ];
 
+var PARTICIPANTES_PADRAO = [
+{nome:"Ana Prado",cidade:"São Paulo",uf:"SP",profissao:"Professora"},
+{nome:"Bruno Lima",cidade:"Curitiba",uf:"PR",profissao:"Engenheiro"},
+{nome:"Carla Ferreira",cidade:"Belo Horizonte",uf:"MG",profissao:"Designer"},
+{nome:"Diego Souza",cidade:"Recife",uf:"PE",profissao:"Advogado"},
+{nome:"Fernanda Alves",cidade:"Porto Alegre",uf:"RS",profissao:"Médica"},
+{nome:"Gustavo Rocha",cidade:"Florianópolis",uf:"SC",profissao:"Fotógrafo"}
+];
+var DEPOIMENTOS_PADRAO = [
+{nome:"Ana Prado",cidade:"São Paulo/SP",txt:"Um amigo meu já fez essa viagem com a YALLA e voltou encantado. O preço está muito bom. Vem com a gente!",data:"02/12/2026"},
+{nome:"Bruno Lima",cidade:"Curitiba/PR",txt:"Já estou com a passagem comprada. Quem entrar agora pega o grupo quase fechado, que é quando o preço cai mais.",data:"08/12/2026"},
+{nome:"Carla Ferreira",cidade:"Belo Horizonte/MG",txt:"Fui nas viagens anteriores e recomendo de olhos fechados. O roteiro é bem organizado e o grupo é ótimo.",data:"15/12/2026"}
+];
+var DEPO_USUARIO = safeGet("yalla_depoimentos",{},function(v){return v&&typeof v==="object"});
+function iniciais(nome){
+return String(nome||"").split(" ").filter(Boolean).slice(0,2).map(function(p){return p.charAt(0)}).join("").toUpperCase();
+}
 var SERVICES = ["Pacotes","Hotelaria","Transfer","Locadora","Guia","Ingressos","Seguro","Passeios","Receptivo"];
 var SERVICO_CAMPOS = {
 Hotelaria:["checkin","checkout","refeicoes","cotar"],
@@ -1481,10 +1563,23 @@ t.textContent=String(m); t.classList.add("on");
 clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on")},2400);
 };
 
+function fotosDe(t){
+if(t.fotos&&t.fotos.length) return t.fotos.slice();
+var base=encodeURIComponent(t.destino||t.nome);
+return [t.img,"https://img.usecurling.com/p/1000/500?q="+base+"&color=blue","https://img.usecurling.com/p/1000/500?q="+encodeURIComponent(t.nome)+"%20travel&color=orange"];
+}
 function tripCard(t){
-return '<article class="card trip" data-cat="'+esc(t.cat)+'">'
-+'<div class="cover" style="background-image:url(\''+esc(t.img)+'\')"><span class="pill">'+esc(t.cat)+'</span></div>'
+var org = t.organizador || getOrganizador();
+var fs=fotosDe(t);
+var imgs="", dots="";
+for(var f=0;f<fs.length;f++){
+imgs+='<img class="foto'+(f===0?' on':'')+'" src="'+esc(fs[f])+'" alt="" loading="lazy">';
+dots+='<i'+(f===0?' class="on"':'')+'></i>';
+}
+return '<article class="card trip" data-cat="'+esc(t.cat)+'" data-pais="'+esc(t.pais)+'">'
++'<div class="cover carrossel" data-fotos="'+esc(fs.join("|"))+'" data-idx="0">'+imgs+'<div class="dots-card">'+dots+'</div></div>'
 +'<div class="trip-b">'
++'<div class="organizador"><img class="avatar" src="'+esc(org.foto)+'" alt="'+esc(rotuloOrg(org))+'"><div><b>'+esc(rotuloOrg(org))+'</b><span class="insta">'+esc(org.instagram)+'</span></div></div>'
 +'<h3>'+esc(t.nome)+'</h3>'
 +'<div class="meta">'+esc(t.pais)+' · '+n(t.dias)+' dias · '+esc(t.inicio)+' a '+esc(t.fim)+'</div>'
 +'<div class="bar"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div>'
@@ -1494,21 +1589,89 @@ return '<article class="card trip" data-cat="'+esc(t.cat)+'">'
 +'</div></article>';
 }
 
-function applyFilter(cat){
+var FILTRO_CAT="Todas", FILTRO_PAIS="";
+function aplicarFiltro(cat,pais){
+FILTRO_CAT=cat||"Todas"; FILTRO_PAIS=pais||"";
 var cards=document.querySelectorAll("#tripGrid .trip");
 for(var i=0;i<cards.length;i++){
-cards[i].style.display=(cat==="Todas"||cards[i].getAttribute("data-cat")===cat)?"":"none";
+var okCat=(FILTRO_CAT==="Todas"||cards[i].getAttribute("data-cat")===FILTRO_CAT);
+var okPais=(!FILTRO_PAIS||cards[i].getAttribute("data-pais")===FILTRO_PAIS);
+cards[i].style.display=(okCat&&okPais)?"":"none";
 }
 var chips=document.querySelectorAll("#filters .chip");
-for(var j=0;j<chips.length;j++){chips[j].classList.toggle("on",chips[j].getAttribute("data-cat")===cat)}
+for(var j=0;j<chips.length;j++){
+var c=chips[j];
+if(c.hasAttribute("data-cat")) c.classList.toggle("on",!FILTRO_PAIS&&c.getAttribute("data-cat")===FILTRO_CAT);
+else c.classList.toggle("on",c.getAttribute("data-pais")===FILTRO_PAIS);
 }
+}
+function applyFilter(cat){ aplicarFiltro(cat,""); }
 
 function renderTripsGrid(){
 var g=document.getElementById("tripGrid"); if(!g) return;
 var list=allTrips(); var html="";
 for(var i=0;i<list.length;i++) html+=tripCard(list[i]);
 if(html) g.innerHTML=html;
+aplicarFiltro(FILTRO_CAT,FILTRO_PAIS);
 }
+var carrosselTimer=null;
+function avancarCarrosseis(){
+var cs=document.querySelectorAll(".cover.carrossel");
+for(var i=0;i<cs.length;i++){
+var c=cs[i];
+var total=(c.getAttribute("data-fotos")||"").split("|").length;
+if(total<1) continue;
+var idx=(Number(c.getAttribute("data-idx"))+1)%total;
+c.setAttribute("data-idx",idx);
+var fotos=c.querySelectorAll(".foto"), bolas=c.querySelectorAll(".dots-card i");
+for(var k=0;k<fotos.length;k++) fotos[k].classList.toggle("on",k===idx);
+for(var b=0;b<bolas.length;b++) bolas[b].classList.toggle("on",b===idx);
+}
+}
+function iniciarCarrosseis(){
+clearInterval(carrosselTimer);
+carrosselTimer=setInterval(avancarCarrosseis,4500);
+}
+var GAL_FOTOS=[], GAL_IDX=0, GAL_TIMER=null;
+function galeriaMostrar(){
+var lb=document.getElementById("lightbox"); if(!lb) return;
+var img=lb.querySelector("img");
+img.src=GAL_FOTOS[GAL_IDX];
+lb.querySelector(".lb-contador").textContent=(GAL_IDX+1)+" / "+GAL_FOTOS.length;
+}
+window.abrirGaleria=function(slug,idx){
+var t=findTrip(slug); if(!t) return;
+GAL_FOTOS=fotosDe(t);
+GAL_IDX=Number(idx)||0;
+var lb=document.getElementById("lightbox");
+if(!lb){
+document.body.insertAdjacentHTML("beforeend",'<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos"><button type="button" class="lb-btn lb-prev" aria-label="Foto anterior">‹</button><img src="" alt=""><button type="button" class="lb-btn lb-next" aria-label="Próxima foto">›</button><button type="button" class="lb-close" aria-label="Fechar">✕</button><div class="lb-contador"></div></div>');
+lb=document.getElementById("lightbox");
+lb.addEventListener("click",function(e){
+if(e.target===lb) fecharGaleria();
+});
+lb.querySelector(".lb-prev").addEventListener("click",function(){galeriaNav(-1)});
+lb.querySelector(".lb-next").addEventListener("click",function(){galeriaNav(1)});
+lb.querySelector(".lb-close").addEventListener("click",fecharGaleria);
+}
+lb.classList.add("on");
+galeriaMostrar();
+};
+window.galeriaNav=function(d){
+if(!GAL_FOTOS.length) return;
+GAL_IDX=(GAL_IDX+d+GAL_FOTOS.length)%GAL_FOTOS.length;
+galeriaMostrar();
+};
+window.fecharGaleria=function(){
+var lb=document.getElementById("lightbox"); if(lb) lb.classList.remove("on");
+};
+document.addEventListener("keydown",function(e){
+var lb=document.getElementById("lightbox");
+if(!lb||!lb.classList.contains("on")) return;
+if(e.key==="Escape") fecharGaleria();
+else if(e.key==="ArrowLeft") galeriaNav(-1);
+else if(e.key==="ArrowRight") galeriaNav(1);
+});
 
 function renderPast(){
 var g=document.getElementById("pastGrid"); if(!g) return;
@@ -1601,6 +1764,35 @@ h+=tripCard(list[i]);
 return h+'</div></div>';
 }
 
+var GAL_DET_TIMER=null;
+function renderGaleria(t,slug){
+var fs=fotosDe(t);
+var dots="";
+for(var d=0;d<fs.length;d++) dots+='<i'+(d===0?' class="on"':'')+'></i>';
+var principal='<div class="principal" data-slug="'+esc(slug)+'" data-fotos="'+esc(fs.join("|"))+'" data-idx="0" onclick="abrirGaleria(\''+esc(slug)+'\','+0+')">';
+for(var f=0;f<fs.length;f++) principal+='<img class="foto'+(f===0?' on':'')+'" src="'+esc(fs[f])+'" alt="">';
+principal+='<div class="dots-card">'+dots+'</div></div>';
+var minis="";
+var resto=fs.slice(1,3);
+for(var m=0;m<2;m++){
+var src=resto[m]||fs[(m+1)%fs.length];
+minis+='<div class="mini" onclick="abrirGaleria(\''+esc(slug)+'\','+((m+1)%fs.length)+')"><img src="'+esc(src)+'" alt=""></div>';
+}
+clearInterval(GAL_DET_TIMER);
+GAL_DET_TIMER=setInterval(function(){
+var box=document.querySelector(".galeria .principal"); if(!box) return;
+var total=(box.getAttribute("data-fotos")||"").split("|").length;
+var idx=(Number(box.getAttribute("data-idx"))+1)%total;
+box.setAttribute("data-idx",idx);
+var fotos=box.querySelectorAll(".foto"), bolas=box.querySelectorAll(".dots-card i");
+for(var k=0;k<fotos.length;k++) fotos[k].classList.toggle("on",k===idx);
+for(var b=0;b<bolas.length;b++) bolas[b].classList.toggle("on",b===idx);
+},4500);
+return '<div class="galeria">'+principal+'<div class="coluna">'+minis+'</div></div>';
+}
+function renderGaleriaInfo(t){
+return '<div class="galeria-info"><h1 class="h2">'+esc(t.nome)+'</h1><span class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+' · '+n(t.dias)+' dias</span></div>';
+}
 function renderDetalhe(slug){
 var t=findTrip(slug); if(!t) return "";
 var roteiro="";
@@ -1613,15 +1805,29 @@ for(var b=0;b<t.naoIncluso.length;b++) nInc+='<li><span class="n">✕</span>'+es
 var chips="";
 for(var c=0;c<t.servicos.length;c++) chips+='<span class="pill">'+esc(t.servicos[c])+'</span>';
 var rem=Math.round(n(t.atual)*0.10), taxa=Math.round(n(t.atual)*0.01);
+var qtd=n(t.pessoas);
+var lista=(t.participantes&&t.participantes.length?t.participantes:PARTICIPANTES_PADRAO).slice(0,qtd);
+var pessoasHtml="";
+for(var p=0;p<n(t.meta);p++){
+if(p<lista.length){
+var pe=lista[p];
+pessoasHtml+='<div class="pessoa"><div class="avatar" aria-hidden="true">'+esc(iniciais(pe.nome))+'</div><div><b>'+esc(pe.nome)+'</b><span>'+esc(pe.cidade)+(pe.uf?' ('+esc(pe.uf)+')':'')+'</span><span>'+esc(pe.profissao)+'</span></div></div>';
+}else{
+pessoasHtml+='<div class="pessoa vaga"><div class="avatar" aria-hidden="true">+</div><div><b>Pode ser você</b><small>Vaga em aberto</small></div></div>';
+}
+}
+var depos=(t.depoimentos&&t.depoimentos.length?t.depoimentos:DEPOIMENTOS_PADRAO).concat(DEPO_USUARIO[slug]||[]);
+var depoHtml="";
+for(var d=0;d<depos.length;d++){
+var dp=depos[d];
+depoHtml+='<div class="depoimento"><div class="topo"><div class="avatar" aria-hidden="true">'+esc(iniciais(dp.nome))+'</div><div><b>'+esc(dp.nome)+'</b><span class="small muted" style="display:block">'+esc(dp.cidade)+'</span></div></div><p>“'+esc(dp.txt)+'”</p><div class="data">'+esc(dp.data)+'</div></div>';
+}
 return '<div class="panel-wrap">'
 +'<div class="toolbar"><a class="btn gh sm" href="#/">← Voltar</a><span class="pill">'+esc(t.cat)+'</span></div>'
-+'<div class="detail-hero" style="background-image:url(\''+esc(t.img)+'\')"></div>'
-+'<p class="sec-title">'+esc(t.pais)+' · '+n(t.dias)+' dias</p>'
-+'<h1 class="h2">'+esc(t.nome)+'</h1>'
-+'<p class="muted">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</p>'
++'<div class="galeria-topo">'+renderGaleria(t,slug)+renderGaleriaInfo(t)+'</div>'
 +'<p>'+esc(t.resumo)+'</p>'
 +'<div class="detail-grid"><div>'
-+'<div class="kpis">'
++'<div class="kpis" style="margin-top:20px">'
 +'<div class="card kpi"><b>'+brl(t.mercado)+'</b><span>Valor de mercado por pessoa</span></div>'
 +'<div class="card kpi"><b style="color:#9A4B00">'+brl(t.atual)+'</b><span>Valor atual por pessoa</span></div>'
 +'<div class="card kpi"><b style="color:#0062CC">'+brl(t.alvo)+'</b><span>Meta do grupo por pessoa</span></div>'
@@ -1632,14 +1838,30 @@ return '<div class="panel-wrap">'
 +roteiro
 +'<p class="sec-title" style="margin-top:22px">O que está incluso</p><ul class="ok">'+inc+'</ul>'
 +'<p class="sec-title" style="margin-top:18px">O que não está incluso</p><ul class="ok">'+nInc+'</ul>'
++'<p class="sec-title" style="margin-top:22px">Quem vai nessa viagem</p>'
++'<div class="pessoas-grid">'+pessoasHtml+'</div>'
++'<p class="sec-title" style="margin-top:22px">O que dizem os viajantes</p>'
++depoHtml
 +'</div>'
 +'<aside>'
 +'<div class="calc"><p class="sec-title">Remuneração do organizador</p><div class="big">'+brl(rem)+'</div><p class="note">Organizador recebe 10% do valor atual por pessoa.</p><div class="calc-line"><span>Taxa da plataforma (1%)</span><b>'+brl(taxa)+'</b></div><div class="calc-line"><span>Organizador</span><b>'+brl(rem)+'</b></div></div>'
 +'<div class="card" style="margin-top:14px"><p class="sec-title">Serviços que a viagem precisa</p><div class="actions">'+chips+'</div></div>'
-+'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="item"><div><b>Organizadora YALLA</b><p class="small muted" style="margin:0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'
++'<div class="card" style="margin-top:14px"><p class="sec-title">Perfil do organizador</p><div class="organizador" style="gap:12px"><img class="avatar" src="'+esc((t.organizador||getOrganizador()).foto)+'" alt="'+esc(rotuloOrg(t.organizador||getOrganizador()))+'" style="width:44px;height:44px;flex:0 0 44px"><div style="flex:1"><b style="font-size:15px">'+esc(rotuloOrg(t.organizador||getOrganizador()))+'</b><span class="insta" style="font-size:13px">'+esc((t.organizador||getOrganizador()).instagram)+'</span><p class="small muted" style="margin:4px 0 0">Organiza viagens de grupo desde 2024.</p></div><span class="pill gr">Verificado</span></div></div>'
 +'<button class="btn or" style="width:100%;margin-top:14px" onclick="toast(\'Pedido de vaga enviado ao organizador!\')">Quero entrar no grupo</button>'
++'<div class="field" style="margin-top:14px"><label for="msgGrupo">Deixe sua mensagem para o grupo</label><textarea id="msgGrupo" style="min-height:60px" maxlength="300"></textarea></div>'
++'<button class="btn gh" style="width:100%" onclick="enviarMsgGrupo(\''+esc(t.slug)+'\')">Enviar mensagem para o grupo</button>'
 +'</aside></div></div>';
 }
+
+window.enviarMsgGrupo=function(slug){
+var ta=document.getElementById("msgGrupo"); var v=((ta&&ta.value)||"").trim(); if(!v) return;
+var todos=safeGet("yalla_depoimentos",{},function(x){return x&&typeof x==="object"});
+var lista=todos[slug]||[];
+lista.push({nome:"Você",cidade:"Viajante",txt:v,data:new Date().toLocaleDateString("pt-BR")});
+todos[slug]=lista; DEPO_USUARIO=todos; safeSet("yalla_depoimentos",todos);
+toast("Mensagem enviada para o grupo!");
+render();
+};
 
 function tabsHtml(base,tabs,active){
 var h='<div class="tabs" role="tablist">';
@@ -1668,7 +1890,7 @@ h+='<div class="list">';
 for(var i=0;i<list.length;i++){
 var t=list[i];
 var cot=QUOTES.filter(function(q){return q.viagem===t.slug}).length;
-h+='<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill">'+esc(t.cat)+'</span><div class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas · '+brl(t.atual)+' por pessoa · '+cot+' cotações</div></div><div class="actions"><button class="btn sm gh" onclick="toast(\'Edição aberta em modo de revisão\')">Editar viagem</button><a class="btn sm gh" href="#/viagem/'+esc(t.slug)+'">Ver página da viagem</a><a class="btn sm" href="#/organizador/cotacoes">Cotações</a><button class="btn sm gh" onclick="toast(\'Viagem excluída da sua lista\')">Excluir</button></div></div>';
+h+='<div class="card item"><div><b style="font-weight:800">'+esc(t.nome)+'</b> <span class="pill">'+esc(t.cat)+'</span><div class="meta">'+esc(t.destino)+' · '+esc(t.inicio)+' a '+esc(t.fim)+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pct(t.pessoas,t.meta)+'%"></i></div><div class="small muted">'+n(t.pessoas)+' de '+n(t.meta)+' pessoas · '+brl(t.atual)+' por pessoa · '+cot+' cotações</div></div><div class="actions"><button class="btn sm gh" onclick="toast(\'Edição aberta em modo de revisão\')">Editar viagem</button><a class="btn sm gh" href="#/viagem/'+esc(t.slug)+'">Ver página da viagem</a><a class="btn sm" href="#/organizador/cotacoes">Cotações</a><button class="btn sm gh" onclick="toast(\'Viagem excluída da sua lista\')">Excluir</button></div></div>';
 }
 return h+"</div>";
 }
@@ -1731,8 +1953,17 @@ i.value=""; toast("Mensagem enviada!");
 };
 
 function orgCadastro(){
-return '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Dados do organizador exibidos nas páginas das viagens.</p><div class="row2"><div class="field"><label for="oNome">Nome</label><input id="oNome" value="Organizadora YALLA" autocomplete="name"></div><div class="field"><label for="oEmail">E-mail</label><input id="oEmail" type="email" value="contato@yalla.com.br" autocomplete="email"></div><div class="field"><label for="oTel">Telefone</label><input id="oTel" type="tel" value="(11) 98888-7777" autocomplete="tel"></div></div><button class="btn" onclick="toast(\'Cadastro salvo com sucesso!\')">Salvar cadastro</button></div>';
+var o=getOrganizador();
+return '<div class="card"><p class="sec-title">Meu cadastro</p><p class="muted small">Dados do organizador exibidos nas páginas das viagens.</p><div class="row2" style="align-items:end"><div class="field"><label for="oNome">Nome do organizador</label><input id="oNome" value="'+esc(o.nome)+'" placeholder="Seu nome" autocomplete="name"></div><div class="field"><label for="oInsta">Instagram</label><input id="oInsta" value="'+esc(o.instagram)+'" placeholder="@seu.perfil"></div><div class="field"><label for="oFoto">Foto de perfil (URL)</label><input id="oFoto" type="url" value="'+esc(o.foto)+'" placeholder="https://..."><small>Opcional.</small></div></div><div class="row2" style="align-items:center;margin-bottom:14px"><img class="avatar" id="oPrev" src="'+esc(o.foto)+'" alt="Pré-visualização da foto" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)"></div><button class="btn" onclick="salvarOrganizador()">Salvar cadastro</button></div>';
 }
+window.salvarOrganizador=function(){
+var nome=((document.getElementById("oNome")||{}).value||"").trim();
+var insta=((document.getElementById("oInsta")||{}).value||"").trim();
+var foto=((document.getElementById("oFoto")||{}).value||"").trim();
+safeSet("yalla_organizador",{nome:nome,instagram:insta,foto:foto||ORGANIZADOR_PADRAO.foto});
+toast("Cadastro salvo com sucesso!");
+render();
+};
 
 function renderFornecedor(tab){
 var head='<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">Área do fornecedor</p><h1 class="h2">Oportunidades de cotação</h1><p class="muted small">Viagens e serviços em formação aguardando propostas.</p></div><div class="actions"><a class="btn gh sm" href="#/">← Voltar para a home</a><a class="btn or sm" href="#/cadastro-fornecedor">Cadastro de fornecedor</a></div></div>';
@@ -1747,7 +1978,7 @@ function fornOpps(){
 var h='<div class="list">';
 for(var i=0;i<OPPS_DEFAULT.length;i++){
 var o=OPPS_DEFAULT[i]; var t=findTrip(o.viagem)||{nome:o.viagem,destino:""};
-h+='<div class="card item"><div><b>'+esc(t.nome)+'</b> <span class="pill or">'+esc(o.servico)+'</span> <span class="pill gr">'+esc(o.situacao)+'</span><div class="meta">'+esc(t.destino||"")+' · '+n(o.pessoas)+' de '+n(o.alvo)+' pessoas</div></div><div class="actions"><button class="btn sm" onclick="toast(\'Formulário de cotação aberto\')">Enviar cotação</button><a class="btn sm gh" href="#/fornecedor/mensagens">Conversar com o organizador</a><a class="btn sm gh" href="#/viagem/'+esc(o.viagem)+'">Ver detalhes</a></div></div>';
+h+='<div class="card item"><div><b style="font-weight:800">'+esc(t.nome)+'</b> <span class="pill or">'+esc(o.servico)+'</span> <span class="pill gr">'+esc(o.situacao)+'</span><div class="meta">'+esc(t.destino||"")+' · '+n(o.pessoas)+' de '+n(o.alvo)+' pessoas</div></div><div class="actions"><button class="btn sm" onclick="toast(\'Formulário de cotação aberto\')">Enviar cotação</button><a class="btn sm gh" href="#/fornecedor/mensagens">Conversar com o organizador</a><a class="btn sm gh" href="#/viagem/'+esc(o.viagem)+'">Ver detalhes</a></div></div>';
 }
 return h+"</div>";
 }
@@ -1756,7 +1987,7 @@ function fornCotacoes(){
 var h='<div class="list">';
 for(var i=0;i<QUOTES.length;i++){
 var q=QUOTES[i]; var t=findTrip(q.viagem)||{nome:q.viagem,pessoas:0};
-h+='<div class="card item"><div><a href="#/viagem/'+esc(q.viagem)+'"><b>'+esc(t.nome)+'</b></a> <span class="pill">'+esc(q.servico)+'</span><div class="meta">'+n(t.pessoas)+' pessoas · '+esc(q.situacao)+' · '+brl(q.valor)+'</div></div><a class="btn sm gh" href="#/viagem/'+esc(q.viagem)+'">Ver a viagem</a></div>';
+h+='<div class="card item"><div><a href="#/viagem/'+esc(q.viagem)+'"><b style="font-weight:800">'+esc(t.nome)+'</b></a> <span class="pill">'+esc(q.servico)+'</span><div class="meta">'+n(t.pessoas)+' pessoas · '+esc(q.situacao)+' · '+brl(q.valor)+'</div></div><a class="btn sm gh" href="#/viagem/'+esc(q.viagem)+'">Ver a viagem</a></div>';
 }
 return h+"</div>";
 }
@@ -1800,6 +2031,7 @@ return '<div class="panel-wrap"><div class="toolbar"><div><p class="sec-title">C
 +'<div class="row2"><div class="field"><label for="wNome">Nome da viagem</label><input id="wNome" required placeholder="Ex.: Patagônia em grupo"><small>Como o grupo vai conhecer a viagem.</small></div><div class="field"><label for="wDest">Destino</label><input id="wDest" required placeholder="Ex.: El Chaltén"></div><div class="field"><label for="wPais">País</label><input id="wPais" placeholder="Argentina"></div><div class="field"><label for="wIni">Início</label><input id="wIni" type="date"><small>Data de saída do grupo.</small></div><div class="field"><label for="wFim">Fim</label><input id="wFim" type="date"></div><div class="field"><label for="wDias">Dias</label><input id="wDias" type="number" min="1" value="10"></div><div class="field"><label for="wCat">Categoria</label><select id="wCat"><option>Aventura</option><option>Cultura</option><option>Praia</option><option>Natureza</option><option>Moto</option></select></div></div>'
 +'<div class="field"><label for="wDesc">Descrição</label><textarea id="wDesc" placeholder="Conte o que torna essa viagem especial."></textarea></div>'
 +'<div class="field"><label>O grupo aceita pacotes prontos de operadoras?</label><div class="actions"><button type="button" class="opcao sel" aria-pressed="true" data-pacote="sim">Sim</button><button type="button" class="opcao" aria-pressed="false" data-pacote="nao">Não</button></div></div>'
++'<div class="field"><label for="wFotos">Fotos da viagem (URLs)</label><textarea id="wFotos" placeholder="Cole uma URL de foto por linha"></textarea><small>A primeira foto será a capa do card</small></div>'
 +'<div class="field"><label>Serviços necessários</label><div class="actions" style="flex-wrap:wrap" id="wServ"></div><div class="wiz-add"><input id="outServ" placeholder="Outro serviço"><button type="button" class="btn sm gh" data-add="servicos">Adicionar</button></div></div>'
 +'</details>'
 +'<details class="etapa" open><summary>2. Perfil do viajante</summary>'
@@ -1841,8 +2073,10 @@ pessoas:0,meta:n((document.getElementById("wVagas")||{}).value)||10,
 mercado:mer,atual:atu,alvo:meta,
 resumo:((document.getElementById("wDesc")||{}).value||"Viagem criada pelo organizador."),
 roteiro:roteiro,incluso:["Itens definidos pelo organizador"],naoIncluso:["Passagens aéreas"],servicos:servicosSalvos,
-aceitaPacotes:aceitaPacotes,perfilViajante:perfilViajante,diaADia:diaADia
+aceitaPacotes:aceitaPacotes,perfilViajante:perfilViajante,diaADia:diaADia,organizador:getOrganizador()
 };
+var fotosTxt=((document.getElementById("wFotos")||{}).value||"").split("\n").map(function(l){return l.trim()}).filter(Boolean);
+if(fotosTxt.length){ novo.fotos=fotosTxt; novo.img=fotosTxt[0]; }
 CUSTOM_TRIPS.push(novo); safeSet("yalla_viagens",CUSTOM_TRIPS);
 toast("Viagem atualizada com sucesso!");
 go("viagem/"+novo.slug);
@@ -1939,9 +2173,12 @@ function init(){
 try{
 var chips=document.querySelectorAll("#filters .chip");
 for(var i=0;i<chips.length;i++){
-chips[i].addEventListener("click",function(){ applyFilter(this.getAttribute("data-cat")) });
+chips[i].addEventListener("click",function(){
+if(this.hasAttribute("data-pais")) aplicarFiltro("Todas",this.getAttribute("data-pais"));
+else aplicarFiltro(this.getAttribute("data-cat"),"");
+});
 }
-renderPast(); renderTripsGrid(); startCarousel();
+renderPast(); renderTripsGrid(); startCarousel(); iniciarCarrosseis();
 }catch(e){ console.error(e); }
 document.addEventListener("click",function(e){
 var t=e.target&&e.target.closest?e.target.closest("button[data-key]"):null;
